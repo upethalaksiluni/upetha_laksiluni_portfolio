@@ -22,11 +22,16 @@ const THEME_CHANGE_EVENT = "portfolio-theme-change";
 
 type StoreListener = () => void;
 
+interface ThemeListenerLifecycle {
+  active: boolean;
+  preferenceListener: () => void;
+  storageListener: (event: StorageEvent) => void;
+  mediaQueryCleanup: MediaQueryCleanup | null;
+}
+
 const subscribers = new Set<StoreListener>();
 
-let isListening = false;
-
-let mediaQueryCleanup: MediaQueryCleanup | null = null;
+let activeLifecycle: ThemeListenerLifecycle | null = null;
 
 /**
  * Read the current preference from the document.
@@ -142,15 +147,30 @@ function setTheme(preference: ThemePreference): void {
 }
 
 /**
+ * Determine whether a native callback belongs to
+ * the currently active subscription lifecycle.
+ *
+ * A previously released lifecycle cannot become
+ * active again after another provider mounts.
+ */
+function isCurrentLifecycle(lifecycle: ThemeListenerLifecycle): boolean {
+  return lifecycle.active && activeLifecycle === lifecycle;
+}
+
+/**
  * Notify all currently active external-store
  * subscribers.
  */
-function notifySubscribers(): void {
-  if (!isListening) {
+function notifySubscribers(lifecycle: ThemeListenerLifecycle): void {
+  if (!isCurrentLifecycle(lifecycle)) {
     return;
   }
 
   for (const subscriber of Array.from(subscribers)) {
+    if (!isCurrentLifecycle(lifecycle)) {
+      return;
+    }
+
     if (subscribers.has(subscriber)) {
       subscriber();
     }
@@ -162,8 +182,8 @@ function notifySubscribers(): void {
  *
  * Explicit user preferences always take precedence.
  */
-function handleSystemChange(): void {
-  if (!isListening) {
+function handleSystemChange(lifecycle: ThemeListenerLifecycle): void {
+  if (!isCurrentLifecycle(lifecycle)) {
     return;
   }
 
@@ -176,8 +196,8 @@ function handleSystemChange(): void {
  * Accept only storage events originating from
  * this document's localStorage area.
  */
-function handleStorageChange(event: StorageEvent): void {
-  if (!isListening) {
+function handleStorageChange(lifecycle: ThemeListenerLifecycle, event: StorageEvent): void {
+  if (!isCurrentLifecycle(lifecycle)) {
     return;
   }
 
@@ -205,23 +225,42 @@ function handleStorageChange(event: StorageEvent): void {
 /**
  * Register one shared set of native listeners.
  *
+ * Each mounting lifecycle owns unique callback
+ * identities and an independent active state.
+ *
  * Both useSyncExternalStore subscriptions and any
  * additional provider instances reuse this lifecycle.
  */
 function startListening(): void {
-  if (isListening || typeof window === "undefined") {
+  if (activeLifecycle !== null || typeof window === "undefined") {
     return;
   }
 
-  isListening = true;
+  const lifecycle: ThemeListenerLifecycle = {
+    active: true,
 
-  window.addEventListener(THEME_CHANGE_EVENT, notifySubscribers);
+    preferenceListener: (): void => {
+      notifySubscribers(lifecycle);
+    },
 
-  window.addEventListener("storage", handleStorageChange);
+    storageListener: (event: StorageEvent): void => {
+      handleStorageChange(lifecycle, event);
+    },
+
+    mediaQueryCleanup: null,
+  };
+
+  activeLifecycle = lifecycle;
+
+  window.addEventListener(THEME_CHANGE_EVENT, lifecycle.preferenceListener);
+
+  window.addEventListener("storage", lifecycle.storageListener);
 
   const mediaQuery = getBrowserMediaQuery(THEME_CONFIG.mediaQuery);
 
-  mediaQueryCleanup = subscribeToMediaQuery(mediaQuery, handleSystemChange);
+  lifecycle.mediaQueryCleanup = subscribeToMediaQuery(mediaQuery, (): void => {
+    handleSystemChange(lifecycle);
+  });
 
   synchronizeDocument(getPreference());
 }
@@ -229,25 +268,37 @@ function startListening(): void {
 /**
  * Release the shared native listeners.
  *
- * The listening flag is cleared before cleanup,
- * preventing stale callbacks from updating the store.
+ * Invalidate the lifecycle before physical cleanup.
+ * Failed removal must never reactivate an old
+ * callback during a subsequent mounting lifecycle.
+ *
+ * Each cleanup operation remains independent so
+ * failure in one operation cannot prevent others.
  */
 function stopListening(): void {
-  isListening = false;
+  const lifecycle = activeLifecycle;
 
-  const cleanup = mediaQueryCleanup;
+  if (lifecycle === null) {
+    return;
+  }
 
-  mediaQueryCleanup = null;
+  lifecycle.active = false;
+
+  activeLifecycle = null;
+
+  const cleanup = lifecycle.mediaQueryCleanup;
+
+  lifecycle.mediaQueryCleanup = null;
 
   if (typeof window !== "undefined") {
     try {
-      window.removeEventListener(THEME_CHANGE_EVENT, notifySubscribers);
+      window.removeEventListener(THEME_CHANGE_EVENT, lifecycle.preferenceListener);
     } catch {
-      // Continue releasing other resources.
+      // The old callback remains logically inactive.
     }
 
     try {
-      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("storage", lifecycle.storageListener);
     } catch {
       // Continue releasing other resources.
     }

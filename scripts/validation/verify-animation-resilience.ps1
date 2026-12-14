@@ -26,6 +26,7 @@ $ExpectedInventory = [ordered]@{
     "tests/unit/sidebar-snapshot-purity.test.tsx" = 30
     "tests/unit/animation-store-resilience.test.tsx" = 26
     "tests/unit/animation-observer-resilience.test.tsx" = 18
+    "tests/unit/provider-integration.test.tsx" = 40
 }
 
 $ExpectedTotal = [int](
