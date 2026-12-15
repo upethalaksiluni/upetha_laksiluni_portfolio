@@ -2,23 +2,14 @@ import type { NavigationGroup, NavigationItem, SidebarPreference } from "@/types
 
 export const NAVIGATION_CONFIG = {
   storageKey: "upetha-portfolio-sidebar",
-
   defaultSidebarPreference: "expanded" as SidebarPreference,
-
   desktopBreakpoint: 1024,
-
   desktopMediaQuery: "(min-width: 1024px)",
-
   sidebarExpandedWidth: 260,
-
   sidebarCollapsedWidth: 72,
-
   headerHeight: 72,
-
   mobileNavigationId: "portfolio-mobile-navigation",
-
   desktopNavigationId: "portfolio-desktop-navigation",
-
   mainContentId: "main-content",
 } as const;
 
@@ -26,7 +17,6 @@ export const NAVIGATION_GROUPS = [
   {
     id: "overview",
     label: "Overview",
-
     items: [
       {
         id: "home",
@@ -44,7 +34,7 @@ export const NAVIGATION_GROUPS = [
         icon: "about",
         description: "Professional background and engineering interests.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "experience",
@@ -53,7 +43,7 @@ export const NAVIGATION_GROUPS = [
         icon: "experience",
         description: "Professional employment and industry experience.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "skills",
@@ -66,11 +56,9 @@ export const NAVIGATION_GROUPS = [
       },
     ],
   },
-
   {
     id: "engineering",
     label: "Engineering",
-
     items: [
       {
         id: "projects",
@@ -110,11 +98,9 @@ export const NAVIGATION_GROUPS = [
       },
     ],
   },
-
   {
     id: "professional",
     label: "Professional",
-
     items: [
       {
         id: "education",
@@ -154,11 +140,9 @@ export const NAVIGATION_GROUPS = [
       },
     ],
   },
-
   {
     id: "connect",
     label: "Connect",
-
     items: [
       {
         id: "resume",
@@ -200,7 +184,6 @@ export const FOOTER_NAVIGATION_ITEMS: readonly NavigationItem[] = [
   ...NAVIGATION_ITEMS.filter((item) =>
     ["about", "projects", "research", "services", "resume", "contact"].includes(item.id),
   ),
-
   PRIVACY_NAVIGATION_ITEM,
 ];
 

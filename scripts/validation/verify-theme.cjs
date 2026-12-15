@@ -160,12 +160,13 @@ async function openApplication(page) {
     .getByRole("heading", {
       name: "Upetha Laksiluni",
       exact: true,
+      level: 1,
     })
     .waitFor({
       state: "visible",
     });
 
-  await page.locator(".status-panel").waitFor({
+  await page.locator("#hero").waitFor({
     state: "visible",
   });
 
@@ -677,7 +678,7 @@ async function runThemeTests() {
         height: 720,
       });
 
-      await page.locator(".status-panel").waitFor({
+      await page.locator("#hero").waitFor({
         state: "visible",
       });
 
@@ -716,9 +717,12 @@ async function runThemeTests() {
         reducedMotion: "reduce",
       });
 
-      const animationDuration = await page.locator(".status-panel").evaluate((element) => {
-        return getComputedStyle(element).animationDuration;
-      });
+      const animationDuration = await page
+        .locator("#animation-preview .viewport-reveal")
+        .first()
+        .evaluate((element) => {
+          return getComputedStyle(element).animationDuration;
+        });
 
       const durationMs = animationDuration
         .split(",")

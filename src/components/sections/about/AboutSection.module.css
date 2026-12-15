@@ -1,0 +1,1734 @@
+.about {
+  --about-accent: #67e8f9;
+  --about-primary: #a5b4fc;
+  --about-violet: #c4b5fd;
+  --about-blue: #93c5fd;
+  --about-tint: rgba(99, 102, 241, 0.06);
+  --about-grid: rgba(148, 163, 184, 0.055);
+  --about-glow: rgba(56, 189, 248, 0.07);
+  --about-connector: rgba(103, 232, 249, 0.35);
+
+  position: relative;
+
+  display: flex;
+  width: 100%;
+  max-width: var(--container-max-width, 1440px);
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(2.75rem, 5vw, 4.5rem);
+
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+
+  scroll-margin-top: calc(var(--header-height, 80px) + 1rem);
+}
+
+:global(html[data-theme="light"]) .about {
+  --about-accent: #0e7490;
+  --about-primary: #4338ca;
+  --about-violet: #6d28d9;
+  --about-blue: #1d4ed8;
+  --about-tint: rgba(99, 102, 241, 0.045);
+  --about-grid: rgba(71, 85, 105, 0.065);
+  --about-glow: rgba(14, 116, 144, 0.035);
+  --about-connector: rgba(14, 116, 144, 0.4);
+}
+
+.about,
+.about * {
+  box-sizing: border-box;
+}
+
+.summary {
+  border-top: 1px solid var(--color-border);
+}
+
+.fullPage {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* Section introduction */
+
+.sectionHeader {
+  position: relative;
+
+  display: flex;
+  max-width: 900px;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  color: var(--about-accent);
+
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+  flex-shrink: 0;
+
+  background-color: var(--about-accent);
+}
+
+.heading {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+
+  overflow-wrap: anywhere;
+}
+
+.heading span {
+  color: var(--about-primary);
+}
+
+.subtitle {
+  max-width: 68ch;
+
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+  line-height: 1.85;
+}
+
+/* Identity dashboard */
+
+.identityGrid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.identityCard,
+.storyCard {
+  position: relative;
+
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+}
+
+.identityCard {
+  background-image: radial-gradient(ellipse at top right, var(--about-glow), transparent 60%);
+}
+
+.cardTopline {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  padding-bottom: 1rem;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cardLabel {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: var(--about-accent);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cardLabel svg {
+  flex-shrink: 0;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  background-color: var(--about-accent);
+  border-radius: 50%;
+}
+
+.cardIndex {
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.identityMain {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.monogram {
+  position: relative;
+
+  display: grid;
+  width: clamp(76px, 8vw, 104px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  place-items: center;
+
+  overflow: hidden;
+
+  background-color: var(--about-tint);
+  background-image:
+    linear-gradient(var(--about-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--about-grid) 1px, transparent 1px);
+
+  background-size: 16px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+}
+
+.monogramText {
+  color: var(--about-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.cornerTop,
+.cornerBottom {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  border-color: var(--about-accent);
+  border-style: solid;
+}
+
+.cornerTop {
+  top: 9px;
+  left: 9px;
+
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 3px;
+}
+
+.cornerBottom {
+  right: 9px;
+  bottom: 9px;
+
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 3px;
+}
+
+.identityText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.identityText h2,
+.identityText h3 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.professionalTitle {
+  margin: 0;
+
+  color: var(--about-primary);
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.location svg {
+  flex-shrink: 0;
+}
+
+.identityDescription {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.identityHighlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.highlight {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+}
+
+.highlightIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--about-accent);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+}
+
+.highlightText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.highlightText span {
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+.highlightText strong {
+  color: var(--color-text-primary);
+
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.identityFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  margin-top: auto;
+  padding-top: 1rem;
+
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border);
+
+  font-size: 0.75rem;
+}
+
+.identityFooter svg {
+  color: var(--about-accent);
+}
+
+/* Professional story */
+
+.storyCard > h2,
+.storyCard > h3 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.storyLead {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.85;
+}
+
+.storyParagraph {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.biographyDetails {
+  min-width: 0;
+
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+}
+
+.biographyDetails summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  padding: 0.875rem 1rem;
+
+  color: var(--about-primary);
+
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+
+  cursor: pointer;
+  list-style: none;
+}
+
+.biographyDetails summary::-webkit-details-marker,
+.capabilitySummary::-webkit-details-marker {
+  display: none;
+}
+
+.biographyDetails summary::marker,
+.capabilitySummary::marker {
+  content: "";
+}
+
+.biographyDetails summary svg {
+  flex-shrink: 0;
+
+  transition: transform 180ms ease;
+}
+
+.biographyDetails[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.biographyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  padding: 1rem;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.biographyBody p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.objective {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.875rem;
+
+  margin-top: auto;
+  padding: 1.125rem;
+
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--about-primary);
+  border-radius: 0.875rem;
+}
+
+.objective > svg {
+  flex-shrink: 0;
+
+  color: var(--about-primary);
+}
+
+.objective > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.objective h3,
+.objective h4 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.objective p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+/* Shared subsection headings */
+
+.capabilitiesSection,
+.workflowSection,
+.principlesSection,
+.interestsSection,
+.factsSection {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.subsectionHeader {
+  display: flex;
+  max-width: 800px;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionKicker {
+  margin: 0;
+
+  color: var(--about-accent);
+
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.subsectionHeader h2,
+.subsectionHeader h3 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.subsectionHeader > p:not(.sectionKicker) {
+  max-width: 70ch;
+
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+
+/* Interactive capability ecosystem */
+
+.capabilityMap {
+  position: relative;
+
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+
+  padding: clamp(1rem, 3vw, 2.5rem);
+
+  overflow: hidden;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+
+  isolation: isolate;
+}
+
+.mapBackground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background-image:
+    radial-gradient(ellipse at 50% 10%, var(--about-glow), transparent 65%),
+    linear-gradient(var(--about-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--about-grid) 1px, transparent 1px);
+
+  background-size:
+    auto,
+    28px 28px,
+    28px 28px;
+
+  pointer-events: none;
+}
+
+.mapCore {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: clamp(1.25rem, 3vw, 2rem);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--about-primary);
+  border-radius: 1.25rem;
+}
+
+.coreIcon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+
+  color: var(--about-primary);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
+
+.coreLabel {
+  color: var(--about-accent);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.6;
+  letter-spacing: 0.07em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mapCore strong {
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mapCore p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.mapConnector {
+  display: flex;
+  height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--about-accent);
+}
+
+.mapConnector span {
+  width: 1px;
+  height: 26px;
+
+  background-color: var(--about-connector);
+}
+
+.mapConnector svg {
+  flex-shrink: 0;
+}
+
+.capabilityGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.875rem;
+}
+
+.capabilityCard {
+  --domain-accent: var(--about-accent);
+
+  min-width: 0;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.capabilityCard[data-tone="indigo"] {
+  --domain-accent: var(--about-primary);
+}
+
+.capabilityCard[data-tone="blue"] {
+  --domain-accent: var(--about-blue);
+}
+
+.capabilityCard[data-tone="violet"] {
+  --domain-accent: var(--about-violet);
+}
+
+.capabilityCard[open] {
+  border-color: var(--domain-accent);
+}
+
+.capabilitySummary {
+  display: flex;
+  min-width: 0;
+  min-height: 200px;
+  flex-direction: column;
+  gap: 0.875rem;
+
+  padding: 1rem;
+
+  cursor: pointer;
+  list-style: none;
+}
+
+.capabilityTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.capabilityIcon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--domain-accent);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.capabilityTitle {
+  color: var(--color-text-primary);
+
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.capabilitySubtitle {
+  color: var(--color-text-secondary);
+
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.exploreLabel {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  margin-top: auto;
+  padding-top: 0.5rem;
+
+  color: var(--domain-accent);
+  border-top: 1px solid var(--color-border);
+
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.exploreLabel svg {
+  flex-shrink: 0;
+
+  transition: transform 180ms ease;
+}
+
+.capabilityCard[open] .exploreLabel svg {
+  transform: rotate(180deg);
+}
+
+.capabilityBody {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+
+  padding: 1rem;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.capabilityBody p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+.technologyTags {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.technologyTags span {
+  max-width: 100%;
+
+  padding: 0.35rem 0.5rem;
+
+  color: var(--domain-accent);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+
+  font-size: 0.625rem;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* Engineering workflow */
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.875rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.workflowStep {
+  position: relative;
+
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  padding: 1.25rem;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--about-primary);
+  border-radius: 1rem;
+
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.workflowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.workflowIcon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--about-accent);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.workflowNumber {
+  color: var(--about-primary);
+
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.workflowStep h3,
+.workflowStep h4 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.workflowSubtitle {
+  color: var(--about-primary);
+
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.workflowStep p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+/* Professional principles */
+
+.principleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.principleCard {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 1rem;
+
+  padding: clamp(1rem, 2vw, 1.5rem);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+
+  transition: border-color 180ms ease;
+}
+
+.principleIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--about-accent);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.principleContent {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.principleContent h3,
+.principleContent h4 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.principleContent p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.85;
+}
+
+/* Research and professional interests */
+
+.interestGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summary .interestGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.interestCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+
+  padding: clamp(1rem, 2vw, 1.5rem);
+
+  background-color: var(--color-surface);
+  background-image: radial-gradient(ellipse at top right, var(--about-tint), transparent 65%);
+
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.interestTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.interestIcon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--about-primary);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+}
+
+.interestCard h3,
+.interestCard h4 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.interestCard p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.85;
+}
+
+.interestFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  margin-top: auto;
+  padding-top: 0.875rem;
+
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-border);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.interestIndicator {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  background-color: var(--about-primary);
+  border-radius: 50%;
+}
+
+/* Professional facts */
+
+.factGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.875rem;
+
+  padding: 1.125rem;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+}
+
+.factIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--about-accent);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+}
+
+.factContent {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.factContent dt {
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.factContent dd {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* Closing call to action */
+
+.sectionFooter {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.25rem;
+
+  padding: clamp(1.25rem, 3vw, 2rem);
+
+  background-color: var(--color-surface);
+  background-image: linear-gradient(120deg, var(--about-tint), transparent);
+
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+}
+
+.footerIcon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: var(--about-primary);
+  background-color: var(--about-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
+
+.footerContent {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footerContent h2,
+.footerContent h3 {
+  margin: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.footerContent p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+.profileLink {
+  display: inline-flex;
+  min-height: 46px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+
+  padding: 0.75rem 1.125rem;
+
+  color: var(--about-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--about-primary);
+  border-radius: 0.75rem;
+
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.profileLink svg {
+  flex-shrink: 0;
+}
+
+/* Keyboard accessibility */
+
+.biographyDetails summary:focus-visible,
+.capabilitySummary:focus-visible,
+.profileLink:focus-visible {
+  outline: 2px solid var(--about-accent);
+  outline-offset: 4px;
+  border-radius: 0.625rem;
+}
+
+/* Pointer interaction */
+
+@media (hover: hover) and (pointer: fine) {
+  .capabilityCard:hover {
+    border-color: var(--domain-accent);
+  }
+
+  .workflowStep:hover,
+  .principleCard:hover,
+  .interestCard:hover {
+    border-color: var(--about-primary);
+  }
+
+  .profileLink:hover {
+    background-color: var(--about-tint);
+    border-color: var(--about-accent);
+  }
+
+  .biographyDetails summary:hover {
+    color: var(--about-accent);
+  }
+
+  :global(html[data-motion="full"]) .capabilityCard:hover,
+  :global(html[data-motion="full"]) .workflowStep:hover,
+  :global(html[data-motion="full"]) .interestCard:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Large desktop */
+
+@media (min-width: 1600px) {
+  .capabilitySummary {
+    padding: 1.25rem;
+  }
+
+  .workflowStep {
+    padding: 1.5rem;
+  }
+}
+
+/* Laptop and tablet landscape */
+
+@media (max-width: 1399px) {
+  .capabilityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflowGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary .interestGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199px) {
+  .identityGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identityHighlights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .interestGrid,
+  .factGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflowGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet portrait */
+
+@media (max-width: 899px) {
+  .identityHighlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sectionFooter {
+    flex-wrap: wrap;
+  }
+
+  .profileLink {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 639px) {
+  .about {
+    gap: 2.75rem;
+
+    padding-inline: 1rem;
+  }
+
+  .heading {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .identityCard,
+  .storyCard,
+  .capabilityMap {
+    padding: 1rem;
+
+    border-radius: 1.125rem;
+  }
+
+  .identityMain {
+    gap: 0.875rem;
+  }
+
+  .monogram {
+    width: 72px;
+
+    border-radius: 0.875rem;
+  }
+
+  .highlight {
+    padding: 0.75rem;
+  }
+
+  .capabilityGrid,
+  .workflowGrid,
+  .principleGrid,
+  .interestGrid,
+  .summary .interestGrid,
+  .factGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capabilitySummary {
+    min-height: 0;
+  }
+
+  .mapCore {
+    padding: 1.25rem;
+  }
+
+  .workflowStep {
+    padding: 1rem;
+  }
+
+  .sectionFooter {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footerIcon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .profileLink {
+    width: 100%;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 359px) {
+  .about {
+    padding-inline: 0.75rem;
+  }
+
+  .identityHighlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identityMain {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .objective {
+    flex-direction: column;
+  }
+
+  .principleCard {
+    flex-direction: column;
+  }
+
+  .cardTopline {
+    flex-wrap: wrap;
+  }
+}
+
+/* Reduced-motion support */
+
+@media (prefers-reduced-motion: reduce) {
+  .capabilityCard,
+  .workflowStep,
+  .principleCard,
+  .interestCard,
+  .profileLink,
+  .biographyDetails summary svg,
+  .exploreLabel svg {
+    transition: none;
+  }
+
+  .capabilityCard:hover,
+  .workflowStep:hover,
+  .interestCard:hover {
+    transform: none;
+  }
+}
+
+:global(html[data-motion="reduced"]) .capabilityCard,
+:global(html[data-motion="reduced"]) .workflowStep,
+:global(html[data-motion="reduced"]) .principleCard,
+:global(html[data-motion="reduced"]) .interestCard,
+:global(html[data-motion="reduced"]) .profileLink,
+:global(html[data-motion="reduced"]) .biographyDetails summary svg,
+:global(html[data-motion="reduced"]) .exploreLabel svg,
+:global(html[data-motion="disabled"]) .capabilityCard,
+:global(html[data-motion="disabled"]) .workflowStep,
+:global(html[data-motion="disabled"]) .principleCard,
+:global(html[data-motion="disabled"]) .interestCard,
+:global(html[data-motion="disabled"]) .profileLink,
+:global(html[data-motion="disabled"]) .biographyDetails summary svg,
+:global(html[data-motion="disabled"]) .exploreLabel svg {
+  transition: none;
+}
+
+/* High-contrast environments */
+
+@media (forced-colors: active) {
+  .capabilityCard,
+  .identityCard,
+  .storyCard,
+  .workflowStep,
+  .principleCard,
+  .interestCard,
+  .fact,
+  .profileLink,
+  .mapCore {
+    border-color: CanvasText;
+  }
+
+  .biographyDetails summary:focus-visible,
+  .capabilitySummary:focus-visible,
+  .profileLink:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Accessible text-bearing surfaces */
+
+.about {
+  --about-readable-surface: #131e30;
+  --about-readable-tint: #1b2940;
+}
+
+:global(html[data-theme="light"]) .about {
+  --about-readable-surface: #ffffff;
+  --about-readable-tint: #eef2f7;
+}
+
+/*
+ * Keep text-bearing cards on predictable opaque surfaces.
+ * Decorative gradients must not interfere with text contrast.
+ */
+
+.identityCard,
+.interestCard,
+.sectionFooter {
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+/*
+ * Preserve the visual hierarchy of nested information cards.
+ */
+
+.monogram,
+.highlight,
+.biographyDetails,
+.objective {
+  background-color: var(--about-readable-tint);
+  background-image: none;
+}
+
+/*
+ * Retain the capability ecosystem layout while separating
+ * decorative effects from readable content.
+ */
+
+.capabilityMap {
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+.mapBackground {
+  background-image: none;
+}
+
+.mapCore,
+.capabilityCard {
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+.capabilitySummary,
+.capabilityBody {
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+.capabilitySummary {
+  border-radius: 1rem;
+}
+
+.capabilityCard[open] .capabilitySummary {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.capabilityBody {
+  border-end-start-radius: 1rem;
+  border-end-end-radius: 1rem;
+}
+
+.technologyTags span {
+  background-color: var(--about-readable-tint);
+}
+
+/*
+ * Maintain operating-system high-contrast compatibility.
+ */
+
+@media (forced-colors: active) {
+  .identityCard,
+  .interestCard,
+  .sectionFooter,
+  .monogram,
+  .highlight,
+  .biographyDetails,
+  .objective,
+  .capabilityMap,
+  .mapCore,
+  .capabilityCard,
+  .capabilitySummary,
+  .capabilityBody,
+  .technologyTags span {
+    background-color: Canvas;
+    background-image: none;
+  }
+}
+
+/* Capability map contrast isolation correction */
+
+/*
+ * The decorative layer no longer contains visible artwork.
+ * Remove it from rendering instead of retaining an empty
+ * absolutely positioned layer beneath readable content.
+ */
+
+.mapBackground {
+  display: none;
+}
+
+/*
+ * Use normal document stacking for the capability ecosystem.
+ * The map's content is already contained by its flex layout.
+ */
+
+.capabilityMap {
+  isolation: auto;
+  overflow: visible;
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+/*
+ * Explicitly establish opaque backgrounds for the map core
+ * and its text-bearing capability cards.
+ */
+
+.mapCore,
+.capabilityCard,
+.capabilitySummary,
+.capabilityBody {
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+/*
+ * Establish deterministic backgrounds directly on the
+ * remaining text elements without changing their content,
+ * typography, accessible names or interaction semantics.
+ */
+
+.mapCore > .coreLabel,
+.mapCore > strong,
+.mapCore > p,
+.capabilitySummary .cardIndex,
+.capabilitySummary .capabilityTitle,
+.capabilitySummary .capabilitySubtitle,
+.capabilitySummary .exploreLabel {
+  background-color: var(--about-readable-surface);
+  background-image: none;
+}
+
+/* Preserve the existing semantic foreground colours. */
+
+.mapCore > .coreLabel {
+  color: var(--about-accent);
+}
+
+.mapCore > strong,
+.capabilitySummary .capabilityTitle {
+  color: var(--color-text-primary);
+}
+
+.mapCore > p,
+.capabilitySummary .cardIndex,
+.capabilitySummary .capabilitySubtitle {
+  color: var(--color-text-secondary);
+}
+
+.capabilitySummary .exploreLabel {
+  color: var(--domain-accent);
+}
+
+/* Preserve operating-system high-contrast support. */
+
+@media (forced-colors: active) {
+  .capabilityMap,
+  .mapCore,
+  .capabilityCard,
+  .capabilitySummary,
+  .capabilityBody,
+  .mapCore > .coreLabel,
+  .mapCore > strong,
+  .mapCore > p,
+  .capabilitySummary .cardIndex,
+  .capabilitySummary .capabilityTitle,
+  .capabilitySummary .capabilitySubtitle,
+  .capabilitySummary .exploreLabel {
+    color: CanvasText;
+    background-color: Canvas;
+    background-image: none;
+  }
+}

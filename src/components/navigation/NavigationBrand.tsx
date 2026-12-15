@@ -1,29 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { SITE_CONFIG } from "@/config/site.config";
 
+import styles from "./NavigationBrand.module.css";
+
 interface NavigationBrandProps {
   readonly collapsed?: boolean;
-
   readonly onNavigate?: () => void;
 }
 
-export default function NavigationBrand({
-  collapsed = false,
-
-  onNavigate,
-}: NavigationBrandProps) {
+export default function NavigationBrand({ collapsed = false, onNavigate }: NavigationBrandProps) {
   const { name, initials, professionalTitle } = SITE_CONFIG.identity;
 
-  /**
-   * Only provide an explicit accessible name when
-   * the sidebar is collapsed and the full brand
-   * text is not visually displayed.
-   *
-   * In expanded and mobile layouts, allow the
-   * browser to derive the accessible name from
-   * the actual visible content.
-   */
   const accessibleName = collapsed ? `${initials} - ${name} - Home` : undefined;
 
   return (
@@ -36,12 +25,15 @@ export default function NavigationBrand({
       title={name}
       onClick={onNavigate}
     >
-      <span className="navigation-brand-mark" aria-hidden="true">
-        <span className="navigation-brand-mark-corner navigation-brand-mark-corner-top" />
-
-        <span className="navigation-brand-initials">{initials}</span>
-
-        <span className="navigation-brand-mark-corner navigation-brand-mark-corner-bottom" />
+      <span className={`navigation-brand-mark ${styles.brandMark}`} aria-hidden="true">
+        <Image
+          src="/images/logo/upethalaksiluni.png"
+          alt=""
+          width={160}
+          height={160}
+          sizes="48px"
+          className={styles.brandImage}
+        />
       </span>
 
       {!collapsed && (

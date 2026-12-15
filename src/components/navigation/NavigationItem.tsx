@@ -65,7 +65,7 @@ export default function NavigationItem({
     <li className="navigation-list-item">
       <Link
         href={item.href}
-        prefetch={normalizePathname(item.href) === "/" ? false : undefined}
+        prefetch={false}
         className="navigation-item"
         data-active={active}
         data-collapsed={collapsed}

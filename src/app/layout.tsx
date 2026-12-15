@@ -36,6 +36,22 @@ export const metadata: Metadata = {
 
   keywords: [...SITE_CONFIG.metadata.keywords],
 
+  icons: {
+    icon: [
+      {
+        url: "/images/logo/upethalaksiluni.png",
+        type: "image/png",
+      },
+    ],
+
+    apple: [
+      {
+        url: "/images/logo/upethalaksiluni.png",
+        type: "image/png",
+      },
+    ],
+  },
+
   robots: {
     index: false,
     follow: false,

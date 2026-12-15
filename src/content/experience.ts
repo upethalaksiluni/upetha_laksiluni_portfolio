@@ -1,0 +1,116 @@
+import type { ProfessionalExperience } from "@/types/experience";
+
+export const PROFESSIONAL_EXPERIENCE = [
+  {
+    id: "cyber-intel-software-engineer",
+    organisation: "Cyber-Intel Online Private Limited",
+    position: "Software Engineer",
+    employmentType: "full-time",
+    location: "Kiribathgoda, Sri Lanka",
+    startDate: "2025-06-05",
+    endDate: null,
+    status: "unconfirmed",
+    dateLabel: "From June 2025",
+    summary:
+      "Progressed into a full-time software engineering role following the successful completion of a six-month DevOps and full-stack development internship.",
+    responsibilities: [
+      "Developed and maintained full-stack software applications.",
+      "Contributed to multi-tier application architecture and backend services.",
+      "Supported database design, optimisation and data-driven application functionality.",
+      "Developed responsive user interfaces and integrated application services.",
+      "Participated in application testing, debugging and security improvements.",
+      "Supported cloud deployment and system integration activities.",
+      "Collaborated with engineering teams on commercial and public-sector software solutions.",
+    ],
+    capabilities: [
+      "Software Engineering",
+      "Full-Stack Development",
+      "Backend Development",
+      "REST APIs",
+      "Database Engineering",
+      "System Integration",
+      "Cloud Deployment",
+      "Software Testing",
+    ],
+    contributionIds: [
+      "corporate-web-platforms",
+      "public-sector-platforms",
+      "hospitality-websites",
+      "point-of-sale-systems",
+      "cloud-applications",
+      "mobile-applications",
+    ],
+    displayOrder: 1,
+    published: true,
+  },
+  {
+    id: "iterdx-technology-leadership",
+    organisation: "IterDX Global (PVT) Ltd",
+    position: "Chief Technology Officer",
+    employmentType: "leadership",
+    location: "Sri Lanka",
+    startDate: "2025-12",
+    endDate: "2026-04",
+    status: "completed",
+    dateLabel: "December 2025 – April 2026",
+    summary:
+      "Contributed to technology strategy, technical planning and software architecture in alignment with organisational priorities.",
+    responsibilities: [
+      "Supported technology strategy and technical decision-making.",
+      "Contributed to software architecture and implementation planning.",
+      "Participated in technology evaluation.",
+      "Collaborated with leadership and technical teams.",
+      "Supported the alignment of technology initiatives with business requirements.",
+    ],
+    capabilities: [
+      "Technology Strategy",
+      "Technical Leadership",
+      "Software Architecture",
+      "Technology Evaluation",
+      "Project Planning",
+      "Business Alignment",
+    ],
+    contributionIds: [],
+    displayOrder: 2,
+    published: false,
+  },
+  {
+    id: "cyber-intel-devops-intern",
+    organisation: "Cyber-Intel Online Private Limited",
+    position: "DevOps Intern — Full-Stack Developer",
+    employmentType: "internship",
+    location: "Kiribathgoda, Sri Lanka",
+    startDate: "2024-12-04",
+    endDate: "2025-06-04",
+    status: "completed",
+    dateLabel: "December 2024 – June 2025",
+    summary:
+      "Completed a structured six-month internship focused on full-stack development, collaborative engineering and DevOps workflows.",
+    responsibilities: [
+      "Supported frontend and backend application development.",
+      "Participated in collaborative software development activities.",
+      "Assisted with database operations and application integration.",
+      "Supported software testing and technical troubleshooting.",
+      "Contributed to application deployment and DevOps activities.",
+      "Developed practical experience across multiple application layers.",
+    ],
+    capabilities: [
+      "Full-Stack Development",
+      "DevOps",
+      "Frontend Development",
+      "Backend Development",
+      "Database Management",
+      "Software Testing",
+      "Team Collaboration",
+    ],
+    contributionIds: [],
+    displayOrder: 3,
+    published: true,
+  },
+] as const satisfies readonly ProfessionalExperience[];
+
+export function getPublishedExperience(): ProfessionalExperience[] {
+  return PROFESSIONAL_EXPERIENCE.filter((experience) => experience.published).sort(
+    (first, second) => first.displayOrder - second.displayOrder,
+  );
+}

@@ -44,7 +44,7 @@ export default function Footer() {
 
                 {availableLinks.map((item) => (
                   <li key={item.id}>
-                    <Link href={item.href} prefetch={item.href === "/" ? false : undefined}>
+                    <Link href={item.href} prefetch={false}>
                       {item.label}
                     </Link>
                   </li>

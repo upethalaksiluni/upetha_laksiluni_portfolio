@@ -1,0 +1,533 @@
+.page {
+  width: 100%;
+  max-width: var(--container-width, 1440px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: var(--space-8);
+}
+
+.heroContent {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-4);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heroContent h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.5vw, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.heroContent h1 span {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-primary);
+}
+
+.heroDescription {
+  max-width: 620px;
+  margin: var(--space-6) 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.85;
+}
+
+.heroVisual {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.visualHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+}
+
+.visualIndicator {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.progression {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-6);
+}
+
+.progressionNode {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-secondary);
+  text-align: center;
+}
+
+.progressionNode svg {
+  color: var(--color-primary);
+}
+
+.progressionNode strong {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+.progressionNode > span:last-child {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.6;
+}
+
+.progressionNumber {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.progressionConnector {
+  display: flex;
+  justify-content: center;
+  color: var(--color-primary);
+}
+
+.visualCaption {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.7;
+  text-align: center;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.metricCard {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-4);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.metricIcon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-primary);
+}
+
+.metricContent {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.metricValue {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  scroll-margin-top: 110px;
+}
+
+.sectionHeading {
+  max-width: 850px;
+  margin-bottom: var(--space-8);
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.sectionHeading > p:last-child {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: 1.8;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 0 0 66px;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 22px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary),
+    var(--color-innovation),
+    var(--color-border)
+  );
+  content: "";
+}
+
+.timelineItem {
+  position: relative;
+  min-width: 0;
+}
+
+.timelineMarker {
+  position: absolute;
+  top: 0;
+  left: -66px;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.emptyState {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+}
+
+.engineeringGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.engineeringCard {
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration-normal),
+    transform var(--duration-normal);
+}
+
+.engineeringHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.engineeringHeader > span {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.engineeringIcon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  color: var(--color-primary);
+}
+
+.engineeringCard h3 {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.engineeringCard p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}
+
+.pathway {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pathwayCard {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.pathwayCard::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(to right, var(--color-primary), var(--color-innovation));
+  content: "";
+}
+
+.pathwayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-primary);
+}
+
+.pathwayNumber {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+}
+
+.pathwayCard h3 {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.pathwayCard p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}
+
+.closing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-block: clamp(3.5rem, 7vw, 6rem) var(--space-8);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.closingIcon {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-elevated);
+  color: var(--color-primary);
+}
+
+.closingContent {
+  min-width: 0;
+}
+
+.closingContent h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  line-height: 1.4;
+}
+
+.closingContent p {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .engineeringCard:hover {
+    border-color: var(--color-primary);
+  }
+
+  :global(html[data-motion="full"]) .engineeringCard:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 1439px) {
+  .pathway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1279px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroVisual {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .engineeringGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metricCard {
+    gap: var(--space-4);
+  }
+
+  .timeline {
+    padding-left: 46px;
+  }
+
+  .timeline::before {
+    left: 15px;
+  }
+
+  .timelineMarker {
+    left: -46px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .timelineMarker svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 639px) {
+  .page {
+    padding: var(--space-4);
+  }
+
+  .hero {
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  .heroContent h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .heroContent > a {
+    width: 100%;
+  }
+
+  .engineeringGrid,
+  .pathway {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline {
+    gap: var(--space-5);
+    padding-left: 0;
+  }
+
+  .timeline::before,
+  .timelineMarker {
+    display: none;
+  }
+
+  .engineeringCard {
+    padding: var(--space-5);
+  }
+
+  .closing {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .closingIcon {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engineeringCard {
+    transition: none;
+    transform: none;
+  }
+}
+
+:global(html[data-motion="reduced"]) .engineeringCard,
+:global(html[data-motion="disabled"]) .engineeringCard {
+  transition: none;
+  transform: none;
+}

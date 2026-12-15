@@ -125,19 +125,22 @@ async function expectNoOverflow(page) {
 }
 
 async function expectMotionSuppressed(page) {
-  const duration = await page.locator(".status-panel").evaluate((element) => {
-    const values = getComputedStyle(element).animationDuration.split(",");
+  const duration = await page
+    .locator("#animation-preview .viewport-reveal")
+    .first()
+    .evaluate((element) => {
+      const values = getComputedStyle(element).animationDuration.split(",");
 
-    return Math.max(
-      ...values.map((value) => {
-        const duration = value.trim();
+      return Math.max(
+        ...values.map((value) => {
+          const duration = value.trim();
 
-        return duration.endsWith("ms")
-          ? Number.parseFloat(duration)
-          : Number.parseFloat(duration) * 1000;
-      }),
-    );
-  });
+          return duration.endsWith("ms")
+            ? Number.parseFloat(duration)
+            : Number.parseFloat(duration) * 1000;
+        }),
+      );
+    });
 
   expect(duration).toBeLessThanOrEqual(1);
 }

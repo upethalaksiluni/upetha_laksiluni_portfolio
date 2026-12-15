@@ -229,6 +229,7 @@ async function verifyShellPreflight() {
       page.getByRole("heading", {
         name: "Upetha Laksiluni",
         exact: true,
+        level: 1,
       }),
     ).toBeVisible();
 
@@ -662,7 +663,24 @@ async function main() {
   await runTest("SH-009", "Planned routes remain non-interactive", async ({ page }) => {
     const planned = desktopNavigation(page).locator(".navigation-item-unavailable");
 
-    await expect(planned).toHaveCount(13);
+    await expect(planned).toHaveCount(11);
+
+    const about = desktopNavigation(page).getByRole("link", {
+      name: "About",
+      exact: true,
+    });
+
+    await expect(about).toHaveAttribute("href", "/about");
+
+    await expect(about).not.toHaveAttribute("aria-disabled", "true");
+
+    const experience = desktopNavigation(page).getByRole("link", {
+      name: "Experience",
+      exact: true,
+    });
+
+    await expect(experience).toHaveAttribute("href", "/experience");
+    await expect(experience).not.toHaveAttribute("aria-disabled", "true");
 
     for (const item of await planned.all()) {
       await expect(item).toHaveAttribute("aria-disabled", "true");
@@ -671,6 +689,14 @@ async function main() {
 
       assert.equal(await item.evaluate((element) => element.tabIndex), -1);
     }
+
+    await experience.click();
+
+    await expect(page).toHaveURL(new URL("/experience", BASE_URL).href);
+
+    await expect(experience).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expectNoOverflow(page);
   });
 
   /* ----------------------------------------------
@@ -848,6 +874,21 @@ async function main() {
     await expectDrawerClosed(page);
 
     assert.equal(new URL(page.url()).pathname, "/");
+
+    await openMobileDrawer(page);
+
+    await mobileDialog(page)
+      .getByRole("link", {
+        name: "Experience",
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL(new URL("/experience", BASE_URL).href);
+
+    await expectDrawerClosed(page);
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expectNoOverflow(page);
   });
 
   /* ----------------------------------------------
@@ -896,12 +937,19 @@ async function main() {
   heading("5. ACCESSIBILITY AND LINKS");
 
   await runTest("SH-022", "Skip-to-content keyboard navigation", async ({ page }) => {
-    await page.keyboard.press("Tab");
+    await page.locator("[data-globe-intro]").waitFor({
+      state: "detached",
+      timeout: 15000,
+    });
 
     const skipLink = page.getByRole("link", {
       name: "Skip to main content",
       exact: true,
     });
+
+    await expect(skipLink).toHaveCount(1);
+
+    await page.keyboard.press("Tab");
 
     await expect(skipLink).toBeFocused();
 
@@ -1072,6 +1120,7 @@ async function main() {
       page.getByRole("heading", {
         name: "Upetha Laksiluni",
         exact: true,
+        level: 1,
       }),
     ).toBeVisible();
 

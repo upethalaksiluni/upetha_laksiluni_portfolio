@@ -40,7 +40,7 @@ const EXPECTED_CARD_IDS = Object.freeze([
   "progressive-enhancement",
 ]);
 
-const EXPECTED_REVEAL_COUNT = 9;
+const EXPECTED_REVEAL_COUNT = 8;
 
 /* ==================================================
    EXECUTION STATE
@@ -273,6 +273,7 @@ async function verifyPrimaryHeading() {
     page.getByRole("heading", {
       name: "Upetha Laksiluni",
       exact: true,
+      level: 1,
     }),
   ).toBeVisible({
     timeout: TIMEOUT,

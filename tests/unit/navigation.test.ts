@@ -68,10 +68,30 @@ describe("Navigation configuration", () => {
     expect(home?.availability).toBe("available");
   });
 
+  it("defines the about page as available", () => {
+    const about = NAVIGATION_ITEMS.find((item) => item.id === "about");
+
+    expect(about?.availability).toBe("available");
+
+    expect(about?.href).toBe("/about");
+  });
+
   it("does not mark unfinished routes as available", () => {
-    const unfinishedRoutes = ALL_NAVIGATION_ITEMS.filter((item) => item.id !== "home");
+    const unfinishedRoutes = ALL_NAVIGATION_ITEMS.filter(
+      (item) => !["home", "about", "experience"].includes(item.id),
+    );
+
+    expect(unfinishedRoutes).toHaveLength(12);
 
     expect(unfinishedRoutes.every((item) => item.availability === "planned")).toBe(true);
+  });
+
+  it("exposes exactly the implemented routes", () => {
+    const availableRoutes = ALL_NAVIGATION_ITEMS.filter(
+      (item) => item.availability === "available",
+    ).map((item) => item.id);
+
+    expect(availableRoutes).toEqual(["home", "about", "experience"]);
   });
 });
 
@@ -158,6 +178,16 @@ describe("Navigation availability", () => {
     }
 
     expect(isNavigationItemAvailable(home)).toBe(true);
+  });
+
+  it("recognizes About as an available route", () => {
+    const about = NAVIGATION_ITEMS.find((item) => item.id === "about");
+
+    if (!about) {
+      throw new Error("About navigation item is missing.");
+    }
+
+    expect(isNavigationItemAvailable(about)).toBe(true);
   });
 
   it("recognizes a planned route", () => {
@@ -258,5 +288,31 @@ describe("Sidebar server-side storage safety", () => {
 
   it("returns a safe preference without window", () => {
     expect(getSidebarPreference()).toBe("expanded");
+  });
+});
+
+describe("Experience navigation", () => {
+  it("defines Experience as an available route", () => {
+    const experience = NAVIGATION_ITEMS.find((item) => item.id === "experience");
+
+    expect(experience?.href).toBe("/experience");
+    expect(experience?.availability).toBe("available");
+  });
+
+  it("recognizes the active Experience route", () => {
+    expect(getActiveNavigationItem("/experience")?.id).toBe("experience");
+
+    expect(getActiveNavigationItem("/experience-old")).toBeUndefined();
+  });
+
+  it("returns the Experience page title", () => {
+    expect(getNavigationPageTitle("/experience")).toBe("Experience");
+  });
+
+  it("generates the Experience breadcrumb", () => {
+    expect(getBreadcrumbItems("/experience")).toEqual([
+      { label: "Home", href: "/" },
+      { label: "Experience" },
+    ]);
   });
 });

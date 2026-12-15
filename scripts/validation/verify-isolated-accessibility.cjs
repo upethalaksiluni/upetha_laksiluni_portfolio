@@ -277,6 +277,23 @@ async function waitForHydration() {
 
   console.log("Animation hydration: PASS");
   console.log("Theme hydration: PASS");
+
+  // Wait for the introduction to complete naturally.
+  // Do not bypass the introduction or modify application state.
+  const introOverlay = page.locator("[data-globe-intro]");
+
+  await introOverlay.waitFor({
+    state: "detached",
+    timeout: 15000,
+  });
+
+  await expect(introOverlay).toHaveCount(0);
+
+  await expect(page.locator("#hero")).toBeVisible({
+    timeout: TIMEOUT,
+  });
+
+  console.log("Introduction overlay detached: PASS");
 }
 
 async function selectTheme(theme) {
@@ -771,13 +788,14 @@ async function main() {
           name: "Upetha Laksiluni",
 
           exact: true,
+          level: 1,
         }),
       ).toBeVisible({
         timeout: TIMEOUT,
       });
     });
 
-    await runStep("Wait for application hydration", waitForHydration, 20000);
+    await runStep("Wait for application hydration", waitForHydration, 40000);
 
     await runStep(`Select ${scenario.theme} theme`, () => selectTheme(scenario.theme), 20000);
 
@@ -788,6 +806,8 @@ async function main() {
     await runStep("Wait for visual stability", waitForVisualStability, 15000);
 
     await runStep("Collect pre-scan page diagnostics", async () => {
+      await expect(page.locator("[data-globe-intro]")).toHaveCount(0);
+
       const diagnostics = await collectPageDiagnostics();
 
       console.log(JSON.stringify(diagnostics, null, 2));
@@ -812,6 +832,8 @@ async function main() {
         accessibilityResult.violations,
         JSON.stringify(accessibilityResult.violations, null, 2),
       ).toEqual([]);
+
+      await expect(page.locator("[data-globe-intro]")).toHaveCount(0);
 
       const diagnostics = await collectPageDiagnostics();
 
