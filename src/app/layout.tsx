@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import AppShell from "@/components/layout/AppShell";
-
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import NavigationProvider from "@/components/providers/NavigationProvider";
 import AnimationProvider from "@/components/providers/AnimationProvider";
+import SimpleIntro from "@/components/intro/SimpleIntro";
 
 import { SITE_CONFIG } from "@/config/site.config";
-
 import { NAVIGATION_CONFIG } from "@/config/navigation.config";
 
 import { THEME_CONFIG, THEME_INITIALIZATION_SCRIPT } from "@/config/theme.config";
@@ -20,7 +19,6 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: {
     default: SITE_CONFIG.metadata.defaultTitle,
-
     template: SITE_CONFIG.metadata.titleTemplate,
   },
 
@@ -78,6 +76,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <ThemeProvider>
           <NavigationProvider>
             <AnimationProvider>
+              <SimpleIntro />
+
               <a className="skip-link" href={`#${NAVIGATION_CONFIG.mainContentId}`} tabIndex={0}>
                 Skip to main content
               </a>
