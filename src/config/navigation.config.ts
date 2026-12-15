@@ -52,7 +52,7 @@ export const NAVIGATION_GROUPS = [
         icon: "skills",
         description: "Technical and multidisciplinary professional skills.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
     ],
   },

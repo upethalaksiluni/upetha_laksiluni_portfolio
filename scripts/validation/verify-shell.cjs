@@ -663,7 +663,7 @@ async function main() {
   await runTest("SH-009", "Planned routes remain non-interactive", async ({ page }) => {
     const planned = desktopNavigation(page).locator(".navigation-item-unavailable");
 
-    await expect(planned).toHaveCount(11);
+    await expect(planned).toHaveCount(10);
 
     const about = desktopNavigation(page).getByRole("link", {
       name: "About",
@@ -695,6 +695,20 @@ async function main() {
     await expect(page).toHaveURL(new URL("/experience", BASE_URL).href);
 
     await expect(experience).toHaveAttribute("aria-current", "page");
+
+    const skills = desktopNavigation(page).getByRole("link", {
+      name: "Skills",
+      exact: true,
+    });
+
+    await expect(skills).toHaveAttribute("href", "/skills");
+    await expect(skills).not.toHaveAttribute("aria-disabled", "true");
+
+    await skills.click();
+
+    await expect(page).toHaveURL(new URL("/skills", BASE_URL).href);
+    await expect(skills).toHaveAttribute("aria-current", "page");
+    await expect(experience).not.toHaveAttribute("aria-current", "page");
     await expect(page.locator("main h1")).toHaveCount(1);
     await expectNoOverflow(page);
   });

@@ -78,10 +78,10 @@ describe("Navigation configuration", () => {
 
   it("does not mark unfinished routes as available", () => {
     const unfinishedRoutes = ALL_NAVIGATION_ITEMS.filter(
-      (item) => !["home", "about", "experience"].includes(item.id),
+      (item) => !["home", "about", "experience", "skills"].includes(item.id),
     );
 
-    expect(unfinishedRoutes).toHaveLength(12);
+    expect(unfinishedRoutes).toHaveLength(11);
 
     expect(unfinishedRoutes.every((item) => item.availability === "planned")).toBe(true);
   });
@@ -91,7 +91,7 @@ describe("Navigation configuration", () => {
       (item) => item.availability === "available",
     ).map((item) => item.id);
 
-    expect(availableRoutes).toEqual(["home", "about", "experience"]);
+    expect(availableRoutes).toEqual(["home", "about", "experience", "skills"]);
   });
 });
 

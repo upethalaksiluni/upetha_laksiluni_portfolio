@@ -1,0 +1,282 @@
+.metricsSection {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4, 1rem);
+  margin: 0;
+  padding: 0;
+}
+
+.metric {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-areas:
+    "icon"
+    "value"
+    "label";
+  align-content: start;
+
+  min-width: 0;
+  min-height: 168px;
+
+  padding: clamp(1.125rem, 2vw, 1.5rem);
+
+  overflow: hidden;
+
+  color: #f8fafc;
+  background-color: #131d2d;
+
+  border: 1px solid #344155;
+  border-radius: 1.125rem;
+
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.metric::before {
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  right: 0;
+  left: 0;
+
+  height: 2px;
+
+  content: "";
+
+  opacity: 0;
+
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+
+  transition: opacity 250ms ease;
+}
+
+.metricIcon {
+  grid-area: icon;
+
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  margin-bottom: 0.75rem;
+
+  color: #a5b4fc;
+}
+
+.metricValue {
+  grid-area: value;
+
+  display: block;
+
+  min-width: 0;
+
+  margin: 0 0 0.75rem;
+
+  color: #f8fafc;
+
+  font-family: var(--font-heading, inherit);
+
+  font-size: clamp(2rem, 3.5vw, 3.125rem);
+
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.metricLabel {
+  grid-area: label;
+
+  margin: 0;
+
+  color: #cbd5e1;
+
+  font-size: 0.875rem;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.metricNote {
+  margin: 1rem 0 0;
+
+  color: #cbd5e1;
+
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.screenReaderOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+/* Full-motion interactive treatment. */
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-motion="full"]) .metric:hover {
+    transform: translateY(-4px);
+
+    border-color: #818cf8;
+
+    box-shadow: 0 12px 28px rgb(0 0 0 / 16%);
+  }
+
+  .metric:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Light theme. */
+
+:global(html[data-theme="light"]) .metric {
+  color: #0f172a;
+
+  background-color: #ffffff;
+
+  border-color: #cbd5e1;
+}
+
+:global(html[data-theme="light"]) .metricIcon {
+  color: #4338ca;
+}
+
+:global(html[data-theme="light"]) .metricValue {
+  color: #0f172a;
+}
+
+:global(html[data-theme="light"]) .metricLabel,
+:global(html[data-theme="light"]) .metricNote {
+  color: #475569;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-theme="light"][data-motion="full"]) .metric:hover {
+    border-color: #6366f1;
+
+    box-shadow: 0 12px 28px rgb(15 23 42 / 9%);
+  }
+}
+
+/* Tablet and narrow desktop layouts. */
+
+@media (max-width: 1100px) {
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile layout. */
+
+@media (max-width: 600px) {
+  .metricsGrid {
+    gap: 0.75rem;
+  }
+
+  .metric {
+    min-height: 144px;
+
+    padding: 1rem;
+
+    border-radius: 0.875rem;
+  }
+
+  .metricValue {
+    font-size: 2.125rem;
+  }
+
+  .metricLabel {
+    font-size: 0.8125rem;
+  }
+
+  .metricNote {
+    font-size: 0.75rem;
+  }
+}
+
+/* Very narrow mobile layouts. */
+
+@media (max-width: 340px) {
+  .metricsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metric {
+    min-height: 132px;
+  }
+}
+
+/* Explicit animation preference support. */
+
+:global(html[data-motion="reduced"]) .metric,
+:global(html[data-motion="disabled"]) .metric {
+  transform: none;
+
+  transition: none;
+}
+
+:global(html[data-motion="reduced"]) .metric:hover,
+:global(html[data-motion="disabled"]) .metric:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric,
+  .metric::before {
+    transition: none;
+  }
+
+  .metric:hover {
+    transform: none;
+  }
+}
+
+/* Windows High Contrast and forced colours. */
+
+@media (forced-colors: active) {
+  .metric {
+    color: CanvasText;
+
+    background: Canvas;
+
+    border: 1px solid CanvasText;
+
+    box-shadow: none;
+  }
+
+  .metricIcon,
+  .metricValue,
+  .metricLabel,
+  .metricNote {
+    color: CanvasText;
+  }
+
+  .metric::before {
+    display: none;
+  }
+}

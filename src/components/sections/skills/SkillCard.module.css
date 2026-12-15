@@ -1,0 +1,249 @@
+.card {
+  --skill-card-accent: #a5b4fc;
+
+  min-width: 0;
+  align-self: start;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  background-color: var(--skills-surface, #131e30);
+  border: 1px solid var(--skills-border, #344258);
+  border-radius: var(--radius-md, 0.75rem);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.card[data-skill-classification="professional"] {
+  --skill-card-accent: #a5b4fc;
+}
+
+.card[data-skill-classification="project"] {
+  --skill-card-accent: #67e8f9;
+}
+
+.card[data-skill-classification="academic-research"] {
+  --skill-card-accent: #c4b5fd;
+}
+
+.card[data-skill-classification="developing"] {
+  --skill-card-accent: #cbd5e1;
+}
+
+:global(html[data-theme="light"]) .card {
+  --skill-card-accent: #4338ca;
+}
+
+:global(html[data-theme="light"]) .card[data-skill-classification="project"] {
+  --skill-card-accent: #0e7490;
+}
+
+:global(html[data-theme="light"]) .card[data-skill-classification="academic-research"] {
+  --skill-card-accent: #6d28d9;
+}
+
+:global(html[data-theme="light"]) .card[data-skill-classification="developing"] {
+  --skill-card-accent: #475569;
+}
+
+.card:hover,
+.card[open] {
+  border-color: var(--skill-card-accent);
+}
+
+.summary {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::marker {
+  content: "";
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--skill-card-accent);
+  outline-offset: -4px;
+  border-radius: var(--radius-md, 0.75rem);
+}
+
+.icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  color: var(--skill-card-accent);
+  background-color: var(--skills-tint, #1b2940);
+  border: 1px solid var(--skills-border, #344258);
+  border-radius: 0.625rem;
+}
+
+.identity {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  color: var(--color-text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.classification {
+  color: var(--skill-card-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: transform 180ms ease;
+}
+
+.card[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-top: 1px solid var(--skills-border, #344258);
+}
+
+.description,
+.evidenceRecord p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.detailGroup,
+.evidence {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.detailLabel {
+  color: var(--color-text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  max-width: 100%;
+  padding: 0.375rem 0.625rem;
+  color: var(--color-text-secondary);
+  background-color: var(--skills-tint, #1b2940);
+  border: 1px solid var(--skills-border, #344258);
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.evidenceRecord {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  background-color: var(--skills-tint, #1b2940);
+  border-radius: 0.625rem;
+}
+
+.evidenceRecord strong {
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.verification {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 479px) {
+  .summary {
+    gap: 0.625rem;
+    padding: 0.875rem;
+  }
+
+  .icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .body {
+    padding: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .chevron {
+    transition: none;
+  }
+}
+
+:global(html[data-motion="reduced"]) .card,
+:global(html[data-motion="reduced"]) .chevron,
+:global(html[data-motion="disabled"]) .card,
+:global(html[data-motion="disabled"]) .chevron {
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .card,
+  .icon,
+  .tags li,
+  .evidenceRecord {
+    color: CanvasText;
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .name,
+  .classification,
+  .description,
+  .detailLabel,
+  .evidenceRecord strong,
+  .evidenceRecord p,
+  .verification,
+  .chevron {
+    color: CanvasText;
+  }
+
+  .summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
