@@ -67,7 +67,7 @@ export const NAVIGATION_GROUPS = [
         icon: "projects",
         description: "Software engineering projects and case studies.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "contributions",

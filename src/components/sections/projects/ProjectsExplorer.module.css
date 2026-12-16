@@ -1,0 +1,541 @@
+.explorer {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+
+.heading {
+  display: grid;
+  gap: 10px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--projects-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  margin: 0;
+  color: var(--projects-text);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.3;
+}
+
+.description {
+  max-width: 760px;
+  margin: 0;
+  color: var(--projects-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.toolbar {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: clamp(14px, 2.5vw, 24px);
+  color: var(--projects-text);
+  background: var(--projects-surface);
+  border: 1px solid var(--projects-border);
+  border-radius: 18px;
+}
+
+.searchRow {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.searchField {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 14px;
+  color: var(--projects-muted);
+  background: var(--projects-surface-secondary);
+  border: 1px solid var(--projects-border);
+  border-radius: 10px;
+}
+
+.searchField svg {
+  flex-shrink: 0;
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 0;
+  color: var(--projects-text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.searchField input::placeholder {
+  color: var(--projects-muted);
+  opacity: 1;
+}
+
+.searchField:focus-within {
+  outline: 2px solid var(--projects-accent);
+  outline-offset: 2px;
+}
+
+.controlButton,
+.categoryButton,
+.clearButton,
+.pageButton,
+.viewToggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--projects-text);
+  background: var(--projects-surface-secondary);
+  border: 1px solid var(--projects-border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.controlButton svg,
+.categoryButton svg,
+.clearButton svg,
+.pageButton svg,
+.viewToggle svg {
+  flex-shrink: 0;
+}
+
+.controlButton:hover:not(:disabled),
+.categoryButton:hover:not(:disabled),
+.clearButton:hover:not(:disabled),
+.pageButton:hover:not(:disabled),
+.viewToggle button:hover {
+  border-color: var(--projects-accent);
+  color: var(--projects-accent);
+}
+
+.controlButton[aria-expanded="true"],
+.categoryButton[aria-pressed="true"],
+.viewToggle button[aria-pressed="true"] {
+  color: var(--projects-accent);
+  background: var(--projects-surface-secondary);
+  border-color: var(--projects-accent);
+}
+
+.filterCount,
+.categoryCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding-inline: 6px;
+  color: var(--projects-text);
+  background: var(--projects-surface);
+  border: 1px solid var(--projects-border);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.categoryButton {
+  justify-content: space-between;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.advancedFilters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding-block: 18px;
+  border-top: 1px solid var(--projects-border);
+  border-bottom: 1px solid var(--projects-border);
+}
+
+.advancedFilters[hidden] {
+  display: none;
+}
+
+.selectField,
+.sortField {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: var(--projects-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.selectField select,
+.sortField select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--projects-text);
+  background: var(--projects-surface-secondary);
+  border: 1px solid var(--projects-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+:global(html[data-theme="light"]) .selectField select,
+:global(html[data-theme="light"]) .sortField select {
+  color-scheme: light;
+}
+
+.checkboxField {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--projects-text);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.checkboxField input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--projects-indigo);
+  cursor: pointer;
+}
+
+.checkboxField svg {
+  flex-shrink: 0;
+  color: var(--projects-indigo);
+}
+
+.toolbarFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.resultCount {
+  margin: 0;
+  color: var(--projects-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultCount strong {
+  color: var(--projects-accent);
+  font-weight: 700;
+}
+
+.viewControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sortField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sortField select {
+  width: auto;
+  max-width: 100%;
+}
+
+.viewToggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--projects-surface-secondary);
+  border: 1px solid var(--projects-border);
+  border-radius: 10px;
+}
+
+.viewToggle button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 7px;
+}
+
+.clearButton {
+  background: transparent;
+}
+
+.clearButton:disabled,
+.pageButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2.5vw, 24px);
+  min-width: 0;
+}
+
+.results[data-view="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.resultItem {
+  width: 100%;
+  min-width: 0;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--projects-border);
+}
+
+.paginationSummary {
+  margin: 0;
+  color: var(--projects-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pageButton {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.pageIndicator {
+  min-width: 92px;
+  color: var(--projects-text);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(24px, 5vw, 56px);
+  color: var(--projects-text);
+  background: var(--projects-surface);
+  border: 1px dashed var(--projects-border);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  color: var(--projects-accent);
+  background: var(--projects-surface-secondary);
+  border: 1px solid var(--projects-border);
+  border-radius: 20px;
+}
+
+.emptyState h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.emptyState p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--projects-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.noScript {
+  color: var(--projects-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.explorer button:focus-visible,
+.explorer select:focus-visible,
+.checkboxField input:focus-visible {
+  outline: 2px solid var(--projects-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .advancedFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbarFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 700px) {
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advancedFilters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viewControls {
+    width: 100%;
+  }
+
+  .sortField {
+    width: 100%;
+  }
+
+  .sortField select {
+    flex: 1;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .paginationSummary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchRow {
+    flex-direction: column;
+  }
+
+  .searchRow > button {
+    align-self: flex-end;
+  }
+
+  .toolbar {
+    padding: 12px;
+  }
+
+  .categories {
+    gap: 6px;
+  }
+
+  .categoryButton {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .searchField input {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer button,
+  .explorer select {
+    transition: none;
+  }
+}
+
+:global(html[data-motion="reduced"]) .explorer button,
+:global(html[data-motion="disabled"]) .explorer button {
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .toolbar,
+  .searchField,
+  .emptyState,
+  .emptyIcon,
+  .categoryCount,
+  .filterCount {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .controlButton[aria-expanded="true"],
+  .categoryButton[aria-pressed="true"],
+  .viewToggle button[aria-pressed="true"] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .explorer button:focus-visible,
+  .explorer select:focus-visible,
+  .searchField:focus-within {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,277 @@
+.animationRoot {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   Engineering visual
+   ========================================= */
+
+.animationRoot [data-project-engineering-visual] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.animationRoot [data-project-visual-grid] {
+  pointer-events: none;
+}
+
+.animationRoot [data-project-visual-node],
+.animationRoot [data-project-visual-core] {
+  position: relative;
+  isolation: isolate;
+}
+
+.animationRoot [data-project-visual-node] svg,
+.animationRoot [data-project-visual-core] svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   Animated engineering data connections
+   ========================================= */
+
+.animationRoot [data-project-visual-core]::before,
+.animationRoot [data-project-visual-core]::after {
+  position: absolute;
+  z-index: -1;
+  width: 2px;
+  height: 12px;
+  left: 50%;
+  background: linear-gradient(to bottom, transparent, #22d3ee, transparent);
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+}
+
+.animationRoot [data-project-visual-core]::before {
+  top: -13px;
+}
+
+.animationRoot [data-project-visual-core]::after {
+  bottom: -13px;
+}
+
+/* =========================================
+   Statistics
+   ========================================= */
+
+.animationRoot [data-project-metric-value] {
+  font-variant-numeric: tabular-nums;
+}
+
+.animationRoot [data-project-metric-card] {
+  min-width: 0;
+}
+
+.animationRoot [data-project-metric-card] svg {
+  transition:
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+/* =========================================
+   Full motion policy
+   ========================================= */
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"]
+  [data-project-visual-node] {
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-node]
+  svg {
+  animation: nodeFloat 3s ease-in-out 2;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-node="architecture"]
+  svg {
+  animation-delay: 200ms;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-node="quality"]
+  svg {
+  animation-delay: 400ms;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-node="source"]
+  svg {
+  animation-delay: 600ms;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-core]
+  svg {
+  animation: engineeringPulse 2.5s ease-in-out 2;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-core]::before {
+  animation: connectionFlow 1.5s ease-in-out 3;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-core]::after {
+  animation: connectionFlow 1.5s ease-in-out 3;
+  animation-delay: 350ms;
+}
+
+:global(html[data-motion="full"])
+  .animationRoot[data-project-animation="enabled"][data-project-visual-active="true"]
+  [data-project-visual-grid] {
+  animation: gridMovement 4s ease-in-out 1;
+}
+
+/* =========================================
+   Desktop interactive effects
+   ========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-motion="full"])
+    .animationRoot[data-project-animation="enabled"]
+    [data-project-visual-node]:hover {
+    transform: translateY(-3px);
+    border-color: #818cf8;
+  }
+
+  :global(html[data-motion="full"])
+    .animationRoot[data-project-animation="enabled"]
+    [data-project-metric-card]:hover
+    svg {
+    transform: translateY(-2px) scale(1.12);
+  }
+
+  :global(html[data-motion="full"])
+    .animationRoot[data-project-animation="enabled"]
+    [data-project-metric-card] {
+    transition:
+      transform 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  :global(html[data-motion="full"])
+    .animationRoot[data-project-animation="enabled"]
+    [data-project-metric-card]:hover {
+    transform: translateY(-4px);
+    border-color: #818cf8;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 10%);
+  }
+
+  :global(html[data-motion="full"])
+    .animationRoot[data-project-animation="enabled"]
+    [data-project-cover-image] {
+    transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(html[data-motion="full"])
+    .animationRoot[data-project-animation="enabled"]
+    [data-project-cover]:hover
+    [data-project-cover-image] {
+    transform: scale(1.045);
+  }
+}
+
+/* =========================================
+   Keyframes
+   ========================================= */
+
+@keyframes nodeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes engineeringPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes connectionFlow {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes gridMovement {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   Mobile performance
+   ========================================= */
+
+@media (max-width: 767px) {
+  .animationRoot [data-project-visual-grid],
+  .animationRoot [data-project-visual-node] svg {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   Reduced motion and accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animationRoot *,
+  .animationRoot *::before,
+  .animationRoot *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:global(html[data-motion="reduced"]) .animationRoot *,
+:global(html[data-motion="disabled"]) .animationRoot *,
+.animationRoot[data-project-animation="disabled"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (forced-colors: active) {
+  .animationRoot [data-project-visual-core]::before,
+  .animationRoot [data-project-visual-core]::after {
+    display: none;
+  }
+}

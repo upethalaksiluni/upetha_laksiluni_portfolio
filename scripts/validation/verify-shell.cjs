@@ -663,7 +663,7 @@ async function main() {
   await runTest("SH-009", "Planned routes remain non-interactive", async ({ page }) => {
     const planned = desktopNavigation(page).locator(".navigation-item-unavailable");
 
-    await expect(planned).toHaveCount(10);
+    await expect(planned).toHaveCount(9);
 
     const about = desktopNavigation(page).getByRole("link", {
       name: "About",

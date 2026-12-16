@@ -1,0 +1,461 @@
+.card {
+  --project-card-surface: #131d2d;
+  --project-card-border: #344155;
+  --project-card-text: #f8fafc;
+  --project-card-muted: #b8c5d6;
+  --project-card-chip: #202d42;
+  --project-card-accent: #a5b4fc;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--project-card-surface);
+  border: 1px solid var(--project-card-border);
+  border-radius: var(--radius-xl, 1.5rem);
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.cover {
+  --cover-accent: #818cf8;
+  --cover-background: #17213a;
+
+  position: relative;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  isolation: isolate;
+  background: var(--cover-background);
+  border-bottom: 1px solid var(--project-card-border);
+}
+
+.cover[data-category="artificial-intelligence"] {
+  --cover-accent: #a78bfa;
+  --cover-background: #211b3c;
+}
+
+.cover[data-category="enterprise-saas"] {
+  --cover-accent: #60a5fa;
+  --cover-background: #132c43;
+}
+
+.cover[data-category="automation"] {
+  --cover-accent: #2dd4bf;
+  --cover-background: #123b3b;
+}
+
+.cover[data-category="desktop"] {
+  --cover-accent: #fbbf24;
+  --cover-background: #332c24;
+}
+
+.coverImage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.coverGraphic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--cover-accent);
+}
+
+.coverGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(148 163 184 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 8%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, #000, transparent 85%);
+}
+
+.outerRing,
+.innerRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.outerRing {
+  width: 150px;
+  opacity: 0.2;
+}
+
+.innerRing {
+  width: 116px;
+  border-style: dashed;
+  opacity: 0.35;
+}
+
+.iconContainer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-items: center;
+  background: var(--cover-background);
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  box-shadow: 0 0 35px rgb(0 0 0 / 18%);
+}
+
+.coverCode {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  left: 14px;
+  overflow: hidden;
+  color: var(--cover-accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featuredLabel {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 10px;
+  color: #e0e7ff;
+  background: #252d4c;
+  border: 1px solid #6876b0;
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.category {
+  color: var(--project-card-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--project-card-muted);
+  font-size: 0.75rem;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status[data-status="completed"] {
+  color: #86efac;
+}
+
+.status[data-status="in-development"] {
+  color: #93c5fd;
+}
+
+.status[data-status="prototype"] {
+  color: #fcd34d;
+}
+
+.title {
+  margin: 0;
+  color: var(--project-card-text);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--project-card-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.summary {
+  margin: 0;
+  color: var(--project-card-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technology {
+  padding: 5px 9px;
+  color: var(--project-card-text);
+  background: var(--project-card-chip);
+  border: 1px solid var(--project-card-border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.verification {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--project-card-muted);
+  font-size: 0.75rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--project-card-border);
+}
+
+.repositoryCount,
+.repositoryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8125rem;
+}
+
+.repositoryCount {
+  color: var(--project-card-muted);
+}
+
+.repositoryLink {
+  min-height: 44px;
+  color: var(--project-card-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.repositoryLink:hover {
+  text-decoration: underline;
+}
+
+.caseStudyLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid #4338ca;
+  border-radius: 10px;
+  background: #4338ca;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.caseStudyLink svg {
+  flex-shrink: 0;
+}
+
+.caseStudyLink:hover {
+  border-color: #3730a3;
+  background: #3730a3;
+  color: #ffffff;
+}
+
+.details {
+  background: var(--project-card-surface);
+  border: 1px solid var(--project-card-border);
+  border-radius: 10px;
+}
+
+.detailsSummary {
+  min-height: 44px;
+  padding: 12px;
+  color: var(--project-card-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detailsContent {
+  display: grid;
+  gap: 16px;
+  padding: 12px;
+  border-top: 1px solid var(--project-card-border);
+}
+
+.detailsContent h4 {
+  margin: 0 0 6px;
+  color: var(--project-card-text);
+  font-size: 0.875rem;
+}
+
+.detailsContent p,
+.detailsContent li {
+  margin: 0;
+  color: var(--project-card-muted);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.repositoryList,
+.limitations {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.repositoryList a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--project-card-accent);
+  text-decoration: underline;
+}
+
+.card :focus-visible {
+  outline: 2px solid var(--project-card-accent);
+  outline-offset: 3px;
+}
+
+:global(html[data-theme="light"]) .card {
+  --project-card-surface: #ffffff;
+  --project-card-border: #cbd5e1;
+  --project-card-text: #0f172a;
+  --project-card-muted: #475569;
+  --project-card-chip: #eef2f7;
+  --project-card-accent: #4338ca;
+}
+
+:global(html[data-theme="light"]) .status[data-status="completed"] {
+  color: #166534;
+}
+
+:global(html[data-theme="light"]) .status[data-status="in-development"] {
+  color: #1d4ed8;
+}
+
+:global(html[data-theme="light"]) .status[data-status="prototype"] {
+  color: #92400e;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-motion="full"]) .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--project-card-accent);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  }
+}
+
+@media (max-width: 480px) {
+  .cover {
+    min-height: 0;
+  }
+
+  .metadata {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .caseStudyLink {
+    transition: none;
+  }
+}
+
+:global(html[data-motion="disabled"]) .card,
+:global(html[data-motion="reduced"]) .card {
+  transition: none;
+  transform: none;
+}
+
+:global(html[data-motion="disabled"]) .caseStudyLink,
+:global(html[data-motion="reduced"]) .caseStudyLink {
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .card,
+  .details,
+  .technology,
+  .featuredLabel {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .coverGrid,
+  .outerRing,
+  .innerRing {
+    display: none;
+  }
+
+  .repositoryLink,
+  .repositoryList a,
+  .detailsSummary {
+    color: LinkText;
+  }
+
+  .caseStudyLink {
+    color: LinkText;
+    background: Canvas;
+    border-color: LinkText;
+  }
+
+  .card :focus-visible {
+    outline-color: Highlight;
+  }
+}
