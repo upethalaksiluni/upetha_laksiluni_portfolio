@@ -109,7 +109,7 @@ export const NAVIGATION_GROUPS = [
         icon: "education",
         description: "Academic qualifications and education.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "credentials",
@@ -118,7 +118,7 @@ export const NAVIGATION_GROUPS = [
         icon: "credentials",
         description: "Certifications and professional development.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "leadership",
@@ -182,7 +182,16 @@ export const PRIVACY_NAVIGATION_ITEM = {
 
 export const FOOTER_NAVIGATION_ITEMS: readonly NavigationItem[] = [
   ...NAVIGATION_ITEMS.filter((item) =>
-    ["about", "projects", "research", "services", "resume", "contact"].includes(item.id),
+    [
+      "about",
+      "projects",
+      "research",
+      "education",
+      "credentials",
+      "services",
+      "resume",
+      "contact",
+    ].includes(item.id),
   ),
   PRIVACY_NAVIGATION_ITEM,
 ];

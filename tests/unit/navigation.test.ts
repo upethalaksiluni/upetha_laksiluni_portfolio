@@ -37,7 +37,7 @@ describe("Navigation configuration", () => {
   });
 
   it("contains seven footer navigation items", () => {
-    expect(FOOTER_NAVIGATION_ITEMS).toHaveLength(7);
+    expect(FOOTER_NAVIGATION_ITEMS).toHaveLength(9);
   });
 
   it("uses unique navigation identifiers", () => {
@@ -79,10 +79,19 @@ describe("Navigation configuration", () => {
   it("does not mark unfinished routes as available", () => {
     const unfinishedRoutes = ALL_NAVIGATION_ITEMS.filter(
       (item) =>
-        !["home", "about", "experience", "skills", "projects", "research"].includes(item.id),
+        ![
+          "home",
+          "about",
+          "experience",
+          "skills",
+          "projects",
+          "research",
+          "education",
+          "credentials",
+        ].includes(item.id),
     );
 
-    expect(unfinishedRoutes).toHaveLength(9);
+    expect(unfinishedRoutes).toHaveLength(7);
 
     expect(unfinishedRoutes.every((item) => item.availability === "planned")).toBe(true);
   });
@@ -99,6 +108,8 @@ describe("Navigation configuration", () => {
       "skills",
       "projects",
       "research",
+      "education",
+      "credentials",
     ]);
   });
 });
@@ -339,5 +350,28 @@ describe("Experience navigation", () => {
       { label: "Home", href: "/" },
       { label: "Experience" },
     ]);
+  });
+});
+
+describe("Education and credential navigation", () => {
+  for (const id of ["education", "credentials"] as const) {
+    it("makes " + id + " available", () => {
+      const item = NAVIGATION_ITEMS.find((entry) => entry.id === id);
+
+      expect(item?.availability).toBe("available");
+      expect(item?.href).toBe("/" + id);
+
+      expect(FOOTER_NAVIGATION_ITEMS.some((entry) => entry.id === id)).toBe(true);
+
+      expect(getActiveNavigationItem("/" + id)?.id).toBe(id);
+    });
+  }
+
+  it("recognizes the Education page title", () => {
+    expect(getNavigationPageTitle("/education")).toBe("Education");
+  });
+
+  it("recognizes the Credentials page title", () => {
+    expect(getNavigationPageTitle("/credentials")).toBe("Credentials");
   });
 });
