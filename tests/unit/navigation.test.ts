@@ -78,10 +78,11 @@ describe("Navigation configuration", () => {
 
   it("does not mark unfinished routes as available", () => {
     const unfinishedRoutes = ALL_NAVIGATION_ITEMS.filter(
-      (item) => !["home", "about", "experience", "skills", "projects"].includes(item.id),
+      (item) =>
+        !["home", "about", "experience", "skills", "projects", "research"].includes(item.id),
     );
 
-    expect(unfinishedRoutes).toHaveLength(10);
+    expect(unfinishedRoutes).toHaveLength(9);
 
     expect(unfinishedRoutes.every((item) => item.availability === "planned")).toBe(true);
   });
@@ -91,7 +92,14 @@ describe("Navigation configuration", () => {
       (item) => item.availability === "available",
     ).map((item) => item.id);
 
-    expect(availableRoutes).toEqual(["home", "about", "experience", "skills", "projects"]);
+    expect(availableRoutes).toEqual([
+      "home",
+      "about",
+      "experience",
+      "skills",
+      "projects",
+      "research",
+    ]);
   });
 });
 
@@ -204,7 +212,7 @@ describe("Navigation availability", () => {
     expect(isNavigationItemAvailable(projects)).toBe(true);
   });
 
-  it("recognizes a planned route", () => {
+  it("recognizes Research as an available route", () => {
     const research = NAVIGATION_ITEMS.find((item) => item.id === "research");
 
     expect(research).toBeDefined();
@@ -213,8 +221,8 @@ describe("Navigation availability", () => {
       throw new Error("Research navigation item is missing.");
     }
 
-    expect(research.availability).toBe("planned");
-    expect(isNavigationItemAvailable(research)).toBe(false);
+    expect(research.availability).toBe("available");
+    expect(isNavigationItemAvailable(research)).toBe(true);
   });
 });
 

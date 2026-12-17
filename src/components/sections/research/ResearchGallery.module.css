@@ -1,0 +1,12 @@
+.researchGallery {
+  --case-text: var(--color-text-primary);
+  --case-muted: var(--color-text-secondary);
+  --case-border: var(--color-border);
+  --case-surface: var(--color-surface);
+  --case-surface-secondary: var(--color-surface-elevated);
+  --case-accent: var(--color-primary);
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}

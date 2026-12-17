@@ -1,0 +1,322 @@
+.detail {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: 100%;
+  max-width: var(--container-max-width);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.breadcrumb {
+  min-width: 0;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb li + li::before {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  content: "/";
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--color-text-secondary);
+}
+
+.hero,
+.section {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.hero {
+  gap: var(--space-6);
+}
+
+.category {
+  margin: 0;
+  color: var(--color-innovation);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero h1 {
+  max-width: 32ch;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  max-width: 75ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-5);
+  min-width: 0;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.validationNote {
+  max-width: 75ch;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border-inline-start: 3px solid var(--color-innovation);
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+.section {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.section h2 {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  overflow-wrap: anywhere;
+}
+
+.prose {
+  max-width: 78ch;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.textList {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 78ch;
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  list-style: disc;
+}
+
+.textList li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.textList li::marker {
+  color: var(--color-innovation);
+}
+
+.classification {
+  margin: 0;
+  color: var(--color-innovation);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.entryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.entry {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+}
+
+.entry h3 {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.footer a {
+  max-width: 100%;
+  min-height: 44px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb a:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .hero,
+  .section {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .footer a {
+    width: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero,
+  .section,
+  .entry,
+  .facts > div {
+    border-color: CanvasText;
+  }
+
+  .validationNote {
+    border-inline-start-color: CanvasText;
+  }
+
+  .breadcrumb a:focus-visible,
+  .footer a:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Allow illustrated sections and compact cards to use
+   their complete available content width. */
+
+.section,
+.section > div,
+.section > ul,
+.section > p {
+  min-width: 0;
+}
+
+.section > .textList {
+  max-width: none;
+}
+
+.section > .prose {
+  max-width: 90ch;
+}
+
+.section {
+  align-content: start;
+}
+
+.detail {
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+@media (max-width: 480px) {
+  .detail {
+    gap: 1rem;
+  }
+
+  .section {
+    gap: var(--space-4);
+  }
+}

@@ -1,0 +1,491 @@
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-width: 0;
+}
+
+@media (min-width: 1050px) {
+  .editorial {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+}
+
+.editorialText {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.figure {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+}
+
+.figureImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+}
+
+.figureCaption {
+  padding: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.paperAccess {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.paperIntro,
+.previewBody,
+.purchase {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.paperIntro h2,
+.purchase h3 {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.paperIntro h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+}
+
+.paperAccess p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.paperGrid,
+.lockedGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+@media (min-width: 1050px) {
+  .paperGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lockedGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.preview,
+.previewLink,
+.purchase {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+}
+
+.preview summary,
+.previewLink {
+  min-height: 44px;
+  padding: var(--space-4);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.preview summary {
+  cursor: pointer;
+}
+
+.preview summary::marker {
+  color: var(--color-primary);
+}
+
+.previewLink {
+  display: flex;
+  align-items: center;
+  color: var(--color-primary);
+}
+
+.previewBody {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.paperAccess .previewNote,
+.paperAccess .purchaseNote {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.purchase {
+  padding: var(--space-5);
+}
+
+.paperAccess .availability {
+  color: var(--color-innovation);
+  font-weight: var(--font-weight-semibold);
+}
+
+.paperAccess .price {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.purchase a {
+  min-height: 44px;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.preview summary:focus-visible,
+.previewLink:focus-visible,
+.purchase a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .figure,
+  .paperAccess,
+  .preview,
+  .previewLink,
+  .purchase {
+    border-color: CanvasText;
+  }
+
+  .preview summary:focus-visible,
+  .previewLink:focus-visible,
+  .purchase a:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.lockedPage {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 13rem;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+  overflow: hidden;
+}
+
+.lockedHeading,
+.lockedLines {
+  filter: blur(2px);
+  opacity: 0.35;
+  user-select: none;
+}
+
+.lockedHeading {
+  width: 56%;
+  height: 0.9rem;
+  border-radius: 2px;
+  background: var(--color-text-muted);
+}
+
+.lockedLines {
+  min-height: 3.75rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-text-muted) 0 3px,
+    transparent 3px 12px
+  );
+}
+
+/* Compact, content-sized cards instead of four full-width empty panels. */
+.considerationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  min-width: 0;
+  align-items: stretch;
+}
+
+.considerationsGrid > section {
+  align-content: start;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.paperLinkBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.paperLinkBar a {
+  min-height: 44px;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.paperReader {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  width: 100%;
+  max-width: 65rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.backToResearch {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.readerHeader {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.readerHeader h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.readerHeader p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.documentPage {
+  display: grid;
+  min-width: 0;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(0.875rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background-secondary);
+}
+
+.documentSection {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.documentSection h3,
+.documentGate h3 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+.documentSection p {
+  line-height: 1.8;
+}
+
+.lockedDocument {
+  display: grid;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.documentBlur {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+}
+
+.documentGate {
+  display: grid;
+  gap: var(--space-3);
+  grid-area: 1 / 1;
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  min-width: 0;
+  max-width: 30rem;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.documentGate a {
+  min-height: 44px;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.backToResearch:focus-visible,
+.paperLinkBar a:focus-visible,
+.documentGate a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .paperLinkBar a {
+    width: 100%;
+  }
+
+  .documentPage {
+    padding: var(--space-3);
+  }
+}
+
+@media (forced-colors: active) {
+  .documentPage,
+  .lockedDocument,
+  .documentGate {
+    border-color: CanvasText;
+  }
+
+  .documentBlur {
+    visibility: hidden;
+  }
+
+  .backToResearch:focus-visible,
+  .paperLinkBar a:focus-visible,
+  .documentGate a:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ==========================================================
+   FINAL RESEARCH EDITORIAL LAYOUT
+   ========================================================== */
+
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-width: 0;
+}
+
+.editorialText {
+  min-width: 0;
+  align-content: start;
+}
+
+.editorialText > p,
+.editorialText > ul {
+  max-width: none;
+}
+
+.figure {
+  align-self: start;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.figureImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+.figureCaption {
+  padding: clamp(0.625rem, 1vw, 0.875rem);
+}
+
+.considerationsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.considerationsGrid > section {
+  min-width: 0;
+  height: auto;
+  align-content: start;
+}
+
+.considerationsGrid > section[id="research-limitations"],
+.considerationsGrid > section[id="future-work"] {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1050px) {
+  .editorial {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(0, 1fr);
+  }
+
+  .considerationsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .considerationsGrid > section[id="ethical-considerations"],
+  .considerationsGrid > section[id="safety-considerations"] {
+    height: 100%;
+  }
+}
+
+@media (max-width: 1049px) {
+  .editorial,
+  .considerationsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure {
+    width: 100%;
+    max-width: 100%;
+  }
+}

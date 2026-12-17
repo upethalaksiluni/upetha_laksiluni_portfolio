@@ -85,7 +85,7 @@ export const NAVIGATION_GROUPS = [
         icon: "research",
         description: "Academic research and technology innovation.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "github",
