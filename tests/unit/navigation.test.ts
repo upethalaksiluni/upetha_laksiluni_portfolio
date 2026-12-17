@@ -36,8 +36,8 @@ describe("Navigation configuration", () => {
     expect(ALL_NAVIGATION_ITEMS).toHaveLength(15);
   });
 
-  it("contains ten footer navigation items", () => {
-    expect(FOOTER_NAVIGATION_ITEMS).toHaveLength(10);
+  it("contains eleven footer navigation items", () => {
+    expect(FOOTER_NAVIGATION_ITEMS).toHaveLength(11);
   });
 
   it("uses unique navigation identifiers", () => {
@@ -86,13 +86,15 @@ describe("Navigation configuration", () => {
           "skills",
           "projects",
           "research",
+          "github",
           "education",
           "credentials",
           "leadership",
+          "services",
         ].includes(item.id),
     );
 
-    expect(unfinishedRoutes).toHaveLength(6);
+    expect(unfinishedRoutes).toHaveLength(4);
 
     expect(unfinishedRoutes.every((item) => item.availability === "planned")).toBe(true);
   });
@@ -109,9 +111,11 @@ describe("Navigation configuration", () => {
       "skills",
       "projects",
       "research",
+      "github",
       "education",
       "credentials",
       "leadership",
+      "services",
     ]);
   });
 });

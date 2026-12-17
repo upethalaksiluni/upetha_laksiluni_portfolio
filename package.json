@@ -10,6 +10,8 @@
   "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "next dev",
+    "github:sync": "node scripts/github/sync.mjs",
+    "prebuild": "npm run github:sync -- --allow-offline",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { GraduationCap, Users, ArrowUpRight } from "lucide-react";
 
@@ -22,6 +23,42 @@ function LeadershipCard({ record }: { readonly record: LeadershipRecord }) {
       data-category={record.category}
       aria-labelledby={`${record.id}-title`}
     >
+      {record.title === "Batch Representative" && (
+        <figure
+          className={styles.editorialMedia}
+          data-portfolio-illustration="leadership-representative"
+        >
+          <div className={styles.editorialFrame}>
+            <Image
+              src="/images/leadership/leadership-campus-meeting.jpg"
+              alt="Illustrative scene of students collaborating in a campus meeting"
+              fill
+              unoptimized
+              sizes="(min-width: 1150px) 39vw, 100vw"
+            />
+          </div>
+          <figcaption>Illustration of student coordination.</figcaption>
+        </figure>
+      )}
+      {record.id === "rotaract-icbt-participation" && (
+        <figure
+          className={styles.editorialMedia}
+          data-portfolio-illustration="leadership-community"
+        >
+          <div className={styles.editorialFrame}>
+            <Image
+              src="/images/leadership/leadership-community-service.jpg"
+              alt="Illustrative scene of volunteers organizing school supplies"
+              fill
+              unoptimized
+              sizes="(min-width: 1150px) 39vw, 100vw"
+            />
+          </div>
+          <figcaption>
+            Illustration of community volunteering; not a record of a specific event.
+          </figcaption>
+        </figure>
+      )}
       <div className={styles.cardTop}>
         <span className={styles.icon} aria-hidden="true">
           <Icon size={28} />
@@ -105,12 +142,27 @@ export function LeadershipOverview() {
   return (
     <div className={styles.page} data-leadership-page>
       <header className={styles.hero}>
-        <h1>Leadership &amp; Activities</h1>
+        <div className={styles.heroCopy}>
+          <h1>Leadership &amp; Activities</h1>
 
-        <p>
-          Academic leadership, student coordination and community participation alongside my
-          development as a software engineering professional.
-        </p>
+          <p>
+            Academic leadership, student coordination and community participation alongside my
+            development as a software engineering professional.
+          </p>
+        </div>
+        <figure className={styles.editorialMedia} data-portfolio-illustration="leadership-hero">
+          <div className={styles.editorialFrame}>
+            <Image
+              src="/images/leadership/leadership-campus-gathering.jpg"
+              alt="Illustrative scene of university students gathering on campus"
+              fill
+              unoptimized
+              sizes="(min-width: 1150px) 38vw, 100vw"
+              loading="eager"
+            />
+          </div>
+          <figcaption>Illustrative campus leadership scene.</figcaption>
+        </figure>
       </header>
 
       <section className={styles.grid} aria-label="Leadership and professional activities">
