@@ -1003,3 +1003,224 @@
     grid-template-columns: minmax(0, 4.75rem) minmax(0, 1fr);
   }
 }
+
+/* ==========================================================
+   Batch 35.1A: Services Hero Motion
+   Scoped, finite, accessible and progressively enhanced.
+   ========================================================== */
+
+@keyframes serviceHeroRise {
+  from {
+    opacity: 0.82;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes serviceHeroStatReveal {
+  from {
+    opacity: 0.85;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes serviceHeroImageReveal {
+  from {
+    opacity: 0.82;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes serviceHeroImageZoom {
+  from {
+    transform: scale(1.04);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes serviceHeroLightSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+
+  22% {
+    opacity: 0.65;
+  }
+
+  75% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+/* The image frame contains the animation without changing
+   the dimensions, crop or caption of the existing visual. */
+
+[data-services-page] .hero > .figure > .detailImage {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-services-page] .hero > .figure > .detailImage::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgb(83 206 255 / 7%) 39%,
+    rgb(205 240 255 / 28%) 50%,
+    rgb(83 206 255 / 7%) 61%,
+    transparent 75%
+  );
+}
+
+/* Respect both the operating-system preference and the
+   portfolio's existing global motion configuration. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion="full"]) [data-services-page] .hero {
+    --services-hero-easing: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* The individual hero elements animate instead of
+       stacking a second animation on the full container. */
+    animation: none;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroCopy > .eyebrow {
+    animation: serviceHeroRise 480ms var(--services-hero-easing) backwards;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroCopy > h1 {
+    animation: serviceHeroRise 650ms var(--services-hero-easing) 70ms backwards;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroCopy > p:not(.eyebrow) {
+    animation: serviceHeroRise 650ms var(--services-hero-easing) 140ms backwards;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroStats > div {
+    animation: serviceHeroStatReveal 520ms var(--services-hero-easing) backwards;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroStats > div:nth-child(1) {
+    animation-delay: 180ms;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroStats > div:nth-child(2) {
+    animation-delay: 260ms;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroStats > div:nth-child(3) {
+    animation-delay: 340ms;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .hero > .figure {
+    animation: serviceHeroImageReveal 850ms var(--services-hero-easing) 100ms backwards;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .hero > .figure > .detailImage .image {
+    animation: serviceHeroImageZoom 1000ms var(--services-hero-easing) backwards;
+    transform-origin: center;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .hero > .figure > .detailImage::after {
+    animation: serviceHeroLightSweep 1400ms ease-in-out 350ms;
+  }
+
+  /* Buttons remain immediately available; no entry delay
+     is placed on the primary navigation actions. */
+
+  :global(html[data-motion="full"]) [data-services-page] .hero .actions > a {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .hero .actions > a:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Pointer-based enhancements are limited to devices
+   that provide a genuine mouse or similar fine pointer. */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion="full"]) [data-services-page] .hero .actions > a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroStats > div {
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .heroStats > div:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 16px rgb(42 173 236 / 12%);
+  }
+}
+
+/* Keyboard navigation retains stable, visible actions. */
+
+[data-services-page] .hero .actions > a:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Lightweight mobile motion: no cinematic image zoom
+   or light sweep on narrow screens. */
+
+@media (max-width: 640px) {
+  :global(html[data-motion="full"]) [data-services-page] .hero > .figure > .detailImage .image,
+  :global(html[data-motion="full"]) [data-services-page] .hero > .figure > .detailImage::after {
+    animation: none;
+  }
+
+  :global(html[data-motion="full"]) [data-services-page] .hero > .figure {
+    animation-duration: 500ms;
+    animation-delay: 0ms;
+  }
+}
+
+/* Explicit accessibility fallback. */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-services-page] .hero,
+  [data-services-page] .hero *,
+  [data-services-page] .hero *::before,
+  [data-services-page] .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

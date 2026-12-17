@@ -14,6 +14,7 @@ import { SERVICE_MEDIA } from "@/content/services/media";
 import { ServiceCatalogueExplorer } from "./ServiceCatalogueExplorer";
 import { ServiceEnquiryForm } from "./ServiceEnquiryForm";
 import { ServiceVisual } from "./ServiceVisuals";
+import { ServiceCountUp } from "./ServiceCountUp";
 import styles from "./Services.module.css";
 
 export { ServiceSymbol } from "./ServiceVisuals";
@@ -45,11 +46,15 @@ export function ServicesDirectory() {
           <dl className={styles.heroStats}>
             <div>
               <dt>Individual services</dt>
-              <dd>{SERVICES.length}</dd>
+              <dd>
+                <ServiceCountUp value={SERVICES.length} />
+              </dd>
             </div>
             <div>
               <dt>Service categories</dt>
-              <dd>{SERVICE_CATEGORIES.length}</dd>
+              <dd>
+                <ServiceCountUp value={SERVICE_CATEGORIES.length} />
+              </dd>
             </div>
             <div>
               <dt>ICT teaching grades</dt>
