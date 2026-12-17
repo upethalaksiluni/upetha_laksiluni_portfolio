@@ -127,7 +127,7 @@ export const NAVIGATION_GROUPS = [
         icon: "leadership",
         description: "Leadership and collaborative experience.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "services",
@@ -188,6 +188,7 @@ export const FOOTER_NAVIGATION_ITEMS: readonly NavigationItem[] = [
       "research",
       "education",
       "credentials",
+      "leadership",
       "services",
       "resume",
       "contact",
