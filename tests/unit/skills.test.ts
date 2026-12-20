@@ -404,3 +404,44 @@ describe("Skill evidence and related records", () => {
     expect(statistics.totalSkills).toBeGreaterThan(0);
   });
 });
+
+// Catalogue additions only; the original featured presentation is unchanged.
+describe("Missing skills catalogue reconciliation", () => {
+  it("adds the twelve missing public records without changing the featured inventory", () => {
+    const expected = [
+      "database-management",
+      "gitlab",
+      "cloud-security",
+      "cloud-native-architecture",
+      "technology-management",
+      "team-leadership",
+      "sqlite",
+      "aspnet-mvc",
+      "aws-lambda",
+      "large-language-models",
+      "java-swing",
+      "laravel",
+    ];
+
+    expect(PROFESSIONAL_SKILLS).toHaveLength(211);
+    expect(PROFESSIONAL_SKILLS.slice(199).map((skill) => skill.id)).toEqual(expected);
+    expect(PROFESSIONAL_SKILLS.filter((skill) => skill.featured)).toHaveLength(18);
+    for (const id of expected) {
+      const skill = PROFESSIONAL_SKILLS.find((record) => record.id === id);
+      expect(skill?.visible, id).toBe(true);
+      expect(skill?.featured, id).toBe(false);
+    }
+    expect(filterSkills(ALL_SKILLS, { query: "LLM" }).map((skill) => skill.id)).toContain(
+      "large-language-models",
+    );
+  });
+
+  it("retains other planned skills without duplicate promoted records", () => {
+    expect(PLANNED_SKILLS).toHaveLength(251);
+    expect(new Set(ALL_SKILLS.map((skill) => skill.name.toLowerCase())).size).toBe(
+      ALL_SKILLS.length,
+    );
+    expect(PLANNED_SKILLS.some((skill) => skill.name === "AWS Lambda")).toBe(false);
+    expect(PLANNED_SKILLS.some((skill) => skill.name === "Large Language Models")).toBe(false);
+  });
+});

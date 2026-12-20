@@ -174,7 +174,6 @@ const LEARNING_GROUPS: readonly LearningGroup[] = [
     topics: [
       "Retrieval-Augmented Generation",
       "AI Agents",
-      "Large Language Models",
       "LLM Evaluation",
       "AI Guardrails",
       "Vector Embeddings",
@@ -189,7 +188,6 @@ const LEARNING_GROUPS: readonly LearningGroup[] = [
       "AWS EC2",
       "AWS S3",
       "AWS RDS",
-      "AWS Lambda",
       "AWS IAM",
       "AWS VPC",
       "AWS CloudWatch",

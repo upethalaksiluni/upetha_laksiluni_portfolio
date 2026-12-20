@@ -798,6 +798,168 @@ const SKILL_GROUPS: readonly SkillGroupInput[] = [
   },
 ];
 
-export const PROFESSIONAL_SKILLS: readonly ProfessionalSkill[] = createSkillCatalogue(
-  SKILL_GROUPS.flatMap(createGroup),
-);
+// Additional skills reconciled against the supplied professional profile.
+function createAdditionalProfileSkill(input: SkillInput, evidenceDescription: string): SkillInput {
+  return {
+    ...input,
+    evidence: [
+      {
+        id: `${input.id}-profile`,
+        type: "self-reported",
+        title: "Professional skills profile",
+        description: evidenceDescription,
+        verification: "self-reported",
+        visible: true,
+      },
+    ],
+  };
+}
+
+const ADDITIONAL_PROFILE_SKILLS: readonly SkillInput[] = [
+  createAdditionalProfileSkill(
+    {
+      id: "database-management",
+      name: "Database Management",
+      aliases: ["Database Management and Optimization"],
+      category: "databases",
+      classification: "professional",
+      roles: ["backend-engineer", "full-stack-developer", "software-engineer"],
+      description:
+        "Database management associated with self-reported software engineering work and education.",
+    },
+    "LinkedIn profile: database management and optimization; Cyber-Intel experience and education.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "gitlab",
+      name: "GitLab",
+      category: "development-tools",
+      classification: "professional",
+      roles: ["software-engineer", "cloud-devops-engineer", "backend-engineer"],
+      description:
+        "Version control and collaboration using GitLab, as reported in professional experience.",
+    },
+    "LinkedIn profile: Cyber-Intel experience and C-Clarke education.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "cloud-security",
+      name: "Cloud Security",
+      category: "cloud",
+      classification: "academic-research",
+      roles: ["cloud-devops-engineer", "cybersecurity-specialist"],
+      description: "Foundational cloud security concepts studied through cloud computing training.",
+    },
+    "LinkedIn profile: University of Moratuwa learning.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "cloud-native-architecture",
+      name: "Cloud-Native Architecture",
+      category: "architecture",
+      classification: "academic-research",
+      roles: ["cloud-devops-engineer", "systems-engineer", "backend-engineer"],
+      description: "Foundational cloud-native design concepts from cloud computing learning.",
+    },
+    "LinkedIn profile: University of Moratuwa learning.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "technology-management",
+      name: "Technology Management",
+      category: "project-management",
+      classification: "academic-research",
+      roles: ["project-manager", "business-analyst", "systems-engineer"],
+      description:
+        "Technology planning, coordination and management knowledge from academic study.",
+    },
+    "Self-reported profile and Technology Project Management studies.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "team-leadership",
+      name: "Team Leadership",
+      category: "leadership",
+      classification: "academic-research",
+      roles: ["project-manager", "business-analyst", "software-engineer"],
+      description: "Team coordination and leadership associated with academic responsibilities.",
+    },
+    "Self-reported profile and batch representation.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "sqlite",
+      name: "SQLite",
+      category: "databases",
+      classification: "academic-research",
+      roles: ["backend-engineer", "full-stack-developer", "mobile-developer"],
+      description: "Foundational SQLite database creation and use with Node.js through training.",
+    },
+    "LinkedIn profile: Creating a Local SQLite Database with Node.js.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "aspnet-mvc",
+      name: "ASP.NET MVC",
+      aliases: ["ASP NET MVC"],
+      category: "backend",
+      classification: "project",
+      roles: ["software-engineer", "backend-engineer", "full-stack-developer"],
+      description: "Self-reported project exposure to ASP.NET MVC application development.",
+    },
+    "Listed in the LinkedIn project skills; project technology association is self-reported.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "aws-lambda",
+      name: "AWS Lambda",
+      aliases: ["Amazon Lambda"],
+      category: "cloud",
+      classification: "academic-research",
+      roles: ["cloud-devops-engineer", "backend-engineer"],
+      description:
+        "Foundational serverless computing knowledge from AWS Cloud Foundations learning.",
+    },
+    "LinkedIn profile: AWS Academy Cloud Foundations training badge.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "large-language-models",
+      name: "Large Language Models",
+      aliases: ["LLM", "LLMs", "Large Language Models (LLM)"],
+      category: "generative-ai",
+      classification: "academic-research",
+      roles: ["ai-engineer", "software-engineer", "research-developer"],
+      description: "Introductory knowledge of large language models from generative AI training.",
+    },
+    "LinkedIn profile: Generative AI and Large Language Models for Beginners.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "java-swing",
+      name: "Java Swing",
+      category: "full-stack",
+      classification: "project",
+      roles: ["software-engineer", "full-stack-developer"],
+      description:
+        "Java desktop user interface development through a self-reported to-do application project.",
+    },
+    "LinkedIn profile: Java Swing To-Do App.",
+  ),
+  createAdditionalProfileSkill(
+    {
+      id: "laravel",
+      name: "Laravel",
+      category: "backend",
+      classification: "developing",
+      roles: ["software-engineer", "backend-engineer", "full-stack-developer"],
+      description: "Currently developing skills in the Laravel PHP web application framework.",
+    },
+    "User-supplied technology list; classified as developing until practical evidence is confirmed.",
+  ),
+];
+
+export const PROFESSIONAL_SKILLS: readonly ProfessionalSkill[] = createSkillCatalogue([
+  ...SKILL_GROUPS.flatMap(createGroup),
+  ...ADDITIONAL_PROFILE_SKILLS,
+]);
