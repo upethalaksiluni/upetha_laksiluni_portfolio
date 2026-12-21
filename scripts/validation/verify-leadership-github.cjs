@@ -124,14 +124,14 @@ async function main() {
 
           if (scenario.js) {
             await expect(inventory.getByRole("searchbox")).toBeVisible();
-            await expect(cards).toHaveCount(Math.min(9, total));
+            await expect(cards).toHaveCount(Math.min(6, total));
 
-            if (total > 9) {
+            if (total > 6) {
               const first = await cards.first().getAttribute("data-repository-id");
               assert.ok(first);
               await inventory.getByRole("button", { name: "Next page" }).click();
               await expect(cards.first()).not.toHaveAttribute("data-repository-id", first);
-              await expect(cards).toHaveCount(Math.min(9, total - 9));
+              await expect(cards).toHaveCount(Math.min(6, total - 6));
               await inventory.getByRole("button", { name: "Previous page" }).click();
               await expect(cards.first()).toHaveAttribute("data-repository-id", first);
             }
@@ -145,15 +145,15 @@ async function main() {
               await expect(cards).toHaveCount(0);
               await expect(inventory.getByText("No matching repositories")).toBeVisible();
               await inventory.getByRole("button", { name: "Reset filters" }).click();
-              await expect(cards).toHaveCount(Math.min(9, total));
+              await expect(cards).toHaveCount(Math.min(6, total));
 
               const forkCount = snapshot.repositories.filter(
                 (repository) => repository.fork,
               ).length;
               await inventory.getByLabel("Repository status").selectOption("fork");
-              await expect(cards).toHaveCount(Math.min(9, forkCount));
+              await expect(cards).toHaveCount(Math.min(6, forkCount));
               await expect(inventory.locator("[data-repo-kind='fork']")).toHaveCount(
-                Math.min(9, forkCount),
+                Math.min(6, forkCount),
               );
               await inventory.getByRole("button", { name: "Reset filters" }).click();
 
@@ -163,7 +163,7 @@ async function main() {
                 const matching = snapshot.repositories.filter(
                   (repository) => repository.language === language,
                 );
-                await expect(cards).toHaveCount(Math.min(9, matching.length));
+                await expect(cards).toHaveCount(Math.min(6, matching.length));
                 await inventory.getByRole("button", { name: "Reset filters" }).click();
               }
 
@@ -182,9 +182,9 @@ async function main() {
             }
           } else {
             const visibleCards = inventory.locator("[data-repository-id]:visible");
-            await expect(visibleCards).toHaveCount(Math.min(9, total));
+            await expect(visibleCards).toHaveCount(Math.min(6, total));
 
-            if (total > 9) {
+            if (total > 6) {
               const more = inventory.locator("[data-github-more]");
               await expect(more).toBeVisible();
               await more.locator("summary").click();

@@ -1,8 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { ArrowUpRight } from "lucide-react";
-
-import { FaGithub } from "react-icons/fa6";
+import { ContactLinks } from "@/components/sections/contact/ContactSection";
 
 import { FOOTER_NAVIGATION_ITEMS } from "@/config/navigation.config";
 
@@ -19,8 +18,8 @@ export default function Footer() {
         <div className="footer-main">
           <div className="footer-identity">
             <Link href="/" prefetch={false} className="footer-brand">
-              <span className="footer-brand-mark" aria-hidden="true">
-                {SITE_CONFIG.identity.initials}
+              <span className="footer-brand-mark" data-profile-portrait="footer" aria-hidden="true">
+                <Image src={SITE_CONFIG.identity.profileImage} alt="" fill sizes="72px" />
               </span>
 
               <span>{SITE_CONFIG.identity.name}</span>
@@ -29,6 +28,9 @@ export default function Footer() {
             <p className="footer-professional-title">{SITE_CONFIG.identity.professionalTitle}</p>
 
             <p className="footer-description">{SITE_CONFIG.identity.description}</p>
+            <Link href="/resume" prefetch={false} className="button-secondary footer-resume-link">
+              View and download CVs
+            </Link>
           </div>
 
           <div className="footer-navigation">
@@ -56,19 +58,7 @@ export default function Footer() {
           <div className="footer-connect">
             <h2 className="footer-heading">Connect</h2>
 
-            <a
-              href={SITE_CONFIG.social.github.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-link"
-              aria-label="Visit GitHub"
-            >
-              <FaGithub size={18} aria-hidden="true" />
-
-              <span>GitHub</span>
-
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            <ContactLinks variant="footer" />
 
             <p className="footer-location">
               {SITE_CONFIG.identity.location.city}, {SITE_CONFIG.identity.location.country}

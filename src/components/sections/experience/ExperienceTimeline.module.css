@@ -531,3 +531,8 @@
   transition: none;
   transform: none;
 }
+
+.heroContent > [data-page-illustration] {
+  margin-block: var(--space-4) var(--space-5);
+  max-width: 38rem;
+}

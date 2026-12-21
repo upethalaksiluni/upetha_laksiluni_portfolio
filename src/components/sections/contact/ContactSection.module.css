@@ -1,0 +1,136 @@
+.section {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem);
+  scroll-margin-top: calc(var(--header-height, 72px) + 1rem);
+}
+
+.cards,
+.footerLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+}
+
+.cards li,
+.footerLinks li {
+  min-width: 0;
+}
+
+.card,
+.footerLink {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.card {
+  height: 100%;
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.icon,
+.arrow {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.linkText {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.detail,
+.footerLink {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+}
+
+.footerLink:hover,
+.card:hover .label {
+  color: var(--color-primary);
+}
+
+.card:focus-visible,
+.footerLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.contactLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+.contactContent {
+  min-width: 0;
+}
+.visual {
+  min-width: 0;
+  min-height: 24rem;
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.visualImage {
+  object-fit: cover;
+  object-position: center;
+}
+.card {
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+.card:hover {
+  background: var(--color-background-secondary);
+}
+@media (max-width: 1150px) {
+  .contactLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

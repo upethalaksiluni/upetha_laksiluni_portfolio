@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import {
@@ -202,22 +203,42 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
       data-portfolio-section="about"
     >
       <header className={styles.sectionHeader}>
-        <div className={styles.eyebrow}>
-          <span className={styles.eyebrowLine} aria-hidden="true" />
+        <div className={styles.introductionCopy}>
+          <div className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} aria-hidden="true" />
 
-          <span>01 / Beyond the Code</span>
+            <span>01 / Beyond the Code</span>
+          </div>
+
+          <Heading id="about-title" className={styles.heading}>
+            Engineering.
+            <br />
+            Business. <span>Innovation.</span>
+          </Heading>
+
+          <p className={styles.subtitle}>
+            Building digital solutions at the intersection of technology, business understanding and
+            research-driven innovation.
+          </p>
         </div>
-
-        <Heading id="about-title" className={styles.heading}>
-          Engineering.
-          <br />
-          Business. <span>Innovation.</span>
-        </Heading>
-
-        <p className={styles.subtitle}>
-          Building digital solutions at the intersection of technology, business understanding and
-          research-driven innovation.
-        </p>
+        {isFullPage && (
+          <div className={styles.engineeringSignal} data-about-engineering-signal>
+            <span className={styles.signalTitle}>Software engineering workflow</span>
+            <ol className={styles.signalNodes}>
+              {[
+                { title: "Design", icon: Network },
+                { title: "Build", icon: Code2 },
+                { title: "Validate", icon: ShieldCheck },
+                { title: "Deliver", icon: Cloud },
+              ].map(({ title, icon: Icon }) => (
+                <li key={title}>
+                  <Icon size={23} aria-hidden="true" />
+                  <span>{title}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </header>
 
       <div className={styles.identityGrid}>
@@ -227,19 +248,17 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
               <span className={styles.statusDot} aria-hidden="true" />
               Professional Identity
             </span>
-
-            <span className={styles.cardIndex} aria-hidden="true">
-              UL / 01
-            </span>
           </div>
 
           <div className={styles.identityMain}>
-            <div className={styles.monogram} aria-hidden="true">
-              <span className={styles.cornerTop} />
-
-              <span className={styles.cornerBottom} />
-
-              <span className={styles.monogramText}>{identity.initials}</span>
+            <div className={styles.monogram} data-profile-portrait="about" aria-hidden="true">
+              <Image
+                src={identity.profileImage}
+                alt=""
+                fill
+                sizes="(max-width: 639px) 96px, 128px"
+                className={styles.profilePortrait}
+              />
             </div>
 
             <div className={styles.identityText}>
@@ -288,10 +307,6 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
             <span className={styles.cardLabel}>
               <BookOpen size={15} aria-hidden="true" />
               My Story
-            </span>
-
-            <span className={styles.cardIndex} aria-hidden="true">
-              UL / 02
             </span>
           </div>
 
@@ -369,7 +384,7 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
             <ArrowDown size={16} />
           </div>
 
-          <div className={styles.capabilityGrid}>
+          <div className={styles.capabilityGrid} data-balanced-grid="four">
             {capabilityDomains.map((domain) => {
               const Icon = domain.icon;
 
@@ -424,7 +439,7 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
           </p>
         </header>
 
-        <ol className={styles.workflowGrid}>
+        <ol className={styles.workflowGrid} data-balanced-grid="four">
           {engineeringWorkflow.map((step) => {
             const Icon = step.icon;
 
@@ -462,7 +477,7 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
             </p>
           </header>
 
-          <div className={styles.principleGrid}>
+          <div className={styles.principleGrid} data-balanced-grid="three">
             {ABOUT_CONTENT.principles.map((principle) => {
               const Icon = principleIcons[principle.id];
 
@@ -497,7 +512,7 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
           </p>
         </header>
 
-        <div className={styles.interestGrid}>
+        <div className={styles.interestGrid} data-balanced-grid="three">
           {interests.map((interest, index) => {
             const Icon = interestIcons[interest.id];
 
@@ -539,15 +554,14 @@ export default function AboutSection({ variant = "summary" }: AboutSectionProps)
 
               return (
                 <div key={fact.id} className={styles.fact}>
-                  <div className={styles.factIcon}>
-                    <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
-                  </div>
+                  <dt>
+                    <span className={styles.factIcon} aria-hidden="true">
+                      <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+                    {fact.label}
+                  </dt>
 
-                  <div className={styles.factContent}>
-                    <dt>{fact.label}</dt>
-
-                    <dd>{fact.value}</dd>
-                  </div>
+                  <dd>{fact.value}</dd>
                 </div>
               );
             })}

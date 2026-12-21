@@ -28,16 +28,16 @@ const VIEWPORT = Object.freeze({
   height: 844,
 });
 
-const CARD_SELECTOR = "[data-animation-preview-card]";
+const CARD_SELECTOR = "[data-home-overview-card]";
 const REVEAL_SELECTOR = ".viewport-reveal";
 
 const EXPECTED_CARD_IDS = Object.freeze([
-  "viewport-reveal",
-  "stagger-sequence",
-  "accessible-motion",
-  "performance",
-  "reusable-components",
-  "progressive-enhancement",
+  "experience",
+  "skills",
+  "contributions",
+  "education",
+  "credentials",
+  "leadership",
 ]);
 
 const EXPECTED_REVEAL_COUNT = 8;
@@ -283,7 +283,7 @@ async function verifyPrimaryHeading() {
 async function verifyFrameworkHeading() {
   await expect(
     page.getByRole("heading", {
-      name: "Global Animation Framework",
+      name: "Professional portfolio",
       exact: true,
     }),
   ).toBeVisible({
@@ -303,7 +303,7 @@ async function verifyCardInventory() {
   });
 
   const actualIds = await cards.evaluateAll((elements) =>
-    elements.map((element) => element.getAttribute("data-animation-preview-card")),
+    elements.map((element) => element.getAttribute("data-home-overview-card")),
   );
 
   assert.deepEqual(actualIds, EXPECTED_CARD_IDS, "Animation preview card inventory mismatch.");
@@ -332,7 +332,7 @@ async function verifyAllCards() {
         timeout: TIMEOUT,
       });
 
-      await expect(card).toHaveAttribute("data-animation-preview-card", EXPECTED_CARD_IDS[index]);
+      await expect(card).toHaveAttribute("data-home-overview-card", EXPECTED_CARD_IDS[index]);
 
       const styles = await card.evaluate((element) => {
         const style = getComputedStyle(element);

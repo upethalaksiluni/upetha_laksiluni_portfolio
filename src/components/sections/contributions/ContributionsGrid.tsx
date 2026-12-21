@@ -343,7 +343,11 @@ export default function ContributionsGrid({ contributions }: ContributionsGridPr
               )}
             </div>
 
-            <div className={styles.contributionGrid} data-contribution-grid>
+            <div
+              className={styles.contributionGrid}
+              data-contribution-grid
+              data-balanced-grid="project"
+            >
               {visibleContributions.map((contribution) => (
                 <ContributionCard key={contribution.id} contribution={contribution} />
               ))}
@@ -384,7 +388,7 @@ export default function ContributionsGrid({ contributions }: ContributionsGridPr
           </p>
         </header>
 
-        <ol className={styles.approachGrid}>
+        <ol className={styles.approachGrid} data-balanced-grid="four">
           {ENGINEERING_APPROACH.map((stage, index) => {
             const StageIcon = stage.icon;
 

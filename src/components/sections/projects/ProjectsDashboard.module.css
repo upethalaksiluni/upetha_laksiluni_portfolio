@@ -1,4 +1,5 @@
 .dashboard {
+  container: portfolio-projects / inline-size;
   --projects-surface: #131d2d;
   --projects-surface-secondary: #1b2940;
   --projects-border: #344155;
@@ -250,8 +251,7 @@
 
 .projectGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.5vw, 24px);
 }
 
@@ -333,10 +333,6 @@
     padding: 20px 16px;
   }
 
-  .projectGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .metrics {
     gap: 10px;
   }
@@ -380,5 +376,11 @@
 
   .visualGrid {
     display: none;
+  }
+}
+
+@container portfolio-projects (min-width: 48rem) {
+  .projectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

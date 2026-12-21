@@ -1,0 +1,228 @@
+.page {
+  container: resume-page / inline-size;
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  width: 100%;
+  min-width: 0;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: clamp(1rem, 2.6vw, 2.5rem);
+}
+
+.hero,
+.card,
+.related,
+.empty {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.hero,
+.section,
+.card,
+.related {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.page h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  margin: 0;
+}
+
+.page h3 {
+  font-size: 1.125rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.page p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.cardText {
+  display: grid;
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: var(--color-primary);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+}
+
+.fileMeta {
+  font-size: var(--font-size-sm);
+}
+
+.actions {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.actions a {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions a {
+    width: 100%;
+  }
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.heroContent {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.hero .heroName {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  margin-top: 0.3rem;
+}
+
+.hero .heroRole {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.hero .heroCount {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.4rem 0.75rem;
+  margin-top: 0.35rem;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.heroPortrait {
+  position: relative;
+  justify-self: start;
+  width: 100%;
+  max-width: 176px;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.heroPortraitImage {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@container resume-page (min-width: 38rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 208px);
+  }
+
+  .heroPortrait {
+    justify-self: end;
+    max-width: 208px;
+  }
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.cardBody .actions {
+  margin-top: auto;
+}
+
+.generalCard {
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.generalDescription {
+  max-width: 52ch;
+}
+
+.generalVisual {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+}
+
+.generalVisualImage {
+  object-fit: contain;
+  object-position: center;
+}
+
+@container resume-page (min-width: 45rem) {
+  .generalCard {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .generalVisual {
+    justify-self: end;
+  }
+}
+
+@container resume-page (max-width: 37.99rem) {
+  .heroPortrait {
+    justify-self: center;
+  }
+}

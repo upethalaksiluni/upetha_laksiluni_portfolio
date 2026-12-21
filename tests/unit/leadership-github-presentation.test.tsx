@@ -87,12 +87,12 @@ describe("Leadership and GitHub presentation", () => {
   it("paginates the collection and resets to the first page", () => {
     const { container } = render(<GitHubRepositoryExplorer repositories={makeRepositories()} />);
     const inventory = container.querySelector("[data-github-inventory]") as HTMLElement;
-    expect(inventory.querySelectorAll("[data-repository-id]")).toHaveLength(9);
+    expect(inventory.querySelectorAll("[data-repository-id]")).toHaveLength(6);
     fireEvent.click(within(inventory).getByRole("button", { name: "Next page" }));
-    expect(inventory.querySelectorAll("[data-repository-id]")).toHaveLength(4);
-    expect(screen.getByText("Page 2 of 2")).toBeTruthy();
+    expect(inventory.querySelectorAll("[data-repository-id]")).toHaveLength(6);
+    expect(screen.getByText("Page 2 of 3")).toBeTruthy();
     fireEvent.click(within(inventory).getByRole("button", { name: "Reset filters" }));
-    expect(inventory.querySelectorAll("[data-repository-id]")).toHaveLength(9);
+    expect(inventory.querySelectorAll("[data-repository-id]")).toHaveLength(6);
   });
 
   it("sorts by the actual star counts", () => {

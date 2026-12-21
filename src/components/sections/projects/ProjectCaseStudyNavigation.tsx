@@ -93,7 +93,6 @@ function AdjacentProjectLink({ project, direction }: AdjacentProjectLinkProps) {
       className={styles.adjacentLink}
       data-direction={direction}
       data-project-navigation-link={direction}
-      aria-label={`${label}: ${project.title}`}
     >
       <span className={styles.directionIcon}>
         <Icon size={22} aria-hidden="true" />
@@ -145,7 +144,7 @@ export function ProjectCaseStudyNavigation({ project }: ProjectCaseStudyNavigati
             </div>
           </header>
 
-          <div className={styles.relatedGrid}>
+          <div className={styles.relatedGrid} data-balanced-grid="three">
             {relatedProjects.map((relatedProject) => (
               <RelatedProjectCard key={relatedProject.id} project={relatedProject} />
             ))}

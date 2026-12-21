@@ -1,3 +1,5 @@
+import { PageIllustration } from "@/components/ui/PageIllustration";
+
 import {
   ArrowDown,
   BookOpen,
@@ -143,6 +145,8 @@ export default function ExperienceTimeline() {
             continuous learning.
           </p>
 
+          <PageIllustration kind="experience" />
+
           <a href="#career-timeline" className="button-secondary">
             Explore my journey
             <ArrowDown size={17} aria-hidden="true" />
@@ -202,7 +206,11 @@ export default function ExperienceTimeline() {
         </div>
       </section>
 
-      <section className={styles.metrics} aria-label="Professional experience overview">
+      <section
+        className={styles.metrics}
+        data-balanced-grid="three-compact"
+        aria-label="Professional experience overview"
+      >
         {metrics.map((metric) => {
           const MetricIcon = metric.icon;
 
@@ -267,7 +275,7 @@ export default function ExperienceTimeline() {
           </p>
         </header>
 
-        <div className={styles.engineeringGrid}>
+        <div className={styles.engineeringGrid} data-balanced-grid="three">
           {ENGINEERING_AREAS.map((area, index) => {
             const AreaIcon = area.icon;
 
@@ -302,7 +310,7 @@ export default function ExperienceTimeline() {
           </p>
         </header>
 
-        <ol className={styles.pathway}>
+        <ol className={styles.pathway} data-balanced-grid="four">
           {DEVELOPMENT_PATHWAY.map((stage, index) => {
             const StageIcon = stage.icon;
 

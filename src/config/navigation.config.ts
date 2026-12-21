@@ -76,7 +76,7 @@ export const NAVIGATION_GROUPS = [
         icon: "contributions",
         description: "Professional engineering contributions.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "research",
@@ -151,16 +151,16 @@ export const NAVIGATION_GROUPS = [
         icon: "resume",
         description: "Professional CVs and career documents.",
         match: "prefix",
-        availability: "planned",
+        availability: "available",
       },
       {
         id: "contact",
         label: "Contact",
-        href: "/contact",
+        href: "/#contact",
         icon: "contact",
         description: "Professional communication and opportunities.",
-        match: "prefix",
-        availability: "planned",
+        match: "exact",
+        availability: "available",
       },
     ],
   },
@@ -177,14 +177,17 @@ export const PRIVACY_NAVIGATION_ITEM = {
   icon: "privacy",
   description: "Portfolio privacy and information handling.",
   match: "exact",
-  availability: "planned",
+  availability: "available",
 } as const satisfies NavigationItem;
 
 export const FOOTER_NAVIGATION_ITEMS: readonly NavigationItem[] = [
   ...NAVIGATION_ITEMS.filter((item) =>
     [
       "about",
+      "experience",
+      "skills",
       "projects",
+      "contributions",
       "research",
       "github",
       "education",

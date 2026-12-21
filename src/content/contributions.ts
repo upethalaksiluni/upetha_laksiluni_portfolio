@@ -16,7 +16,7 @@ export const PROFESSIONAL_CONTRIBUTIONS = [
     ],
     experienceIds: ["cyber-intel-software-engineer"],
     displayOrder: 1,
-    published: false,
+    published: true,
   },
   {
     id: "public-sector-platforms",
@@ -32,7 +32,7 @@ export const PROFESSIONAL_CONTRIBUTIONS = [
     ],
     experienceIds: ["cyber-intel-software-engineer"],
     displayOrder: 2,
-    published: false,
+    published: true,
   },
   {
     id: "hospitality-websites",
@@ -49,7 +49,7 @@ export const PROFESSIONAL_CONTRIBUTIONS = [
     ],
     experienceIds: ["cyber-intel-software-engineer"],
     displayOrder: 3,
-    published: false,
+    published: true,
   },
   {
     id: "point-of-sale-systems",
@@ -66,7 +66,7 @@ export const PROFESSIONAL_CONTRIBUTIONS = [
     ],
     experienceIds: ["cyber-intel-software-engineer"],
     displayOrder: 4,
-    published: false,
+    published: true,
   },
   {
     id: "cloud-applications",
@@ -83,7 +83,7 @@ export const PROFESSIONAL_CONTRIBUTIONS = [
     ],
     experienceIds: ["cyber-intel-software-engineer"],
     displayOrder: 5,
-    published: false,
+    published: true,
   },
   {
     id: "mobile-applications",
@@ -100,7 +100,7 @@ export const PROFESSIONAL_CONTRIBUTIONS = [
     ],
     experienceIds: ["cyber-intel-software-engineer"],
     displayOrder: 6,
-    published: false,
+    published: true,
   },
 ] as const satisfies readonly ProfessionalContribution[];
 

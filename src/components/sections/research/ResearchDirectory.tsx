@@ -1,5 +1,7 @@
 "use client";
 
+import { PageIllustration } from "@/components/ui/PageIllustration";
+
 import { useState, useSyncExternalStore } from "react";
 
 import {
@@ -134,12 +136,15 @@ export function ResearchDirectory({ research }: ResearchDirectoryProps) {
       data-hydrated={isHydrated ? "true" : "false"}
     >
       <header className={styles.hero}>
-        <h1>Research &amp; Innovation</h1>
+        <div className={styles.heroCopy}>
+          <h1>Research &amp; Innovation</h1>
 
-        <p className={styles.introduction}>
-          Academic and independent research exploring emerging technologies, information systems and
-          human-centred engineering.
-        </p>
+          <p className={styles.introduction}>
+            Academic and independent research exploring emerging technologies, information systems
+            and human-centred engineering.
+          </p>
+        </div>
+        <PageIllustration kind="research" />
       </header>
 
       <section
@@ -318,7 +323,7 @@ export function ResearchDirectory({ research }: ResearchDirectoryProps) {
                 </button>
               </div>
             ) : (
-              <div className={styles.cardGrid}>
+              <div className={styles.cardGrid} data-balanced-grid="research">
                 {visibleResearch.map((record) => (
                   <ResearchCard key={record.id} research={record} />
                 ))}

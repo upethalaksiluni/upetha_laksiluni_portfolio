@@ -1,8 +1,13 @@
+import { EducationCarousel } from "@/components/ui/EducationCarousel";
+import { PageIllustration } from "@/components/ui/PageIllustration";
+
 import Link from "next/link";
 
 import {
   ACADEMIC_RECORDS,
   ACADEMIC_STATUS_LABELS,
+  CREDENTIAL_RECORDS,
+  CREDENTIAL_STATUS_LABELS,
   EVIDENCE_LABELS,
   formatAcademicDate,
 } from "@/content/academic.server";
@@ -105,26 +110,27 @@ export function EducationOverview() {
             Academic qualifications, software engineering foundations and continuing study in
             business information systems and intelligent technologies.
           </p>
-        </div>
 
-        <dl className={styles.heroStats}>
-          <div>
-            <dt>Completed qualifications</dt>
-            <dd>{completed}</dd>
-          </div>
-
-          <div>
-            <dt>Current degree</dt>
-            <dd>{ongoing}</dd>
-          </div>
-
-          {diploma?.credits && (
+          <dl className={styles.heroStats} data-balanced-grid="three-compact">
             <div>
-              <dt>Diploma credits</dt>
-              <dd>{diploma.credits}</dd>
+              <dt>Awarded qualifications</dt>
+              <dd>{completed}</dd>
             </div>
-          )}
-        </dl>
+
+            <div>
+              <dt>Current degree</dt>
+              <dd>{ongoing}</dd>
+            </div>
+
+            {diploma?.credits && (
+              <div>
+                <dt>Diploma credits</dt>
+                <dd>{diploma.credits}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+        <PageIllustration kind="education" />
       </section>
 
       <section aria-labelledby="academic-qualifications">
@@ -139,6 +145,52 @@ export function EducationOverview() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="other-education-title">
+        <div className={styles.sectionHeading}>
+          <h2 id="other-education-title">Additional qualifications and professional training</h2>
+          <p>University of Moratuwa, AWS Academy and Alison learning records.</p>
+        </div>
+        <EducationCarousel
+          items={CREDENTIAL_RECORDS.filter((record) => record.category !== "academic").map(
+            (record) => ({
+              id: record.id,
+              content: (
+                <article className={styles.learningCard}>
+                  <div className={styles.cardTop}>
+                    <span className={styles.status} data-status={record.status}>
+                      {CREDENTIAL_STATUS_LABELS[record.status]}
+                    </span>
+                    <span className={styles.evidence}>{EVIDENCE_LABELS[record.evidence]}</span>
+                  </div>
+                  <h3>{record.title}</h3>
+                  <p className={styles.institution}>{record.issuer}</p>
+                  {record.institution && <p className={styles.secondary}>{record.institution}</p>}
+                  {record.durationHours && (
+                    <p className={styles.period}>{record.durationHours} hours</p>
+                  )}
+                  {record.completionDate && (
+                    <p className={styles.period}>
+                      <time dateTime={record.completionDate}>
+                        {formatAcademicDate(record.completionDate)}
+                      </time>
+                    </p>
+                  )}
+                  <p className={styles.description}>{record.description}</p>
+                  <Link
+                    href={`/credentials#${record.id}`}
+                    className="button-secondary"
+                    prefetch={false}
+                    aria-label={`View credential information: ${record.title}`}
+                  >
+                    View credential information
+                  </Link>
+                </article>
+              ),
+            }),
+          )}
+        />
       </section>
 
       <section className={styles.related} aria-labelledby="professional-development">

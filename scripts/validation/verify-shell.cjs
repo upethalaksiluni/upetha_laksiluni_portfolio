@@ -660,10 +660,11 @@ async function main() {
     await expect(desktopNavigation(page).locator(".navigation-item")).toHaveCount(14);
   });
 
-  await runTest("SH-009", "Planned routes remain non-interactive", async ({ page }) => {
+  await runTest("SH-009", "Published routes are interactive", async ({ page }) => {
     const planned = desktopNavigation(page).locator(".navigation-item-unavailable");
 
-    await expect(planned).toHaveCount(9);
+    await expect(planned).toHaveCount(0);
+    await expect(desktopNavigation(page).locator("a.navigation-item")).toHaveCount(14);
 
     const about = desktopNavigation(page).getByRole("link", {
       name: "About",
@@ -682,13 +683,11 @@ async function main() {
     await expect(experience).toHaveAttribute("href", "/experience");
     await expect(experience).not.toHaveAttribute("aria-disabled", "true");
 
-    for (const item of await planned.all()) {
-      await expect(item).toHaveAttribute("aria-disabled", "true");
-
-      assert.equal(await item.getAttribute("href"), null);
-
-      assert.equal(await item.evaluate((element) => element.tabIndex), -1);
-    }
+    const contributions = desktopNavigation(page).getByRole("link", {
+      name: "Contributions",
+      exact: true,
+    });
+    await expect(contributions).toHaveAttribute("href", "/contributions");
 
     await experience.click();
 

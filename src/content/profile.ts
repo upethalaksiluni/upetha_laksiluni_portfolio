@@ -6,6 +6,8 @@ export const PROFILE_CONTENT = {
 
     initials: SITE_CONFIG.identity.initials,
 
+    profileImage: SITE_CONFIG.identity.profileImage,
+
     professionalTitle: SITE_CONFIG.identity.professionalTitle,
 
     brandName: SITE_CONFIG.identity.brandName,
@@ -85,11 +87,8 @@ export const PROFILE_CONTENT = {
   social: {
     github: SITE_CONFIG.social.github,
 
-    linkedin: {
-      label: "LinkedIn",
-
-      url: "https://www.linkedin.com/in/upetha-laksiluni",
-    },
+    linkedin: SITE_CONFIG.social.linkedin,
+    researchgate: SITE_CONFIG.social.researchgate,
   },
 } as const;
 

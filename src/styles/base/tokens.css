@@ -60,6 +60,16 @@
   --content-max-width: 1200px;
   --section-padding: clamp(3rem, 7vw, 7rem);
 
+  /* Portfolio content rhythm: page shells, headings and section spacing. */
+  --portfolio-page-gutter: clamp(1rem, 3.2vw, 3rem);
+  --portfolio-page-padding: clamp(1.5rem, 3vw, 2.5rem);
+  --portfolio-section-gap: clamp(1.25rem, 3.2vw, 3rem);
+  --portfolio-home-padding: clamp(1.75rem, 3.5vw, 3.5rem);
+  --portfolio-heading-gap: clamp(0.875rem, 1.6vw, 1.5rem);
+  --portfolio-page-title: clamp(2rem, calc(1.5rem + 1.35vw), 3.25rem);
+  --portfolio-section-title: clamp(1.5rem, calc(1.25rem + 0.85vw), 2.25rem);
+  --portfolio-reading-leading: 1.7;
+
   /* Animation */
 
   --duration-fast: 150ms;

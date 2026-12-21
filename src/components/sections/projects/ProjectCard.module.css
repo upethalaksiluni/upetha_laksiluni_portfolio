@@ -26,6 +26,7 @@
   position: relative;
   display: grid;
   min-height: 0;
+  flex-shrink: 0;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   isolation: isolate;
@@ -150,6 +151,7 @@
 .content {
   display: flex;
   flex: 1;
+  min-width: 0;
   flex-direction: column;
   gap: 12px;
   padding: clamp(16px, 2vw, 24px);

@@ -168,7 +168,7 @@ export function SkillsCatalogue({ skills }: SkillsCatalogueProps) {
           </p>
         </div>
 
-        <div className={styles.summaryMetrics} aria-label="Catalogue statistics">
+        <div className={styles.summaryMetrics} role="group" aria-label="Catalogue statistics">
           <div className={styles.summaryMetric}>
             <Boxes size={26} aria-hidden="true" />
 
@@ -216,7 +216,12 @@ export function SkillsCatalogue({ skills }: SkillsCatalogueProps) {
       ) : (
         <>
           {visibleGroups.length > 0 ? (
-            <div className={styles.categoryGrid} data-view={view} data-category-grid>
+            <div
+              className={styles.categoryGrid}
+              data-view={view}
+              data-category-grid
+              data-balanced-grid={view === "grid" ? "four" : undefined}
+            >
               {visibleGroups.map((group, index) => (
                 <SkillsCategoryCard
                   key={group.category.id}

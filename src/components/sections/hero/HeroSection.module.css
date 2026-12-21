@@ -1,5 +1,6 @@
 .hero {
   position: relative;
+  container: portfolio-hero / inline-size;
 
   width: 100%;
   max-width: var(--container-max-width);
@@ -12,13 +13,11 @@
 
 .heroGrid {
   display: grid;
-  grid-template-columns:
-    minmax(0, 1.15fr)
-    minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(1.5rem, 2.8vw, 2.5rem);
 
-  padding-block: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(0.5rem, 1.5vw, 1.5rem);
 }
 
 .content {
@@ -253,6 +252,9 @@
 
 .visualColumn {
   min-width: 0;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
 }
 
 .focusSection {
@@ -370,21 +372,21 @@
   }
 }
 
-@media (min-width: 1600px) {
-  .focusGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 1279px) {
+/* Use available content width, not browser width: the sidebar consumes space. */
+@container portfolio-hero (min-width: 56rem) {
   .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   }
 
   .visualColumn {
-    width: 100%;
-    max-width: 640px;
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+@container portfolio-hero (min-width: 72rem) {
+  .focusGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -394,7 +396,7 @@
   }
 
   .heroGrid {
-    gap: var(--space-8);
+    gap: var(--space-6);
   }
 
   .content {

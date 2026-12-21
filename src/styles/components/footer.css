@@ -11,22 +11,21 @@
 }
 
 .portfolio-footer-inner {
+  container: portfolio-footer / inline-size;
   width: 100%;
 
   max-width: var(--container-max-width);
 
   margin-inline: auto;
 
-  padding: var(--space-10) var(--space-6) var(--space-5);
+  padding: var(--space-8) var(--space-6) var(--space-5);
 }
 
 .footer-main {
   display: grid;
 
-  grid-template-columns:
-    minmax(0, 2fr)
-    minmax(0, 1fr)
-    minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
 
   gap: var(--space-8);
 
@@ -61,6 +60,8 @@
 }
 
 .footer-brand-mark {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
 
   align-items: center;
@@ -68,8 +69,8 @@
 
   flex-shrink: 0;
 
-  width: 40px;
-  height: 40px;
+  width: 64px;
+  height: 80px;
 
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -188,13 +189,20 @@
   font-size: var(--font-size-xs);
 }
 
-@media (max-width: 1100px) {
+@container portfolio-footer (min-width: 35rem) and (max-width: 59.99rem) {
   .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-identity {
     grid-column: 1 / -1;
+  }
+}
+
+@container portfolio-footer (min-width: 60rem) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2vw, 2rem);
   }
 }
 
@@ -218,4 +226,50 @@
   .footer-main {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.footer-resume-link {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  max-width: 100%;
+}
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3);
+}
+.footer-links a {
+  overflow-wrap: anywhere;
+}
+@container portfolio-footer (max-width: 24rem) {
+  .footer-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.footer-brand-mark img {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.footer-brand > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.footer-main > * {
+  align-content: start;
+}
+.footer-links {
+  grid-auto-flow: row;
+  align-items: start;
+}
+.footer-connect :where(a) {
+  min-height: 44px;
+}
+
+.footer-brand {
+  align-items: flex-start;
+}
+.footer-brand > span:last-child {
+  padding-block-start: var(--space-1);
 }

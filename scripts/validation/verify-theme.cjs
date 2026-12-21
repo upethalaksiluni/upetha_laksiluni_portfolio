@@ -718,7 +718,7 @@ async function runThemeTests() {
       });
 
       const animationDuration = await page
-        .locator("#animation-preview .viewport-reveal")
+        .locator("#portfolio-overview .viewport-reveal")
         .first()
         .evaluate((element) => {
           return getComputedStyle(element).animationDuration;

@@ -102,7 +102,6 @@ export function SkillsCategoryCard({ group, index, view, onSelect }: SkillsCateg
       data-accent={category.accent}
       data-view={view}
       data-skill-category={category.id}
-      aria-label={`Explore ${category.name}, ${count} skills`}
       onClick={() => onSelect(category.id)}
     >
       {view === "list" && (

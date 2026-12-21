@@ -107,3 +107,21 @@
     padding: var(--space-4);
   }
 }
+
+/* Shared row alignment for catalogue cards, including their result wrappers.
+   The grids retain their own responsive column and gap policies. */
+:where([data-featured-projects], [data-project-results], [data-contribution-grid]) {
+  align-items: stretch;
+  min-width: 0;
+}
+
+[data-project-result] {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+[data-project-result] > [data-project-card] {
+  flex: 1;
+  min-width: 0;
+}

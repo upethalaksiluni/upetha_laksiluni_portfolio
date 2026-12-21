@@ -120,7 +120,7 @@ export function ServicesDirectory() {
 
       <section className={styles.panel} aria-labelledby="audience-heading">
         <h2 id="audience-heading">Who I work with</h2>
-        <div className={styles.infoGrid}>
+        <div className={styles.infoGrid} data-balanced-grid="three">
           {AUDIENCES.map(([title, description]) => (
             <article key={title}>
               <h3>{title}</h3>
@@ -136,7 +136,7 @@ export function ServicesDirectory() {
           My approach combines software development, emerging technologies, analytical thinking and
           structured problem-solving to deliver maintainable, user-focused and practical solutions.
         </p>
-        <ol className={styles.approach}>
+        <ol className={styles.approach} data-balanced-grid="four">
           {DEVELOPMENT_APPROACH.map((step, index) => (
             <li key={step.title}>
               <span className={styles.stepNumber}>{index + 1}</span>
@@ -149,7 +149,7 @@ export function ServicesDirectory() {
 
       <section className={styles.panel} aria-labelledby="principles-heading">
         <h2 id="principles-heading">Professional service principles</h2>
-        <div className={styles.infoGrid}>
+        <div className={styles.infoGrid} data-balanced-grid="three">
           {SERVICE_PRINCIPLES.map(([title, description]) => (
             <article key={title}>
               <h3>{title}</h3>
@@ -161,7 +161,7 @@ export function ServicesDirectory() {
 
       <section className={styles.panel} aria-labelledby="engagement-heading">
         <h2 id="engagement-heading">Engagement options</h2>
-        <div className={styles.infoGrid}>
+        <div className={styles.infoGrid} data-balanced-grid="three">
           {ENGAGEMENTS.map(([title, description]) => (
             <article key={title}>
               <h3>{title}</h3>

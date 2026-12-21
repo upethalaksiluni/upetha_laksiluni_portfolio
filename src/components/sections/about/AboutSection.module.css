@@ -221,40 +221,9 @@
   border-radius: 1.25rem;
 }
 
-.monogramText {
-  color: var(--about-primary);
-
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-}
-
-.cornerTop,
-.cornerBottom {
-  position: absolute;
-
-  width: 18px;
-  height: 18px;
-
-  border-color: var(--about-accent);
-  border-style: solid;
-}
-
-.cornerTop {
-  top: 9px;
-  left: 9px;
-
-  border-width: 1px 0 0 1px;
-  border-top-left-radius: 3px;
-}
-
-.cornerBottom {
-  right: 9px;
-  bottom: 9px;
-
-  border-width: 0 1px 1px 0;
-  border-bottom-right-radius: 3px;
+.profilePortrait {
+  object-fit: cover;
+  object-position: center 35%;
 }
 
 .identityText {
@@ -1129,12 +1098,20 @@
 }
 
 .fact {
-  display: flex;
-  min-width: 0;
-  align-items: flex-start;
-  gap: 0.875rem;
+  --fact-icon-size: 42px;
+  --fact-padding: 1.125rem;
+  --fact-column-gap: 0.875rem;
 
-  padding: 1.125rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--fact-icon-size) minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  min-height: calc(var(--fact-icon-size) + 2 * var(--fact-padding) + 2px);
+  column-gap: var(--fact-column-gap);
+  row-gap: 0.4rem;
+
+  padding: var(--fact-padding);
 
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -1142,10 +1119,12 @@
 }
 
 .factIcon {
+  position: absolute;
+  inset-block-start: var(--fact-padding);
+  inset-inline-start: var(--fact-padding);
   display: grid;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
+  width: var(--fact-icon-size);
+  height: var(--fact-icon-size);
   place-items: center;
 
   color: var(--about-accent);
@@ -1154,14 +1133,11 @@
   border-radius: 0.625rem;
 }
 
-.factContent {
-  display: flex;
+.fact > dt {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
-  flex-direction: column;
-  gap: 0.4rem;
-}
 
-.factContent dt {
   color: var(--color-text-secondary);
 
   font-family: var(--font-mono);
@@ -1169,9 +1145,13 @@
   line-height: 1.6;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
-.factContent dd {
+.fact > dd {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
   margin: 0;
 
   color: var(--color-text-primary);
@@ -1179,7 +1159,6 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.6;
-
   overflow-wrap: anywhere;
 }
 
@@ -1730,5 +1709,98 @@
     color: CanvasText;
     background-color: Canvas;
     background-image: none;
+  }
+}
+
+/* Taller identity portrait, with a natural editorial crop. */
+.monogram {
+  width: clamp(96px, 10vw, 128px);
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 639px) {
+  .monogram {
+    width: 96px;
+  }
+}
+.introductionCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.fullPage .sectionHeader {
+  max-width: none;
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+.engineeringSignal {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.signalTitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+.signalNodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.signalNodes li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-1);
+  border: 1px solid var(--color-border);
+  background: var(--color-background-secondary);
+  border-radius: var(--radius-md);
+}
+@media (min-width: 1050px) {
+  .fullPage .sectionHeader {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .signalNodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@keyframes engineeringSignal {
+  0%,
+  100% {
+    border-color: var(--color-border);
+  }
+  50% {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 14px var(--about-tint);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion="full"]) .signalNodes li {
+    animation: engineeringSignal 1.2s ease-in-out 2;
+  }
+  :global(html[data-motion="full"]) .signalNodes li:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  :global(html[data-motion="full"]) .signalNodes li:nth-child(3) {
+    animation-delay: 0.8s;
+  }
+  :global(html[data-motion="full"]) .signalNodes li:nth-child(4) {
+    animation-delay: 1.2s;
   }
 }

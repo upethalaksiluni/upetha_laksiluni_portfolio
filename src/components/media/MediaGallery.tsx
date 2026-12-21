@@ -85,6 +85,7 @@ function GalleryImage({
     <div
       className={enlarged ? styles.imageStage : styles.thumbnail}
       data-gallery-image-state={state}
+      data-gallery-thumbnail={enlarged ? undefined : true}
     >
       {state !== "error" && (
         <Image
@@ -93,7 +94,7 @@ function GalleryImage({
           width={image.width}
           height={image.height}
           loading={enlarged ? "eager" : "lazy"}
-          sizes={enlarged ? "100vw" : "(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 33vw"}
+          sizes={enlarged ? "100vw" : "(max-width: 1000px) 100vw, 55vw"}
           className={styles.image}
           onLoad={() => setState("ready")}
           onError={() => setState("error")}
@@ -301,7 +302,7 @@ export function MediaGallery({
         </div>
       ) : (
         <>
-          <ul className={styles.grid}>
+          <ul className={styles.grid} data-gallery-grid data-gallery-count={images.length}>
             {images.map((image, index) => (
               <li key={image.id} className={styles.card} data-gallery-item={image.id}>
                 <figure>
@@ -313,7 +314,7 @@ export function MediaGallery({
                   >
                     <GalleryImage key={image.src} image={image} />
 
-                    <span className={styles.expandIcon} aria-hidden="true">
+                    <span className={styles.expandIcon} data-gallery-expand aria-hidden="true">
                       <Maximize2 size={18} />
                     </span>
                   </a>

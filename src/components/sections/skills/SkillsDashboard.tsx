@@ -1,3 +1,5 @@
+import { PageIllustration } from "@/components/ui/PageIllustration";
+
 import {
   ArrowDown,
   BookOpen,
@@ -154,7 +156,7 @@ export function SkillsDashboard({ skills }: SkillsDashboardProps) {
           </p>
         </div>
 
-        <div className={styles.featuredGrid} data-featured-skills>
+        <div className={styles.featuredGrid} data-featured-skills data-balanced-grid="skills">
           {featuredSkills.map((skill) => (
             <SkillCard key={skill.id} skill={skill} />
           ))}
@@ -173,7 +175,7 @@ export function SkillsDashboard({ skills }: SkillsDashboardProps) {
           </p>
         </div>
 
-        <div className={styles.classificationGrid}>
+        <div className={styles.classificationGrid} data-balanced-grid="four">
           {SKILL_CLASSIFICATIONS.map((classification) => {
             const details = CLASSIFICATION_DETAILS[classification.id];
 
@@ -205,19 +207,22 @@ export function SkillsDashboard({ skills }: SkillsDashboardProps) {
       <SkillsCatalogue skills={catalogueSkills} />
 
       <section className={styles.learningNote} aria-labelledby="skills-learning-title">
-        <span className={styles.learningIcon}>
-          <GraduationCap size={30} aria-hidden="true" />
-        </span>
+        <div className={styles.learningCopy}>
+          <span className={styles.learningIcon}>
+            <GraduationCap size={30} aria-hidden="true" />
+          </span>
 
-        <div>
-          <h2 id="skills-learning-title">Continuous professional development</h2>
+          <div>
+            <h2 id="skills-learning-title">Continuous professional development</h2>
 
-          <p>
-            My capabilities continue to develop through professional work, independent projects,
-            university studies and research. Future learning objectives are maintained separately
-            and are not counted as acquired skills.
-          </p>
+            <p>
+              My capabilities continue to develop through professional work, independent projects,
+              university studies and research. Future learning objectives are maintained separately
+              and are not counted as acquired skills.
+            </p>
+          </div>
         </div>
+        <PageIllustration kind="skills" />
       </section>
     </div>
   );

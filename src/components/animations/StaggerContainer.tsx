@@ -22,6 +22,8 @@ export interface StaggerContainerProps {
   readonly staggerChildren?: number;
 
   readonly delayChildren?: number;
+
+  readonly balancedCards?: boolean;
 }
 
 function clamp(value: number, maximum: number, fallback: number): number {
@@ -37,6 +39,7 @@ export default function StaggerContainer({
   className,
   staggerChildren = ANIMATION_CONFIG.stagger.normal,
   delayChildren = 0,
+  balancedCards = false,
 }: StaggerContainerProps) {
   const safeStagger = clamp(
     staggerChildren,
@@ -47,7 +50,11 @@ export default function StaggerContainer({
   const safeDelay = clamp(delayChildren, ANIMATION_CONFIG.limits.maximumDelay, 0);
 
   return (
-    <div className={className} data-animation-component="stagger-container">
+    <div
+      className={className}
+      data-animation-component="stagger-container"
+      data-balanced-grid={balancedCards ? "three" : undefined}
+    >
       {Children.map(children, (child, index) => {
         const delay = Math.min(
           safeDelay + index * safeStagger,

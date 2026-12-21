@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, BookOpen, GitFork, Search, Star } from "lucide-react";
+import { CarouselControls, useCarouselPlayback } from "@/components/ui/CarouselPlayback";
 import type { GitHubRepository } from "@/lib/github/github-cache";
 
 import styles from "./GitHubOverview.module.css";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 6;
 
 const subscribe = () => () => undefined;
 const getClientSnapshot = () => true;
@@ -84,7 +85,7 @@ function RepositoryCard({ repository }: { readonly repository: GitHubRepository 
 
 function RepositoryGrid({ repositories }: { readonly repositories: readonly GitHubRepository[] }) {
   return (
-    <div className={styles.repositoryGrid}>
+    <div className={styles.repositoryGrid} data-balanced-grid="three" data-carousel-slide>
       {repositories.map((repository) => (
         <RepositoryCard key={repository.id} repository={repository} />
       ))}
@@ -126,12 +127,19 @@ export function GitHubRepositoryExplorer({
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(filters.page, pageCount);
   const start = (page - 1) * PAGE_SIZE;
+  const advance = useCallback(() => {
+    setFilters((state) => ({ ...state, page: (state.page % pageCount) + 1 }));
+  }, [pageCount]);
+  const previous = () =>
+    setFilters((state) => ({ ...state, page: ((state.page + pageCount - 2) % pageCount) + 1 }));
+  const playback = useCarouselPlayback({ page, pageCount, onAdvance: advance });
 
   return (
     <section
       className={styles.inventory}
       data-github-inventory
       aria-labelledby="repository-inventory"
+      {...playback.interaction}
     >
       <div className={styles.sectionHeading}>
         <div>
@@ -213,7 +221,7 @@ export function GitHubRepositoryExplorer({
           </div>
 
           <div className={styles.resultBar}>
-            <p aria-live="polite" data-github-result-count>
+            <p aria-live={playback.active ? "off" : "polite"} data-github-result-count>
               {results.length > 0
                 ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, results.length)} of ${results.length} repositories`
                 : "No matching repositories"}
@@ -229,30 +237,15 @@ export function GitHubRepositoryExplorer({
 
           {results.length > 0 ? (
             <>
+              <CarouselControls
+                label="Repository carousel controls"
+                page={page}
+                pageCount={pageCount}
+                previous={previous}
+                next={advance}
+                playback={playback}
+              />
               <RepositoryGrid repositories={results.slice(start, start + PAGE_SIZE)} />
-              {pageCount > 1 && (
-                <nav className={styles.pagination} aria-label="Repository pagination">
-                  <button
-                    type="button"
-                    className={styles.control}
-                    disabled={page === 1}
-                    onClick={() => setFilters((state) => ({ ...state, page: page - 1 }))}
-                  >
-                    Previous page
-                  </button>
-                  <span aria-live="polite">
-                    Page {page} of {pageCount}
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.control}
-                    disabled={page === pageCount}
-                    onClick={() => setFilters((state) => ({ ...state, page: page + 1 }))}
-                  >
-                    Next page
-                  </button>
-                </nav>
-              )}
             </>
           ) : (
             <p className={styles.empty}>Try another search or reset the filters.</p>

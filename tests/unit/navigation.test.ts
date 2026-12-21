@@ -36,8 +36,8 @@ describe("Navigation configuration", () => {
     expect(ALL_NAVIGATION_ITEMS).toHaveLength(15);
   });
 
-  it("contains eleven footer navigation items", () => {
-    expect(FOOTER_NAVIGATION_ITEMS).toHaveLength(11);
+  it("contains fourteen footer navigation items", () => {
+    expect(FOOTER_NAVIGATION_ITEMS).toHaveLength(14);
   });
 
   it("uses unique navigation identifiers", () => {
@@ -76,27 +76,8 @@ describe("Navigation configuration", () => {
     expect(about?.href).toBe("/about");
   });
 
-  it("does not mark unfinished routes as available", () => {
-    const unfinishedRoutes = ALL_NAVIGATION_ITEMS.filter(
-      (item) =>
-        ![
-          "home",
-          "about",
-          "experience",
-          "skills",
-          "projects",
-          "research",
-          "github",
-          "education",
-          "credentials",
-          "leadership",
-          "services",
-        ].includes(item.id),
-    );
-
-    expect(unfinishedRoutes).toHaveLength(4);
-
-    expect(unfinishedRoutes.every((item) => item.availability === "planned")).toBe(true);
+  it("makes every implemented navigation item available", () => {
+    expect(ALL_NAVIGATION_ITEMS.every(isNavigationItemAvailable)).toBe(true);
   });
 
   it("exposes exactly the implemented routes", () => {
@@ -110,12 +91,16 @@ describe("Navigation configuration", () => {
       "experience",
       "skills",
       "projects",
+      "contributions",
       "research",
       "github",
       "education",
       "credentials",
       "leadership",
       "services",
+      "resume",
+      "contact",
+      "privacy",
     ]);
   });
 });
@@ -379,5 +364,15 @@ describe("Education and credential navigation", () => {
 
   it("recognizes the Credentials page title", () => {
     expect(getNavigationPageTitle("/credentials")).toBe("Credentials");
+  });
+});
+
+describe("Resume and contact navigation", () => {
+  it("activates Resume and uses the Contact section without replacing Home", () => {
+    expect(getActiveNavigationItem("/resume")?.id).toBe("resume");
+    expect(getActiveNavigationItem("/#contact")?.id).toBe("home");
+    const contact = NAVIGATION_ITEMS.find((item) => item.id === "contact");
+    expect(contact?.href).toBe("/#contact");
+    expect(contact?.availability).toBe("available");
   });
 });

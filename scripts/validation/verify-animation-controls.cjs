@@ -126,7 +126,7 @@ async function expectNoOverflow(page) {
 
 async function expectMotionSuppressed(page) {
   const duration = await page
-    .locator("#animation-preview .viewport-reveal")
+    .locator("#portfolio-overview .viewport-reveal")
     .first()
     .evaluate((element) => {
       const values = getComputedStyle(element).animationDuration.split(",");

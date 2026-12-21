@@ -11,9 +11,9 @@ interface NavigationBrandProps {
 }
 
 export default function NavigationBrand({ collapsed = false, onNavigate }: NavigationBrandProps) {
-  const { name, initials, professionalTitle } = SITE_CONFIG.identity;
+  const { name, professionalTitle } = SITE_CONFIG.identity;
 
-  const accessibleName = collapsed ? `${initials} - ${name} - Home` : undefined;
+  const accessibleName = collapsed ? `${name} - Home` : undefined;
 
   return (
     <Link

@@ -858,8 +858,18 @@
     max-height: 220px;
   }
 
+  [data-service-detail] .hero .heroCopy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   [data-service-detail] .hero .cardHeader {
+    grid-area: auto;
     align-items: center;
+  }
+
+  [data-service-detail] .hero h1 {
+    width: 100%;
+    overflow-wrap: break-word;
   }
 
   .card {
@@ -884,7 +894,7 @@
     display: contents;
   }
 
-  .cardHeader {
+  .card .cardHeader {
     grid-area: 1 / 2;
     align-items: center;
   }
@@ -1222,5 +1232,40 @@
   [data-services-page] .hero *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.finalCta {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.finalCta .actions {
+  justify-content: flex-start;
+}
+@media (min-width: 1050px) {
+  .finalCta {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .finalCta .actions {
+    justify-content: flex-end;
+  }
+}
+
+/* Preserve the approved service-specific desktop layout and centre odd
+   final rows at the intermediate two-column width. */
+@container (max-width: 619px) {
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (min-width: 620px) and (max-width: 899px) {
+  .directory:is([data-result-count="3"], [data-result-count="5"]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .directory:is([data-result-count="3"], [data-result-count="5"]) > .card {
+    grid-column: span 2;
+  }
+  .directory:is([data-result-count="3"], [data-result-count="5"]) > .card:last-child {
+    grid-column: 2 / span 2;
   }
 }

@@ -1,4 +1,5 @@
 .explorer {
+  container: portfolio-project-explorer / inline-size;
   display: grid;
   gap: 24px;
   width: 100%;
@@ -315,8 +316,7 @@
 
 .results {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.5vw, 24px);
   min-width: 0;
 }
@@ -444,10 +444,6 @@
 }
 
 @media (max-width: 700px) {
-  .results {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .advancedFilters {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -537,5 +533,11 @@
   .explorer select:focus-visible,
   .searchField:focus-within {
     outline-color: Highlight;
+  }
+}
+
+@container portfolio-project-explorer (min-width: 48rem) {
+  .results:not([data-view="list"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -578,3 +578,26 @@
     background-color: CanvasText;
   }
 }
+
+.learningNote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+}
+.learningCopy {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+@media (min-width: 1050px) {
+  .learningNote {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .learningCopy {
+    flex-direction: column;
+  }
+}

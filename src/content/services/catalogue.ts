@@ -1,3 +1,4 @@
+import { CONTACT_CONFIG } from "@/config/contact.config";
 import { SERVICE_CATEGORIES } from "./categories";
 import { SERVICE_MEDIA } from "./media";
 import { software_engineering } from "./software-engineering";
@@ -34,7 +35,7 @@ export const SERVICES: readonly ProfessionalService[] = records.map(
   }),
 );
 
-export const SERVICE_ENQUIRY_EMAIL = "upethalaksiluni@gmail.com";
+export const SERVICE_ENQUIRY_EMAIL = CONTACT_CONFIG.email.value;
 
 export const LEGACY_SERVICE_ROUTES = {
   "quality-deployment-support": "software-quality-assurance",

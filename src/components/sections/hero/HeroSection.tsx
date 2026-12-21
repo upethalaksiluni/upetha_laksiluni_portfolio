@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
 
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
@@ -66,6 +67,14 @@ export default function HeroSection() {
             >
               <FaGithub size={19} aria-hidden="true" />
               GitHub Profile
+            </a>
+            <Link href="/resume" prefetch={false} className="button-secondary">
+              <FileText size={18} aria-hidden="true" />
+              Resume &amp; CVs
+            </Link>
+            <a href="#contact" className="button-secondary">
+              <Mail size={18} aria-hidden="true" />
+              Contact
             </a>
           </div>
 

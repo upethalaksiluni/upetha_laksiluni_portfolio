@@ -1,0 +1,159 @@
+/* Semantic page shells, not generated CSS Module names.
+   Keep component grids, media, actions, theme values and motion policies intact. */
+main#main-content
+  :is(
+    [data-portfolio-section="about"],
+    [data-portfolio-section="experience"],
+    [data-portfolio-section="skills"],
+    [data-portfolio-section="projects"],
+    [data-portfolio-section="contributions"],
+    [data-portfolio-section="research"],
+    [data-research-detail],
+    [data-project-case-study],
+    [data-github-page],
+    [data-education-page],
+    [data-credentials-page],
+    [data-leadership-page],
+    [data-services-page],
+    [data-service-detail],
+    [data-resume-catalogue]
+  ) {
+  width: 100%;
+  max-width: var(--container-max-width);
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: var(--portfolio-page-gutter);
+  padding-block: var(--portfolio-page-padding);
+}
+
+/* Pages using grid or flex for their top-level section rhythm.
+   Experience and contributions use block sections with explicit margins below. */
+main#main-content
+  :is(
+    [data-portfolio-section="about"],
+    [data-portfolio-section="skills"],
+    [data-portfolio-section="projects"],
+    [data-portfolio-section="research"],
+    [data-research-detail],
+    [data-project-case-study],
+    [data-github-page],
+    [data-education-page],
+    [data-credentials-page],
+    [data-leadership-page],
+    [data-services-page],
+    [data-service-detail],
+    [data-resume-catalogue]
+  ) {
+  gap: var(--portfolio-section-gap);
+}
+
+main#main-content
+  :is([data-portfolio-section="experience"], [data-portfolio-section="contributions"])
+  > section[aria-labelledby]:not(:first-child) {
+  margin-block: var(--portfolio-section-gap) 0;
+}
+
+main#main-content
+  :is([data-portfolio-section="experience"], [data-portfolio-section="contributions"])
+  > section:first-child {
+  padding-block: var(--portfolio-heading-gap);
+}
+
+/* Distinguish page titles from card headings and the display-size homepage name. */
+main#main-content
+  :is(
+    [data-portfolio-section="about"],
+    [data-portfolio-section="experience"],
+    [data-portfolio-section="skills"],
+    [data-portfolio-section="projects"],
+    [data-portfolio-section="contributions"],
+    [data-portfolio-section="research"],
+    [data-research-detail],
+    [data-project-case-study],
+    [data-github-page],
+    [data-education-page],
+    [data-credentials-page],
+    [data-leadership-page],
+    [data-services-page],
+    [data-service-detail],
+    [data-resume-catalogue],
+    [data-privacy-page]
+  )
+  h1 {
+  font-size: var(--portfolio-page-title);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+/* Reading-focused pages keep their narrower editorial widths. */
+main#main-content :is([data-privacy-page], article[aria-labelledby="paper-reader-title"]) {
+  padding-inline: var(--portfolio-page-gutter);
+  padding-block: var(--portfolio-page-padding);
+}
+
+main#main-content [data-privacy-page] p,
+main#main-content [data-privacy-page] li {
+  line-height: var(--portfolio-reading-leading);
+}
+
+/* Homepage gutter alignment; the globe, hero grid and internal media are unchanged. */
+main#main-content #hero {
+  padding-inline: var(--portfolio-page-gutter);
+}
+
+main#main-content :is(#home-projects, #home-research, #home-services, #contact) {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--portfolio-page-gutter);
+  padding-block: var(--portfolio-home-padding);
+}
+
+main#main-content #portfolio-overview {
+  padding-block: var(--portfolio-home-padding);
+}
+
+main#main-content #portfolio-overview > .portfolio-section-content {
+  max-width: var(--container-max-width);
+  padding-inline: var(--portfolio-page-gutter);
+}
+
+main#main-content .portfolio-section-heading {
+  gap: var(--portfolio-heading-gap);
+  margin-bottom: var(--portfolio-heading-gap);
+}
+
+main#main-content .portfolio-section-heading-content {
+  gap: var(--space-3);
+}
+
+/* The cards following these headings already carry a top margin.
+   Avoid stacking two independent margins between heading and content. */
+main#main-content
+  :is(#home-projects, #home-research, #home-services, #contact)
+  .portfolio-section-heading {
+  margin-bottom: 0;
+}
+
+main#main-content .portfolio-section-title,
+main#main-content #about-title:is(h2),
+main#main-content
+  :is([data-portfolio-section="experience"], [data-portfolio-section="contributions"])
+  > section
+  > header
+  > h2 {
+  font-size: var(--portfolio-section-title);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+main#main-content .portfolio-section-description {
+  max-width: 65ch;
+  line-height: var(--portfolio-reading-leading);
+}
+
+/* Native spacing in reading and display components is deliberately retained.
+   No global line clamping, root font-size reduction or fixed card heights. */

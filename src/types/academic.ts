@@ -1,6 +1,7 @@
 export type AcademicKind = "degree" | "higher-diploma" | "additional-study";
 
-export type AcademicStatus = "in-progress" | "completed" | "completion-not-confirmed";
+export type AcademicStatus =
+  "in-progress" | "completed" | "completed-graduation-pending" | "completion-not-confirmed";
 
 export type AcademicEvidence = "document-reviewed" | "self-reported";
 

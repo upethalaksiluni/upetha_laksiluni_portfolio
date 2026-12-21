@@ -28,7 +28,7 @@ const PROGRESSIVE_TIMEOUT = 150000;
 
 const REVEAL_SELECTOR = ".viewport-reveal";
 
-const CARD_SELECTOR = "[data-animation-preview-card]";
+const CARD_SELECTOR = "[data-home-overview-card]";
 
 const EXPECTED_IDS = Object.freeze(
   Array.from(
@@ -194,8 +194,8 @@ async function preparePage(context) {
 
             card:
               event.target
-                .querySelector("[data-animation-preview-card]")
-                ?.getAttribute("data-animation-preview-card") ?? null,
+                .querySelector("[data-home-overview-card]")
+                ?.getAttribute("data-home-overview-card") ?? null,
 
             time: performance.now(),
           });
@@ -553,7 +553,7 @@ async function main() {
               const events = await getEvents(page);
 
               return events.filter(
-                (event) => event.type === "animationstart" && event.card === "viewport-reveal",
+                (event) => event.type === "animationstart" && event.card === "experience",
               ).length;
             },
             {
@@ -637,7 +637,7 @@ async function main() {
 
         const countStarts = async () =>
           (await getEvents(page)).filter(
-            (event) => event.type === "animationstart" && event.card === "viewport-reveal",
+            (event) => event.type === "animationstart" && event.card === "experience",
           ).length;
 
         const before = await countStarts();

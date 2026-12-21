@@ -1,0 +1,99 @@
+/* Equivalent cards keep the same width across rows. A partial row is centred,
+   not stretched. Container queries use the space remaining beside the sidebar. */
+main#main-content :has(> [data-balanced-grid]) {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+main#main-content [data-balanced-grid] {
+  --balanced-gap: var(--space-4);
+  --balanced-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--balanced-gap);
+  min-width: 0;
+}
+
+main#main-content [data-balanced-grid] > * {
+  flex: 0 0 var(--balanced-width);
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* For existing project/contribution cards, retain the approved 2-column layout. */
+@container (min-width: 48rem) {
+  main#main-content [data-balanced-grid="project"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+@container (min-width: 27rem) {
+  main#main-content [data-balanced-grid="four"],
+  main#main-content [data-balanced-grid="three-compact"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+@container (min-width: 33rem) {
+  main#main-content [data-balanced-grid="skills"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+@container (min-width: 37rem) {
+  main#main-content [data-balanced-grid="three"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+@container (min-width: 45rem) {
+  main#main-content [data-balanced-grid="research"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+@container (min-width: 41rem) {
+  main#main-content [data-balanced-grid="three-compact"],
+  main#main-content [data-balanced-grid="four"] {
+    --balanced-width: calc((100% - 2 * var(--balanced-gap)) / 3);
+  }
+}
+@container (min-width: 50rem) {
+  main#main-content [data-balanced-grid="skills"] {
+    --balanced-width: calc((100% - 2 * var(--balanced-gap)) / 3);
+  }
+}
+@container (min-width: 56rem) {
+  main#main-content [data-balanced-grid="three"] {
+    --balanced-width: calc((100% - 2 * var(--balanced-gap)) / 3);
+  }
+}
+@container (min-width: 59rem) {
+  main#main-content [data-balanced-grid="four"] {
+    --balanced-width: calc((100% - 3 * var(--balanced-gap)) / 4);
+  }
+}
+@container (min-width: 68rem) {
+  main#main-content [data-balanced-grid="research"] {
+    --balanced-width: calc((100% - 2 * var(--balanced-gap)) / 3);
+  }
+}
+
+@container (min-width: 38rem) {
+  main#main-content [data-balanced-grid="education"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+
+@keyframes portfolioCarouselEnter {
+  from {
+    opacity: 0.75;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] [data-carousel-slide] > * {
+    animation: portfolioCarouselEnter 350ms ease-out both;
+  }
+}

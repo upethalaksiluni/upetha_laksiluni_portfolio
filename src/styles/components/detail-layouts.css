@@ -1,0 +1,214 @@
+/* Detail pages are editorial layouts, not catalogue result grids.
+   Fill the available panel width while keeping each row's cards equal. */
+main#main-content [data-service-detail] {
+  container: service-detail / inline-size;
+}
+
+main#main-content [data-service-detail] > :is(header, section),
+main#main-content [data-research-detail] > header {
+  container-type: inline-size;
+}
+
+main#main-content [data-detail-card-grid] {
+  --detail-gap: var(--space-4);
+  --detail-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--detail-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+main#main-content [data-detail-card-grid] > * {
+  flex: 1 1 var(--detail-basis);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Two panels form an equal pair only when both have sufficient reading room. */
+@container service-detail (min-width: 44rem) {
+  main#main-content [data-detail-card-grid="pair"] {
+    --detail-basis: calc((100% - var(--detail-gap)) / 2);
+  }
+}
+
+/* Six approach cards naturally form 3x2 or 2x3. */
+@container (min-width: 34rem) {
+  main#main-content [data-detail-card-grid="approach"],
+  main#main-content [data-detail-card-grid="facts"] {
+    --detail-basis: calc((100% - var(--detail-gap)) / 2);
+  }
+}
+@container (min-width: 53rem) {
+  main#main-content [data-detail-card-grid="approach"] {
+    --detail-basis: calc((100% - 2 * var(--detail-gap)) / 3);
+  }
+}
+@container (min-width: 57rem) {
+  main#main-content [data-detail-card-grid="facts"] {
+    --detail-basis: calc((100% - 3 * var(--detail-gap)) / 4);
+  }
+}
+
+@container (min-width: 38rem) {
+  main#main-content [data-detail-card-grid="related"],
+  main#main-content [data-detail-card-grid="research-entries"] {
+    --detail-basis: calc((100% - var(--detail-gap)) / 2);
+  }
+}
+@container (min-width: 57rem) {
+  main#main-content [data-detail-card-grid="related"] {
+    --detail-basis: calc((100% - 2 * var(--detail-gap)) / 3);
+  }
+}
+
+/* The single related record becomes an editorial strip, not a narrow card
+   floating in the middle. The action stays with the associated record. */
+main#main-content [data-detail-card-grid="related"] > article {
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+}
+main#main-content [data-detail-card-grid="related"] > article > a {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+@container (min-width: 38rem) {
+  main#main-content [data-detail-card-grid="related"] > article:only-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+  main#main-content [data-detail-card-grid="related"] > article:only-child > :is(h3, p) {
+    grid-column: 1;
+  }
+  main#main-content [data-detail-card-grid="related"] > article:only-child > a {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 100%;
+  }
+}
+@container (min-width: 38rem) and (max-width: 56.999rem) {
+  main#main-content [data-detail-card-grid="related"] > article:nth-child(3):last-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+  main#main-content
+    [data-detail-card-grid="related"]
+    > article:nth-child(3):last-child
+    > :is(h3, p) {
+    grid-column: 1;
+  }
+  main#main-content [data-detail-card-grid="related"] > article:nth-child(3):last-child > a {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 100%;
+  }
+}
+
+main#main-content [data-service-detail-actions] {
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: stretch;
+}
+main#main-content [data-service-detail-actions] > a {
+  flex: 1 1 min(100%, 12rem);
+  min-width: 0;
+  width: auto;
+  justify-content: center;
+}
+
+/* The hero and end-of-page contact panel respond to content width,
+   not the full viewport (which includes the sidebar). */
+main#main-content [data-service-detail] > header,
+main#main-content [data-service-detail-cta] {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container service-detail (min-width: 57rem) {
+  main#main-content [data-service-detail] > header {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  main#main-content [data-service-detail-cta] {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+main#main-content [data-service-detail-cta] > div:last-child {
+  width: 100%;
+  flex-flow: row wrap;
+  justify-content: start;
+  align-items: stretch;
+}
+main#main-content [data-service-detail-cta] > div:last-child > a {
+  flex: 1 1 min(100%, 12rem);
+  min-width: 0;
+  width: auto;
+  justify-content: center;
+  white-space: normal;
+}
+
+/* The verification disclosure belongs to the whole header, not just
+   the prose column. Keep its wording and evidence classification intact. */
+main#main-content [data-research-detail] [data-research-validation-note] {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+  border-start-end-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+}
+
+/* An optional ethics/safety section must not reserve an empty column. */
+main#main-content
+  [data-research-considerations]:not(:has(> #safety-considerations))
+  > #ethical-considerations,
+main#main-content
+  [data-research-considerations]:not(:has(> #ethical-considerations))
+  > #safety-considerations {
+  grid-column: 1 / -1;
+}
+
+/* Use the actual editorial column for the existing approved illustration.
+   No crop, fixed card height, or duplicated images. */
+main#main-content [data-research-editorial] {
+  width: 100%;
+  align-items: start;
+}
+main#main-content [data-research-editorial] > div {
+  align-content: start;
+}
+@container research-section (min-width: 44rem) {
+  main#main-content [data-research-editorial] {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  main#main-content [data-research-editorial] > figure {
+    max-width: none;
+    align-self: start;
+  }
+  main#main-content [data-research-editorial] > figure > img {
+    max-height: none;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* Three service images at the intermediate width: retain identical
+   frames and center the remaining image instead of leaving it at the left. */
+@container (min-width: 41rem) and (max-width: 61.999rem) {
+  main#main-content
+    [data-service-detail]
+    [data-service-gallery]
+    > div:has(> figure:nth-child(3):last-child)
+    > figure:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - var(--space-4)) / 2);
+    justify-self: center;
+  }
+}

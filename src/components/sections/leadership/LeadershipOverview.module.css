@@ -1,4 +1,5 @@
 .page {
+  container: portfolio-leadership / inline-size;
   display: grid;
   gap: clamp(1.5rem, 4vw, 2.75rem);
   width: 100%;
@@ -49,9 +50,7 @@
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: grid;
   gap: var(--space-5);
   min-width: 0;
   padding: clamp(1rem, 3vw, 1.75rem);
@@ -190,7 +189,6 @@
 }
 
 .evidence {
-  margin-top: auto !important;
   padding: var(--space-3);
   border-inline-start: 3px solid var(--color-innovation);
   border-radius: var(--radius-xs);
@@ -239,24 +237,7 @@
   outline-offset: 4px;
 }
 
-@media (min-width: 1150px) {
-  .grid {
-    grid-template-columns:
-      minmax(0, 1.2fr)
-      minmax(0, 1fr);
-    align-items: start;
-  }
-}
-
 @media (max-width: 640px) {
-  .details:has(> div:nth-child(3)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .details > div:first-child:nth-last-child(3) {
-    grid-column: 1 / -1;
-  }
-
   .relatedLinks {
     width: 100%;
     flex-direction: column;
@@ -293,6 +274,7 @@
   min-width: 0;
   width: 100%;
   margin: 0;
+  align-self: start;
 }
 .editorialFrame {
   position: relative;
@@ -314,18 +296,48 @@
   line-height: var(--line-height-normal);
   overflow-wrap: anywhere;
 }
-.card > .editorialMedia .editorialFrame {
+.cardIntro > .editorialMedia .editorialFrame {
   aspect-ratio: 16 / 9;
 }
-.grid {
-  align-items: start;
+
+/* Leadership records have different responsibilities and content lengths.
+   Keep each record an editorial row rather than stretching a sparse card. */
+.cardIntro,
+.cardContent,
+.recordSections {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  align-content: start;
 }
-@media (min-width: 1150px) {
+
+.cardIntro > .editorialMedia,
+.hero > .editorialMedia {
+  max-width: 36rem;
+  justify-self: center;
+}
+
+.recordSections {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+@container portfolio-leadership (min-width: 52rem) {
   .hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+
+  .cardIntro:has(> .editorialMedia) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+  }
+
+  .cardIntro > .editorialMedia,
+  .hero > .editorialMedia {
+    max-width: none;
+  }
+
+  .recordSections:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
 }

@@ -1,4 +1,5 @@
 .gallery {
+  container: portfolio-gallery / inline-size;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -45,7 +46,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   min-width: 0;
   margin: 0;
@@ -62,6 +63,7 @@
 }
 
 .card figure {
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -355,21 +357,60 @@
   flex-shrink: 0;
 }
 
-/* Tablet layout */
+/* Count-aware rows: two images fill the row, four form a balanced 2x2.
+   No duplicate assets, forced image crops, or unused phantom columns. */
+.grid > .card:only-child:last-child {
+  width: 100%;
+  max-width: 52rem;
+  justify-self: center;
+}
 
-@media (max-width: 1200px) {
+@container portfolio-gallery (min-width: 38rem) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-/* Mobile layout */
-
-@media (max-width: 700px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
+  .grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 1rem) / 2);
+    justify-self: center;
   }
 
+  .grid > .card:only-child:last-child {
+    width: 100%;
+  }
+}
+
+@container portfolio-gallery (min-width: 58rem) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .grid > .card,
+  .grid > .card:last-child:nth-child(odd) {
+    grid-column: span 2;
+    width: auto;
+    justify-self: stretch;
+  }
+
+  /* Remainder two: both cards fill the last row. */
+  .grid > .card:nth-last-child(2):nth-child(3n + 1),
+  .grid > .card:last-child:nth-child(3n + 2),
+  /* Remainder one: make the final four cards a 2x2 rather than 3+1. */
+  .grid > .card:nth-last-child(4):nth-child(3n + 1),
+  .grid > .card:nth-last-child(4):nth-child(3n + 1) ~ .card {
+    grid-column: span 3;
+  }
+
+  .grid > .card:only-child:last-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+/* Keep viewer controls responsive to the viewport, not the gallery. */
+@media (max-width: 700px) {
   .viewer {
     gap: 0.75rem;
   }

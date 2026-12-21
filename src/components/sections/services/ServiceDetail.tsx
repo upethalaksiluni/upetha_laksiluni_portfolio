@@ -37,7 +37,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
         <ArrowLeft size={18} aria-hidden="true" /> Back to services
       </Link>
       <header className={`${styles.hero} ${styles.heroSplit}`}>
-        <div className={styles.heroCopy}>
+        <div className={styles.heroCopy} data-service-hero-copy>
           <div className={styles.cardHeader}>
             <ServiceSymbol icon={service.icon} />
             <p className={styles.eyebrow}>{category?.title}</p>
@@ -77,7 +77,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
         <p>{service.overview}</p>
       </section>
 
-      <div className={styles.detailGrid}>
+      <div className={styles.detailGrid} data-detail-card-grid="pair">
         <section id="capabilities" className={styles.panel}>
           <h2>{education ? "Learning areas" : "Specific capabilities"}</h2>
           {service.learningSections?.length ? (
@@ -118,7 +118,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
         </section>
       </div>
 
-      <div className={styles.detailGrid}>
+      <div className={styles.detailGrid} data-detail-card-grid="pair">
         <section id="technology" className={styles.panel}>
           <h2>
             {education
@@ -141,7 +141,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
 
       <section id="approach" className={styles.panel}>
         <h2>{education ? "Teaching & learning approach" : "Working approach"}</h2>
-        <ol className={styles.approach}>
+        <ol className={styles.approach} data-detail-card-grid="approach">
           {approach.map((step, index) => (
             <li key={step.title}>
               <span className={styles.stepNumber}>{index + 1}</span>
@@ -167,10 +167,10 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
         </section>
       )}
 
-      <section id="projects" className={styles.panel}>
+      <section id="projects" className={styles.panel} data-service-related-work>
         <h2>Related work &amp; qualifications</h2>
         {service.projects.length > 0 && (
-          <div className={styles.projectGrid}>
+          <div className={styles.projectGrid} data-detail-card-grid="related">
             {service.projects.map((project) => (
               <article className={styles.project} key={project.slug}>
                 <h3>{project.title}</h3>
@@ -190,7 +190,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
           Explore the portfolio to review my background and the documented status of individual
           projects and research.
         </p>
-        <div className={styles.actions}>
+        <div className={styles.actions} data-service-detail-actions>
           <Link prefetch={false} href="/skills" className="button-secondary">
             Explore skills
           </Link>
@@ -232,7 +232,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
       {related.length > 0 && (
         <section className={styles.panel}>
           <h2>Related services</h2>
-          <div className={styles.projectGrid}>
+          <div className={styles.projectGrid} data-detail-card-grid="related">
             {related.map((item) => (
               <article className={styles.project} key={item.slug}>
                 <h3>{item.title}</h3>
@@ -246,7 +246,7 @@ export function ServiceDetail({ service }: { readonly service: ProfessionalServi
         </section>
       )}
 
-      <section className={styles.finalCta}>
+      <section className={styles.finalCta} data-service-detail-cta>
         <div>
           <h2>{education ? "Discuss your learning goals" : "Discuss your project requirements"}</h2>
           <p>

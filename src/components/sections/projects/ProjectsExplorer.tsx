@@ -447,7 +447,12 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
 
       {visibleProjects.length > 0 ? (
         <>
-          <div className={styles.results} data-project-results data-view={view}>
+          <div
+            className={styles.results}
+            data-project-results
+            data-view={view}
+            data-balanced-grid={view === "grid" ? "project" : undefined}
+          >
             {visibleProjects.map((project) => (
               <div key={project.id} className={styles.resultItem} data-project-result={project.id}>
                 <ProjectCard project={project} />

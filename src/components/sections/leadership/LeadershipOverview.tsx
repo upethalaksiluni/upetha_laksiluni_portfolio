@@ -23,110 +23,116 @@ function LeadershipCard({ record }: { readonly record: LeadershipRecord }) {
       data-category={record.category}
       aria-labelledby={`${record.id}-title`}
     >
-      {record.title === "Batch Representative" && (
-        <figure
-          className={styles.editorialMedia}
-          data-portfolio-illustration="leadership-representative"
-        >
-          <div className={styles.editorialFrame}>
-            <Image
-              src="/images/leadership/leadership-campus-meeting.jpg"
-              alt="Illustrative scene of students collaborating in a campus meeting"
-              fill
-              unoptimized
-              sizes="(min-width: 1150px) 39vw, 100vw"
-            />
-          </div>
-          <figcaption>Illustration of student coordination.</figcaption>
-        </figure>
-      )}
-      {record.id === "rotaract-icbt-participation" && (
-        <figure
-          className={styles.editorialMedia}
-          data-portfolio-illustration="leadership-community"
-        >
-          <div className={styles.editorialFrame}>
-            <Image
-              src="/images/leadership/leadership-community-service.jpg"
-              alt="Illustrative scene of volunteers organizing school supplies"
-              fill
-              unoptimized
-              sizes="(min-width: 1150px) 39vw, 100vw"
-            />
-          </div>
-          <figcaption>
-            Illustration of community volunteering; not a record of a specific event.
-          </figcaption>
-        </figure>
-      )}
-      <div className={styles.cardTop}>
-        <span className={styles.icon} aria-hidden="true">
-          <Icon size={28} />
-        </span>
+      <div className={styles.cardIntro} data-leadership-intro>
+        <div className={styles.cardContent} data-leadership-summary>
+          <div className={styles.cardTop}>
+            <span className={styles.icon} aria-hidden="true">
+              <Icon size={28} />
+            </span>
 
-        <span className={styles.status} data-status={record.status}>
-          {status}
-        </span>
+            <span className={styles.status} data-status={record.status}>
+              {status}
+            </span>
+          </div>
+
+          <div className={styles.cardHeader}>
+            <h2 id={`${record.id}-title`}>{record.title}</h2>
+
+            <p className={styles.organisation}>{record.organisation}</p>
+          </div>
+
+          <dl className={styles.details}>
+            {record.programme && (
+              <div>
+                <dt>Programme</dt>
+                <dd>{record.programme}</dd>
+              </div>
+            )}
+
+            {record.batch && (
+              <div>
+                <dt>Batch</dt>
+                <dd>{record.batch}</dd>
+              </div>
+            )}
+
+            {record.period && (
+              <div>
+                <dt>Period</dt>
+                <dd>{record.period}</dd>
+              </div>
+            )}
+
+            {record.role && (
+              <div>
+                <dt>Role</dt>
+                <dd>{record.role}</dd>
+              </div>
+            )}
+          </dl>
+
+          <p className={styles.description}>{record.description}</p>
+        </div>
+        {record.title === "Batch Representative" && (
+          <figure
+            className={styles.editorialMedia}
+            data-portfolio-illustration="leadership-representative"
+          >
+            <div className={styles.editorialFrame}>
+              <Image
+                src="/images/leadership/leadership-campus-meeting.jpg"
+                alt="Illustrative scene of students collaborating in a campus meeting"
+                fill
+                unoptimized
+                sizes="(min-width: 1150px) 39vw, 100vw"
+              />
+            </div>
+            <figcaption>Illustration of student coordination.</figcaption>
+          </figure>
+        )}
+        {record.id === "rotaract-icbt-participation" && (
+          <figure
+            className={styles.editorialMedia}
+            data-portfolio-illustration="leadership-community"
+          >
+            <div className={styles.editorialFrame}>
+              <Image
+                src="/images/leadership/leadership-community-service.jpg"
+                alt="Illustrative scene of volunteers organizing school supplies"
+                fill
+                unoptimized
+                sizes="(min-width: 1150px) 39vw, 100vw"
+              />
+            </div>
+            <figcaption>
+              Illustration of community volunteering; not a record of a specific event.
+            </figcaption>
+          </figure>
+        )}
       </div>
 
-      <div className={styles.cardHeader}>
-        <h2 id={`${record.id}-title`}>{record.title}</h2>
+      <div className={styles.recordSections} data-leadership-sections>
+        {record.activities.length > 0 && (
+          <div className={styles.activitySection}>
+            <h3>Responsibilities and activities</h3>
 
-        <p className={styles.organisation}>{record.organisation}</p>
-      </div>
-
-      <dl className={styles.details}>
-        {record.programme && (
-          <div>
-            <dt>Programme</dt>
-            <dd>{record.programme}</dd>
+            <ul className={styles.activities}>
+              {record.activities.map((activity) => (
+                <li key={activity}>{activity}</li>
+              ))}
+            </ul>
           </div>
         )}
 
-        {record.batch && (
-          <div>
-            <dt>Batch</dt>
-            <dd>{record.batch}</dd>
-          </div>
-        )}
+        <div className={styles.skillsSection}>
+          <h3>Associated skills</h3>
 
-        {record.period && (
-          <div>
-            <dt>Period</dt>
-            <dd>{record.period}</dd>
-          </div>
-        )}
-
-        {record.role && (
-          <div>
-            <dt>Role</dt>
-            <dd>{record.role}</dd>
-          </div>
-        )}
-      </dl>
-
-      <p className={styles.description}>{record.description}</p>
-
-      {record.activities.length > 0 && (
-        <div className={styles.activitySection}>
-          <h3>Responsibilities and activities</h3>
-
-          <ul className={styles.activities}>
-            {record.activities.map((activity) => (
-              <li key={activity}>{activity}</li>
+          <ul className={styles.skills} aria-label="Associated professional skills">
+            {record.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
             ))}
           </ul>
         </div>
-      )}
-
-      <div className={styles.skillsSection}>
-        <h3>Associated skills</h3>
-
-        <ul className={styles.skills} aria-label="Associated professional skills">
-          {record.skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
       </div>
 
       <p className={styles.evidence}>

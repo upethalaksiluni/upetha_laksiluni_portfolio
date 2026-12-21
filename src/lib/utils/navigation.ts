@@ -16,6 +16,9 @@ export function normalizePathname(pathname: string): string {
 }
 
 export function isNavigationItemActive(pathname: string, item: NavigationItem): boolean {
+  // Section links must not replace the active route in breadcrumbs or navigation.
+  if (item.href.includes("#")) return false;
+
   const currentPath = normalizePathname(pathname);
 
   const targetPath = normalizePathname(item.href);

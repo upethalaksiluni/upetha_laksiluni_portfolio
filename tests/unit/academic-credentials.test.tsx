@@ -47,7 +47,7 @@ describe("Academic publication content", () => {
   it("does not invent an additional-study qualification", () => {
     const study = ACADEMIC_RECORDS.find((record) => record.kind === "additional-study");
 
-    expect(study?.status).toBe("completion-not-confirmed");
+    expect(study?.status).toBe("completed-graduation-pending");
 
     expect(study?.evidence).toBe("self-reported");
     expect(study?.awardDate).toBeUndefined();

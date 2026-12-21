@@ -215,7 +215,7 @@ export function ProjectsDashboard({ projects, statistics }: ProjectsDashboardPro
               </p>
             </div>
 
-            <div className={styles.projectGrid} data-featured-projects>
+            <div className={styles.projectGrid} data-featured-projects data-balanced-grid="project">
               {featuredProjects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}

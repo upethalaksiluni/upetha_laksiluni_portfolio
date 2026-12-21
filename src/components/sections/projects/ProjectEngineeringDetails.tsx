@@ -176,7 +176,7 @@ export function ProjectEngineeringDetails({ project }: ProjectEngineeringDetails
             <div className={styles.subsection}>
               <h3>Architecture components</h3>
 
-              <div className={styles.componentGrid}>
+              <div className={styles.componentGrid} data-balanced-grid="three">
                 {components.map((component) => (
                   <article
                     key={component.id}
@@ -318,7 +318,7 @@ export function ProjectEngineeringDetails({ project }: ProjectEngineeringDetails
             </div>
           </div>
 
-          <div className={styles.decisionGrid}>
+          <div className={styles.decisionGrid} data-balanced-grid="project">
             {decisions.map((decision) => (
               <article
                 key={decision.id}
@@ -388,7 +388,7 @@ export function ProjectEngineeringDetails({ project }: ProjectEngineeringDetails
             every project claim.
           </p>
 
-          <div className={styles.evidenceGrid}>
+          <div className={styles.evidenceGrid} data-balanced-grid="project">
             {evidence.map((item) => (
               <article
                 key={item.id}

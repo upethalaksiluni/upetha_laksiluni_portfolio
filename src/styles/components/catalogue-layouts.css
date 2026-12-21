@@ -1,0 +1,133 @@
+/* Batch 40.4 — content-width-aware catalogue grids.
+   Select stable data attributes already present in the content components;
+   leave their theme, accessible controls and motion policies intact. */
+
+main#main-content [data-service-gallery] > div:has(> figure[data-service-visual]) {
+  --portfolio-catalogue-gap: var(--space-4);
+
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(
+        100%,
+        max(
+          var(--portfolio-catalogue-min, 16rem),
+          calc((100% - var(--portfolio-catalogue-gap) - var(--portfolio-catalogue-gap)) / 3)
+        )
+      ),
+      1fr
+    )
+  );
+  align-items: stretch;
+  gap: var(--portfolio-catalogue-gap);
+}
+
+/* Batch 40.4.1: keep the shared grid free of variant-specific minimums.
+   :is() takes the specificity of its most specific argument, so a default
+   custom property in that rule would override the GitHub 18rem minimum.
+   Each catalogue supplies its own minimum; only the shared calculation
+   uses a fallback. The grid's other cascade priorities remain unchanged. */
+main#main-content [data-featured-skills] {
+  --portfolio-catalogue-min: 16rem;
+}
+
+/* Closed featured capability cards are equal within a row. An open native
+   disclosure remains content-driven and does not stretch its neighbours. */
+main#main-content [data-featured-skills] > details[data-skill-card] {
+  align-self: stretch;
+}
+
+main#main-content
+  [data-featured-skills]:not(:has(> details[open]))
+  > details[data-skill-card]
+  > summary {
+  height: 100%;
+}
+
+main#main-content [data-featured-skills]:has(> details[open]) {
+  align-items: start;
+}
+
+main#main-content [data-featured-skills]:has(> details[open]) > details[data-skill-card] {
+  align-self: start;
+}
+
+/* The editorial GitHub pair shares card bottoms and media widths. Keep
+   content packed at the top; do not vertically distribute short lists. */
+main#main-content [data-github-page] > div:has(> [data-github-featured]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  align-items: stretch;
+}
+
+main#main-content [data-github-page] > div:has(> [data-github-featured]) > section {
+  min-width: 0;
+  align-content: start;
+}
+
+main#main-content
+  [data-github-page]
+  > div:has(> [data-github-featured])
+  > section
+  > figure[data-portfolio-illustration] {
+  align-content: start;
+}
+
+main#main-content
+  :is(
+    [data-github-inventory] > div:has(> [data-repository-id]),
+    [data-github-more] > div:has(> [data-repository-id])
+  ) {
+  --portfolio-catalogue-min: 18rem;
+}
+
+/* The existing service directory has quantity-aware centring. Keep that
+   policy and normalize only the image frame (including a single result).
+   Contain preserves the complete approved illustration. */
+main#main-content [data-service-card] > figure[data-service-visual="card"] > div {
+  aspect-ratio: 16 / 9;
+  max-height: none;
+}
+
+main#main-content [data-service-card] > figure[data-service-visual="card"] > div > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Service detail gallery: single, paired and multiple approved illustrations
+   use the same media proportions and a caption that grows with its content. */
+main#main-content [data-service-gallery] > div:has(> figure[data-service-visual]) {
+  --portfolio-catalogue-min: 20rem;
+
+  width: 100%;
+}
+
+main#main-content [data-service-gallery] > div:has(> figure[data-service-visual]:only-child) {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+main#main-content [data-service-gallery] figure[data-service-visual] {
+  align-content: start;
+  min-width: 0;
+}
+
+main#main-content [data-service-gallery] figure[data-service-visual] > div {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: none;
+}
+
+main#main-content [data-service-gallery] figure[data-service-visual] > div > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}

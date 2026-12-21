@@ -1,0 +1,158 @@
+.section {
+  max-width: var(--container-max-width);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 180ms ease;
+}
+.card:focus-within {
+  border-color: var(--color-primary);
+}
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+.count {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  background: #0b1220;
+  color: #f0f7ff;
+  border: 1px solid #64748b;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.body h3,
+.enquiry h3 {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+}
+.body p,
+.enquiry p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+.links {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: auto 0 0;
+}
+.links li {
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+}
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+.links a span {
+  min-width: 0;
+}
+.links a svg {
+  flex-shrink: 0;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+.links a:focus-visible {
+  outline-offset: -2px;
+}
+.imageNote {
+  margin-top: 0.75rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+.enquiry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.enquiryCopy {
+  flex: 1 1 23rem;
+  min-width: 0;
+}
+.enquiryCopy p {
+  margin-top: 0.5rem;
+}
+.enquiry a {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-primary);
+  }
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .enquiry a {
+    justify-content: center;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

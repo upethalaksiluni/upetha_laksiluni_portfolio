@@ -1,6 +1,7 @@
 import "server-only";
 
 import Link from "next/link";
+import { CONTACT_CONFIG } from "@/config/contact.config";
 
 import {
   getResearchPaperAccess,
@@ -42,7 +43,7 @@ export function ResearchPaperAccess({ research }: Props) {
 
   const availabilityHref =
     "mailto:" +
-    "upethalaksiluni@gmail.com" +
+    CONTACT_CONFIG.email.value +
     "?subject=" +
     encodeURIComponent("Research paper availability enquiry") +
     "&body=" +

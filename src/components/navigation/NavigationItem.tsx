@@ -25,7 +25,8 @@ export default function NavigationItem({
 }: NavigationItemProps) {
   const available = isNavigationItemAvailable(item);
 
-  const exactMatch = normalizePathname(pathname) === normalizePathname(item.href);
+  const exactMatch =
+    !item.href.includes("#") && normalizePathname(pathname) === normalizePathname(item.href);
 
   const unavailableLabel = `${item.label} — Coming soon`;
 

@@ -1,8 +1,12 @@
+import { CONTACT_CONFIG } from "@/config/contact.config";
+
 export const SITE_CONFIG = {
   identity: {
     name: "Upetha Laksiluni",
 
     initials: "UL",
+
+    profileImage: "/images/profile/upetha.png",
 
     professionalTitle: "Software Engineer",
 
@@ -26,10 +30,9 @@ export const SITE_CONFIG = {
   },
 
   social: {
-    github: {
-      label: "GitHub",
-      url: "https://github.com/upethalaksiluni",
-    },
+    github: CONTACT_CONFIG.github,
+    linkedin: CONTACT_CONFIG.linkedin,
+    researchgate: CONTACT_CONFIG.researchgate,
   },
 
   application: {

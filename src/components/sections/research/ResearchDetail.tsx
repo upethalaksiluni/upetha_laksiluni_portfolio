@@ -102,7 +102,7 @@ function ResearchFacts({ items }: { readonly items: readonly ResearchFact[] }) {
   }
 
   return (
-    <dl className={styles.facts}>
+    <dl className={styles.facts} data-detail-card-grid="facts">
       {visibleItems.map((item) => (
         <div key={item.label}>
           <dt>{item.label}</dt>
@@ -251,7 +251,7 @@ export function ResearchDetail({ research }: ResearchDetailProps) {
           ]}
         />
 
-        <p className={styles.validationNote}>
+        <p className={styles.validationNote} data-research-validation-note>
           {RESEARCH_VALIDATION_DESCRIPTIONS[research.validation]}
         </p>
       </header>
@@ -354,7 +354,7 @@ export function ResearchDetail({ research }: ResearchDetailProps) {
         >
           <h2 id="research-technologies-title">Relevant technologies</h2>
 
-          <div className={styles.entryGrid}>
+          <div className={styles.entryGrid} data-detail-card-grid="research-entries">
             {research.technologies.map((technology) => (
               <div className={styles.entry} key={technology.id}>
                 <h3>{getResearchTechnologyLabel(technology.id)}</h3>

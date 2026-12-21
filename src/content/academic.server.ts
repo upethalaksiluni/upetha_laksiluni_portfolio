@@ -43,7 +43,7 @@ export const ACADEMIC_RECORDS: readonly AcademicRecord[] = [
     kind: "degree",
     institution: "Cardiff Metropolitan University",
     deliveryInstitution: "ICBT Campus, Sri Lanka",
-    period: "May 2026 – May 2027 (expected; self-reported)",
+    period: "May 2026 – May 2027",
     status: "in-progress",
     evidence: "self-reported",
     description:
@@ -66,10 +66,10 @@ export const ACADEMIC_RECORDS: readonly AcademicRecord[] = [
     kind: "additional-study",
     institution: "C-Clarke International Institute of Digital Sciences",
     period: "March 2025 – March 2026 (reported study period)",
-    status: "completion-not-confirmed",
+    status: "completed-graduation-pending",
     evidence: "self-reported",
     description:
-      "Reported additional study in software engineering and artificial intelligence. The qualification type and completion status have not been independently established from supporting documents.",
+      "Completed studies in software engineering and artificial intelligence, as reported by the portfolio owner. Graduation is pending; the formal qualification award has not been independently verified.",
     modules: [],
   },
 ];
@@ -189,6 +189,7 @@ export const CREDENTIAL_RECORDS: readonly CredentialRecord[] = [
 export const ACADEMIC_STATUS_LABELS = {
   "in-progress": "In progress",
   completed: "Completed",
+  "completed-graduation-pending": "Completed · Graduation pending",
   "completion-not-confirmed": "Completion not confirmed",
 } as const;
 
