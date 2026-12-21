@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const os = require("node:os");
 
 const MAIN = [
   "/",
@@ -27,6 +28,54 @@ const FAMILIES = [
   [/^\/services\/[^/]+$/, 27],
 ];
 const ENGINES = ["chromium", "firefox", "webkit"];
+// Firefox crashed after prolonged reuse of a browser process in the 514-job audit.
+// Keep process isolation; recover at most once from an explicitly observed renderer crash.
+// No other failure, including an incomplete scan or application pageerror, qualifies.
+function isolatedBrowser(engine) {
+  return engine === "firefox";
+}
+
+const FIREFOX_MAX_ATTEMPTS = 2;
+
+function recoverableFirefoxCrash(record) {
+  if (
+    record.engine !== "firefox" ||
+    !record.rendererCrashed ||
+    record.fonts === "timeout" ||
+    record.runtimeErrors.length === 0 ||
+    record.runtimeErrors.some((error) => error !== "Page crashed") ||
+    record.axe?.violations.length
+  )
+    return false;
+
+  const runtimeSummary = "Page runtime error(s): " + record.runtimeErrors.join("; ");
+  // Match the actual Playwright renderer-crash messages, not arbitrary exceptions.
+  // A closed transport is eligible only because a crash event was already observed.
+  return (
+    record.issues.length > 0 &&
+    record.issues.every((issue) => {
+      if (issue === runtimeSummary) return true;
+      const firstLine = issue.split(/\r?\n/, 1)[0];
+      return /^(?:[A-Za-z][A-Za-z0-9_.]*: )?(?:Page crashed|Target page, context or browser has been closed)$/.test(
+        firstLine,
+      );
+    })
+  );
+}
+
+function shouldRecoverCrash(record, attempt) {
+  return attempt < FIREFOX_MAX_ATTEMPTS && recoverableFirefoxCrash(record);
+}
+
+function machineSnapshot() {
+  return {
+    platform: process.platform,
+    node: process.version,
+    totalMemoryBytes: os.totalmem(),
+    freeMemoryBytes: os.freemem(),
+    validatorRssBytes: process.memoryUsage().rss,
+  };
+}
 const SCENARIOS = [
   {
     name: "large-dark",
@@ -128,7 +177,10 @@ function inventory(manifest) {
     "Invalid Next.js prerender manifest",
   );
   const staticRoutes = Object.keys(manifest.routes).filter(
-    (route) => route.startsWith("/") && !/^\/(?:_|404$|500$|api\/)/.test(route),
+    (route) =>
+      route.startsWith("/") &&
+      !/^\/(?:_|404$|500$|api\/)/.test(route) &&
+      !["/robots.txt", "/sitemap.xml"].includes(route),
   );
   for (const route of MAIN)
     assert.ok(staticRoutes.includes(route), "Missing production route: " + route);
@@ -466,6 +518,11 @@ async function main() {
     assetResults: [],
     screenshots: [],
     browserVersions: {},
+    browserIsolation: {},
+    browserCrashAttempts: [],
+    recoveredCrashes: [],
+    browserStability: "not-yet-assessed",
+    environment: machineSnapshot(),
   };
   const cache = new Map();
   const save = () => {
@@ -489,292 +546,419 @@ async function main() {
       const engineJobs = jobs.filter((job) => job.engine === engine);
       if (!engineJobs.length) continue;
       console.log("START BROWSER:", engine);
-      const browser = await engines[engine].launch({ headless: true, timeout: 30000 });
-      report.browserVersions[engine] = browser.version();
+      const separateProcess = isolatedBrowser(engine);
+      report.browserIsolation[engine] = separateProcess
+        ? "fresh-browser-per-route"
+        : "shared-browser";
+      const launch = () => engines[engine].launch({ headless: true, timeout: 30000 });
+      const sharedBrowser = separateProcess ? null : await launch();
+      if (sharedBrowser) report.browserVersions[engine] = sharedBrowser.version();
       try {
         for (const scenario of SCENARIOS) {
           const selected = engineJobs.filter((job) => job.scenario === scenario);
           if (!selected.length) continue;
           console.log("START SCENARIO:", engine, scenario.name, selected.length, "routes");
-          const context = await browser.newContext({
-            viewport: { width: scenario.width, height: scenario.height },
-            colorScheme: scenario.scheme,
-            reducedMotion: "reduce",
-            javaScriptEnabled: scenario.js,
-          });
+          const createContext = async (browser) => {
+            const created = await browser.newContext({
+              viewport: { width: scenario.width, height: scenario.height },
+              colorScheme: scenario.scheme,
+              reducedMotion: "reduce",
+              javaScriptEnabled: scenario.js,
+            });
+            try {
+              if (scenario.js)
+                await created.addInitScript((theme) => {
+                  localStorage.setItem("upetha-portfolio-theme", theme);
+                  localStorage.setItem("upetha-portfolio-animation", "system");
+                }, scenario.theme);
+              return created;
+            } catch (error) {
+              await within(() => created.close(), 15000, "Failed context initialization cleanup");
+              throw error;
+            }
+          };
+          const sharedContext = sharedBrowser ? await createContext(sharedBrowser) : null;
           try {
-            if (scenario.js)
-              await context.addInitScript((theme) => {
-                localStorage.setItem("upetha-portfolio-theme", theme);
-                localStorage.setItem("upetha-portfolio-animation", "system");
-              }, scenario.theme);
             for (const job of selected) {
-              const record = {
-                engine,
-                scenario: scenario.name,
-                route: job.route,
-                axeRequired: job.axe,
-                issues: [],
-                runtimeErrors: [],
-              };
-              console.log(
-                "CHECK:",
-                report.results.length + 1,
-                "/",
-                report.expected,
-                engine,
-                scenario.name,
-                job.route,
-              );
-              let page;
-              try {
-                page = await within(() => context.newPage(), 15000, "Create page");
-                page.setDefaultTimeout(10000);
-                page.on("pageerror", (error) =>
-                  record.runtimeErrors.push(String(error.message || error)),
+              const maxAttempts = separateProcess ? FIREFOX_MAX_ATTEMPTS : 1;
+              for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+                const record = {
+                  engine,
+                  scenario: scenario.name,
+                  route: job.route,
+                  axeRequired: job.axe,
+                  attempt,
+                  phase: "browser-start",
+                  rendererCrashed: false,
+                  issues: [],
+                  runtimeErrors: [],
+                };
+                const manualStart = report.manualReview.length;
+                console.log(
+                  "CHECK:",
+                  report.results.length + 1,
+                  "/",
+                  report.expected,
+                  engine,
+                  scenario.name,
+                  job.route,
+                  "attempt " + attempt + "/" + maxAttempts,
                 );
-                page.on("crash", () => record.runtimeErrors.push("Page crashed"));
-                const response = await page.goto(origin + job.route, {
-                  waitUntil: "domcontentloaded",
-                  timeout: 30000,
-                });
-                assert.ok(response?.ok(), "Unexpected page HTTP status: " + response?.status());
-                const resolvedRoute = verifiedRoute(job.route, page.url(), origin);
-                assert.equal(
-                  response.url(),
-                  origin + resolvedRoute,
-                  "Navigation response URL mismatch",
-                );
-                record.resolvedRoute = resolvedRoute;
-                record.redirect = resolvedRoute !== job.route;
-                const priorRequest = response.request().redirectedFrom();
-                if (priorRequest) {
-                  const priorResponse = await within(
-                    () => priorRequest.response(),
-                    10000,
-                    "Read redirect response",
-                  );
-                  assert.ok(priorResponse, "Redirect response is missing");
-                  const hop = {
-                    url: priorRequest.url(),
-                    hasEarlierHop: Boolean(priorRequest.redirectedFrom()),
-                    status: priorResponse.status(),
-                    location: priorResponse.headers().location,
-                  };
-                  record.redirectHop = hop;
-                  verifyRedirectHop(job.route, hop, origin);
-                }
-                if (record.redirect) {
-                  // Even when a browser reuses a cached redirect, verify the
-                  // actual canonical service identity, not just the URL.
-                  await expect(page.locator("[data-service-detail]")).toHaveAttribute(
-                    "data-service-detail",
-                    resolvedRoute.split("/").pop(),
-                  );
-                  console.log("PASS LEGACY REDIRECT:", job.route, "->", resolvedRoute);
-                }
-                await expect(page.locator("main#main-content")).toBeVisible();
-                if (scenario.js) {
-                  await expect(page.locator("html")).toHaveAttribute("data-theme", scenario.scheme);
-                  await expect(page.locator("html")).toHaveAttribute(
-                    "data-theme-preference",
-                    scenario.theme,
-                  );
-                  await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
-                  await expect(page.locator('.theme-switcher[data-hydrated="true"]')).toBeVisible({
-                    timeout: 10000,
-                  });
-                  await page
-                    .locator("[data-globe-intro]")
-                    .waitFor({ state: "detached", timeout: 15000 });
-                }
-                record.fonts = await fonts(page, scenario.js);
-                if (record.fonts === "timeout") {
-                  report.fontWarnings.push({ engine, scenario: scenario.name, route: job.route });
-                }
-                record.metrics = await collect(page);
-                record.issues.push(...issuesFor(record.metrics, job.route, scenario));
-                if (record.metrics.headingJumps.length)
-                  report.manualReview.push({
-                    engine,
-                    scenario: scenario.name,
-                    route: job.route,
-                    kind: "heading-outline",
-                    items: record.metrics.headingJumps,
-                  });
-                for (const href of new Set(record.metrics.hrefs)) {
-                  let url;
-                  try {
-                    url = new URL(href);
-                  } catch {
-                    record.issues.push("Malformed link: " + href);
-                    continue;
+                let browser = sharedBrowser;
+                let context = sharedContext;
+                let page;
+                try {
+                  if (separateProcess) {
+                    browser = await launch();
+                    report.browserVersions[engine] = browser.version();
+                    context = await createContext(browser);
                   }
-                  if (
-                    url.origin !== origin ||
-                    /^\/(?:images|documents|fonts|icons|media|_next)\//.test(url.pathname)
-                  )
-                    continue;
-                  if (!info.routes.includes(url.pathname.replace(/\/$/, "") || "/"))
-                    record.issues.push(
-                      "Internal link targets an unknown public route: " + url.pathname,
-                    );
-                }
-                const urls = new Set(
-                  [
-                    ...record.metrics.imageURLs,
-                    ...record.metrics.hrefs.filter((href) => {
-                      try {
-                        return /^\/documents\//.test(new URL(href).pathname);
-                      } catch {
-                        return false;
-                      }
-                    }),
-                  ]
-                    .map((url) => assetURL(url, origin))
-                    .filter(Boolean),
-                );
-                for (const url of urls) {
-                  const asset = await checkAsset(http, url, cache);
-                  if (!asset.ok)
-                    record.issues.push(
-                      "Local media/document failed: " +
-                        new URL(url).pathname +
-                        " (" +
-                        (asset.status || asset.error) +
-                        ")",
-                    );
-                }
-                record.metrics.imageCount = record.metrics.imageURLs.length;
-                record.metrics.linkCount = record.metrics.hrefs.length;
-                delete record.metrics.imageURLs;
-                delete record.metrics.hrefs;
-                // Take the viewport image before keyboard focus changes.
-                if (engine === "chromium" && scenario.js && record.fonts !== "timeout") {
-                  const dir = path.join(output, "screenshots", scenario.name);
-                  fs.mkdirSync(dir, { recursive: true });
-                  const file = path.join(
-                    dir,
-                    (job.route.slice(1).replaceAll("/", "--") || "home") + ".png",
+                  page = await within(() => context.newPage(), 15000, "Create page");
+                  page.setDefaultTimeout(10000);
+                  page.on("pageerror", (error) =>
+                    record.runtimeErrors.push(String(error.message || error)),
                   );
-                  await page.screenshot({ path: file, animations: "disabled", timeout: 20000 });
-                  report.screenshots.push(path.relative(output, file));
-                  record.viewportScreenshot = path.relative(output, file);
-                }
-                if (job.route === "/" || job.route === "/resume")
-                  record.skipLink = await keyboardSkip(page, expect);
-                if (job.axe) {
-                  console.log("  AXE:", job.route);
-                  const result = await within(
-                    () => new AxeBuilder({ page }).withTags(TAGS).analyze(),
-                    60000,
-                    "axe accessibility scan",
+                  page.on("crash", () => {
+                    record.rendererCrashed = true;
+                    record.crashPhase = record.phase;
+                    record.runtimeErrors.push("Page crashed");
+                  });
+                  record.phase = "navigation";
+                  const response = await page.goto(origin + job.route, {
+                    waitUntil: "domcontentloaded",
+                    timeout: 30000,
+                  });
+                  assert.ok(response?.ok(), "Unexpected page HTTP status: " + response?.status());
+                  const resolvedRoute = verifiedRoute(job.route, page.url(), origin);
+                  assert.equal(
+                    response.url(),
+                    origin + resolvedRoute,
+                    "Navigation response URL mismatch",
                   );
-                  record.axe = {
-                    version: result.testEngine?.version,
-                    passedRules: result.passes.length,
-                    violations: result.violations.map(summarizeRule),
-                    incomplete: result.incomplete.map(summarizeRule),
-                  };
-                  if (!record.axe.passedRules)
-                    record.issues.push("axe produced no passing rules; invalid scan");
-                  for (const rule of record.axe.violations)
-                    record.issues.push(
-                      "axe " + rule.id + " (" + rule.nodes.length + " affected node(s))",
+                  record.resolvedRoute = resolvedRoute;
+                  record.redirect = resolvedRoute !== job.route;
+                  const priorRequest = response.request().redirectedFrom();
+                  if (priorRequest) {
+                    const priorResponse = await within(
+                      () => priorRequest.response(),
+                      10000,
+                      "Read redirect response",
                     );
-                  if (record.axe.incomplete.length)
+                    assert.ok(priorResponse, "Redirect response is missing");
+                    const hop = {
+                      url: priorRequest.url(),
+                      hasEarlierHop: Boolean(priorRequest.redirectedFrom()),
+                      status: priorResponse.status(),
+                      location: priorResponse.headers().location,
+                    };
+                    record.redirectHop = hop;
+                    verifyRedirectHop(job.route, hop, origin);
+                  }
+                  if (record.redirect) {
+                    // Even when a browser reuses a cached redirect, verify the
+                    // actual canonical service identity, not just the URL.
+                    await expect(page.locator("[data-service-detail]")).toHaveAttribute(
+                      "data-service-detail",
+                      resolvedRoute.split("/").pop(),
+                    );
+                    console.log("PASS LEGACY REDIRECT:", job.route, "->", resolvedRoute);
+                  }
+                  record.phase = "readiness";
+                  await expect(page.locator("main#main-content")).toBeVisible();
+                  if (scenario.js) {
+                    await expect(page.locator("html")).toHaveAttribute(
+                      "data-theme",
+                      scenario.scheme,
+                    );
+                    await expect(page.locator("html")).toHaveAttribute(
+                      "data-theme-preference",
+                      scenario.theme,
+                    );
+                    await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
+                    await expect(page.locator('.theme-switcher[data-hydrated="true"]')).toBeVisible(
+                      {
+                        timeout: 10000,
+                      },
+                    );
+                    await page
+                      .locator("[data-globe-intro]")
+                      .waitFor({ state: "detached", timeout: 15000 });
+                  }
+                  record.fonts = await fonts(page, scenario.js);
+                  if (record.fonts === "timeout") {
+                    report.fontWarnings.push({ engine, scenario: scenario.name, route: job.route });
+                  }
+                  record.phase = "geometry-and-assets";
+                  record.metrics = await collect(page);
+                  record.issues.push(...issuesFor(record.metrics, job.route, scenario));
+                  if (record.metrics.headingJumps.length)
                     report.manualReview.push({
                       engine,
                       scenario: scenario.name,
                       route: job.route,
-                      kind: "axe-incomplete",
-                      ruleIds: record.axe.incomplete.map((rule) => rule.id),
+                      kind: "heading-outline",
+                      items: record.metrics.headingJumps,
                     });
-                }
-                // Capture the screenshot-specific sections for manual inspection.
-                // No JavaScript-disabled screenshots: Playwright may itself wait for fonts.
-                if (
-                  engine === "chromium" &&
-                  ["desktop-light", "mobile-dark"].includes(scenario.name) &&
-                  record.fonts !== "timeout"
-                ) {
-                  const targets = [];
-                  if (job.route === "/")
-                    targets.push(
-                      ["hero", "#hero"],
-                      ["services", "#home-services"],
-                      ["contact", "#contact"],
-                      ["footer", ".portfolio-footer"],
-                    );
-                  if (job.route === "/resume")
-                    targets.push(["general-resume", 'section[aria-labelledby="general-cv-title"]']);
-                  if (/^\/research\/[^/]+$/.test(job.route))
-                    targets.push(
-                      ["overview", "#research-overview"],
-                      ["gallery", "[data-research-gallery]"],
-                    );
-                  if (/^\/projects\/[^/]+$/.test(job.route))
-                    targets.push(["gallery", "[data-project-gallery]"]);
-                  for (const [label, selector] of targets) {
-                    const part = page.locator(selector);
-                    // Optional sections/galleries may legitimately be absent.
-                    if ((await part.count()) !== 1 || !(await part.isVisible())) continue;
-                    const relative = path.join(
-                      "screenshots",
-                      scenario.name,
-                      (job.route.slice(1).replaceAll("/", "--") || "home") + "--" + label + ".png",
-                    );
-                    await part.screenshot({
-                      path: path.join(output, relative),
-                      animations: "disabled",
-                      timeout: 20000,
-                    });
-                    report.screenshots.push(relative);
+                  for (const href of new Set(record.metrics.hrefs)) {
+                    let url;
+                    try {
+                      url = new URL(href);
+                    } catch {
+                      record.issues.push("Malformed link: " + href);
+                      continue;
+                    }
+                    if (
+                      url.origin !== origin ||
+                      /^\/(?:images|documents|fonts|icons|media|_next)\//.test(url.pathname)
+                    )
+                      continue;
+                    if (!info.routes.includes(url.pathname.replace(/\/$/, "") || "/"))
+                      record.issues.push(
+                        "Internal link targets an unknown public route: " + url.pathname,
+                      );
                   }
-                }
-                const lateGalleryErrors = await within(
-                  () => page.locator('[data-gallery-image-state="error"]:visible').count(),
-                  5000,
-                  "Final gallery status",
-                );
-                if (lateGalleryErrors > record.metrics.galleryErrors)
-                  record.issues.push(
-                    "Gallery image error appeared after visual checks: " + lateGalleryErrors,
+                  const urls = new Set(
+                    [
+                      ...record.metrics.imageURLs,
+                      ...record.metrics.hrefs.filter((href) => {
+                        try {
+                          return /^\/documents\//.test(new URL(href).pathname);
+                        } catch {
+                          return false;
+                        }
+                      }),
+                    ]
+                      .map((url) => assetURL(url, origin))
+                      .filter(Boolean),
                   );
-              } catch (error) {
-                record.issues.push(String(error.message || error));
-              } finally {
-                if (page) {
-                  try {
-                    await within(() => page.close(), 15000, "Page cleanup");
-                  } catch (error) {
-                    record.issues.push(String(error.message || error));
+                  for (const url of urls) {
+                    const asset = await checkAsset(http, url, cache);
+                    if (!asset.ok)
+                      record.issues.push(
+                        "Local media/document failed: " +
+                          new URL(url).pathname +
+                          " (" +
+                          (asset.status || asset.error) +
+                          ")",
+                      );
+                  }
+                  record.metrics.imageCount = record.metrics.imageURLs.length;
+                  record.metrics.linkCount = record.metrics.hrefs.length;
+                  delete record.metrics.imageURLs;
+                  delete record.metrics.hrefs;
+                  // Take the viewport image before keyboard focus changes.
+                  if (engine === "chromium" && scenario.js && record.fonts !== "timeout") {
+                    const dir = path.join(output, "screenshots", scenario.name);
+                    fs.mkdirSync(dir, { recursive: true });
+                    const file = path.join(
+                      dir,
+                      (job.route.slice(1).replaceAll("/", "--") || "home") + ".png",
+                    );
+                    await page.screenshot({ path: file, animations: "disabled", timeout: 20000 });
+                    report.screenshots.push(path.relative(output, file));
+                    record.viewportScreenshot = path.relative(output, file);
+                  }
+                  record.phase = "keyboard";
+                  if (job.route === "/" || job.route === "/resume")
+                    record.skipLink = await keyboardSkip(page, expect);
+                  if (job.axe) {
+                    record.phase = "axe";
+                    console.log("  AXE:", job.route);
+                    const result = await within(
+                      () => new AxeBuilder({ page }).withTags(TAGS).analyze(),
+                      60000,
+                      "axe accessibility scan",
+                    );
+                    record.axe = {
+                      version: result.testEngine?.version,
+                      passedRules: result.passes.length,
+                      violations: result.violations.map(summarizeRule),
+                      incomplete: result.incomplete.map(summarizeRule),
+                    };
+                    if (!record.axe.passedRules)
+                      record.issues.push("axe produced no passing rules; invalid scan");
+                    for (const rule of record.axe.violations)
+                      record.issues.push(
+                        "axe " + rule.id + " (" + rule.nodes.length + " affected node(s))",
+                      );
+                    if (record.axe.incomplete.length)
+                      report.manualReview.push({
+                        engine,
+                        scenario: scenario.name,
+                        route: job.route,
+                        kind: "axe-incomplete",
+                        ruleIds: record.axe.incomplete.map((rule) => rule.id),
+                      });
+                  }
+                  // Capture the screenshot-specific sections for manual inspection.
+                  // No JavaScript-disabled screenshots: Playwright may itself wait for fonts.
+                  if (
+                    engine === "chromium" &&
+                    ["desktop-light", "mobile-dark"].includes(scenario.name) &&
+                    record.fonts !== "timeout"
+                  ) {
+                    const targets = [];
+                    if (job.route === "/")
+                      targets.push(
+                        ["hero", "#hero"],
+                        ["services", "#home-services"],
+                        ["contact", "#contact"],
+                        ["footer", ".portfolio-footer"],
+                      );
+                    if (job.route === "/resume")
+                      targets.push([
+                        "general-resume",
+                        'section[aria-labelledby="general-cv-title"]',
+                      ]);
+                    if (/^\/research\/[^/]+$/.test(job.route))
+                      targets.push(
+                        ["overview", "#research-overview"],
+                        ["gallery", "[data-research-gallery]"],
+                      );
+                    if (/^\/projects\/[^/]+$/.test(job.route))
+                      targets.push(["gallery", "[data-project-gallery]"]);
+                    for (const [label, selector] of targets) {
+                      const part = page.locator(selector);
+                      // Optional sections/galleries may legitimately be absent.
+                      if ((await part.count()) !== 1 || !(await part.isVisible())) continue;
+                      const relative = path.join(
+                        "screenshots",
+                        scenario.name,
+                        (job.route.slice(1).replaceAll("/", "--") || "home") +
+                          "--" +
+                          label +
+                          ".png",
+                      );
+                      await part.screenshot({
+                        path: path.join(output, relative),
+                        animations: "disabled",
+                        timeout: 20000,
+                      });
+                      report.screenshots.push(relative);
+                    }
+                  }
+                  record.phase = "final-gallery-check";
+                  const lateGalleryErrors = await within(
+                    () => page.locator('[data-gallery-image-state="error"]:visible').count(),
+                    5000,
+                    "Final gallery status",
+                  );
+                  if (lateGalleryErrors > record.metrics.galleryErrors)
+                    record.issues.push(
+                      "Gallery image error appeared after visual checks: " + lateGalleryErrors,
+                    );
+                } catch (error) {
+                  record.issues.push(String(error.message || error));
+                } finally {
+                  record.phase = "cleanup";
+                  if (page) {
+                    try {
+                      await within(() => page.close(), 15000, "Page cleanup");
+                    } catch (error) {
+                      record.issues.push(String(error.message || error));
+                    }
+                  }
+                  if (separateProcess) {
+                    if (context) {
+                      try {
+                        await within(
+                          () => context.close(),
+                          15000,
+                          "Isolated Firefox context cleanup",
+                        );
+                      } catch (error) {
+                        record.issues.push(String(error.message || error));
+                      }
+                    }
+                    if (browser) {
+                      try {
+                        await within(
+                          () => browser.close(),
+                          15000,
+                          "Isolated Firefox browser cleanup",
+                        );
+                      } catch (error) {
+                        record.issues.push(String(error.message || error));
+                      }
+                    }
                   }
                 }
+                if (record.runtimeErrors.length)
+                  record.issues.push("Page runtime error(s): " + record.runtimeErrors.join("; "));
+                record.status = record.issues.length ? "fail" : "pass";
+                // Keep every observed crash, including the failure details and partial findings.
+                // Retrying starts the entire route job in a new browser after closing the old one.
+                if (record.rendererCrashed) {
+                  const willRetry = shouldRecoverCrash(record, attempt);
+                  report.browserCrashAttempts.push({
+                    engine,
+                    scenario: scenario.name,
+                    route: job.route,
+                    attempt,
+                    willRetry,
+                    phase: record.crashPhase,
+                    observedAt: new Date().toISOString(),
+                    environment: machineSnapshot(),
+                    issues: [...record.issues],
+                    runtimeErrors: [...record.runtimeErrors],
+                    partialAxe: record.axe || null,
+                    manualFindings: report.manualReview.slice(manualStart),
+                  });
+                  if (willRetry) {
+                    // These findings remain available in browserCrashAttempts, but the final
+                    // route record and its inventory must be produced by a complete new run.
+                    report.manualReview.splice(manualStart);
+                    console.warn(
+                      "RECOVERY: confirmed Firefox renderer crash; retrying entire route once:",
+                      scenario.name,
+                      job.route,
+                    );
+                    save();
+                    await new Promise((resolve) => setTimeout(resolve, 1500));
+                    continue;
+                  }
+                }
+                if (attempt > 1 && record.status === "pass") {
+                  report.recoveredCrashes.push({
+                    engine,
+                    scenario: scenario.name,
+                    route: job.route,
+                    attempts: attempt,
+                  });
+                  console.warn(
+                    "RECOVERED: complete route passed after a recorded renderer crash:",
+                    scenario.name,
+                    job.route,
+                  );
+                }
+                report.results.push(record);
+                if (record.issues.length) {
+                  report.failures.push({
+                    engine,
+                    scenario: scenario.name,
+                    route: job.route,
+                    issues: record.issues,
+                  });
+                  console.error(
+                    "FAIL:",
+                    engine,
+                    scenario.name,
+                    job.route,
+                    record.issues.join("; "),
+                  );
+                } else console.log("PASS:", engine, scenario.name, job.route);
+                save();
+                if (sharedBrowser && !sharedBrowser.isConnected())
+                  throw new Error("Browser disconnected during audit: " + engine);
+                break;
               }
-              if (record.runtimeErrors.length)
-                record.issues.push("Page runtime error(s): " + record.runtimeErrors.join("; "));
-              record.status = record.issues.length ? "fail" : "pass";
-              report.results.push(record);
-              if (record.issues.length) {
-                report.failures.push({
-                  engine,
-                  scenario: scenario.name,
-                  route: job.route,
-                  issues: record.issues,
-                });
-                console.error("FAIL:", engine, scenario.name, job.route, record.issues.join("; "));
-              } else console.log("PASS:", engine, scenario.name, job.route);
-              save();
-              if (!browser.isConnected())
-                throw new Error("Browser disconnected during audit: " + engine);
             }
           } finally {
-            await within(() => context.close(), 15000, "Context cleanup");
+            if (sharedContext) await within(() => sharedContext.close(), 15000, "Context cleanup");
           }
         }
       } finally {
-        await within(() => browser.close(), 15000, "Browser cleanup");
+        if (sharedBrowser) await within(() => sharedBrowser.close(), 15000, "Browser cleanup");
       }
     }
   } catch (error) {
@@ -806,6 +990,19 @@ async function main() {
       ).size !== report.checks
     )
       report.failures.push({ error: "Duplicate route checks" });
+    report.browserStability =
+      report.browserCrashAttempts.some((entry) => !entry.willRetry) ||
+      report.browserCrashAttempts.length !== report.recoveredCrashes.length
+        ? "unresolved-crash"
+        : report.recoveredCrashes.length
+          ? "recovered-crash-review-required"
+          : "no-observed-renderer-crash";
+    // Focused diagnostics may complete after recovery. The full release gate remains
+    // strict: collect all evidence, but require a crash-free complete browser run.
+    if (scope === "full" && report.recoveredCrashes.length)
+      report.failures.push({
+        error: "Recovered browser crash(es); clean full browser audit required for release.",
+      });
     report.status =
       report.failures.length || report.fontWarnings.length
         ? "not-accepted"
@@ -826,6 +1023,9 @@ async function main() {
         failures: report.failures.length,
         fontWarnings: report.fontWarnings.length,
         manualReview: report.manualReview.length,
+        browserStability: report.browserStability,
+        browserCrashAttempts: report.browserCrashAttempts.length,
+        recoveredCrashes: report.recoveredCrashes.length,
         localAssets: cache.size,
         screenshots: report.screenshots.length,
         report: reportPath,
@@ -836,6 +1036,52 @@ async function main() {
 }
 
 function selfTest() {
+  const observed = {
+    engine: "firefox",
+    rendererCrashed: true,
+    runtimeErrors: ["Page crashed"],
+    issues: ["frame.evaluate: Page crashed", "Page runtime error(s): Page crashed"],
+  };
+  assert.ok(shouldRecoverCrash(observed, 1));
+  assert.ok(!shouldRecoverCrash(observed, 2));
+  assert.ok(
+    recoverableFirefoxCrash({
+      ...observed,
+      issues: [...observed.issues, "page.close: Target page, context or browser has been closed"],
+    }),
+  );
+  assert.ok(!recoverableFirefoxCrash({ ...observed, rendererCrashed: false }));
+  assert.ok(!recoverableFirefoxCrash({ ...observed, engine: "chromium" }));
+  assert.ok(
+    !recoverableFirefoxCrash({
+      ...observed,
+      runtimeErrors: ["Page crashed", "Application exception"],
+    }),
+  );
+  assert.ok(
+    !recoverableFirefoxCrash({
+      ...observed,
+      issues: [...observed.issues, "axe color-contrast (1 affected node(s))"],
+    }),
+  );
+  assert.ok(
+    !recoverableFirefoxCrash({
+      ...observed,
+      issues: [...observed.issues, "axe accessibility scan exceeded 60000ms"],
+    }),
+  );
+  assert.ok(
+    !recoverableFirefoxCrash({
+      ...observed,
+      issues: [...observed.issues, "Local media/document failed: /images/broken.png"],
+    }),
+  );
+  assert.ok(!recoverableFirefoxCrash({ ...observed, fonts: "timeout" }));
+  assert.ok(
+    !recoverableFirefoxCrash({ ...observed, axe: { violations: [{ id: "color-contrast" }] } }),
+  );
+  assert.ok(!recoverableFirefoxCrash({ ...observed, issues: ["Unrelated Error: Page crashed"] }));
+  console.log("PASS: 12 bounded browser recovery and strict rejection self-tests");
   const entries = [
     ...MAIN,
     ...FAMILIES.flatMap(([pattern, count]) =>
@@ -860,6 +1106,12 @@ function selfTest() {
   const data = inventory(manifest);
   const full = plan(data, "", "", false);
   assert.equal(full.length, 514);
+  assert.deepEqual(ENGINES.filter(isolatedBrowser), ["firefox"]);
+  assert.equal(full.filter((job) => isolatedBrowser(job.engine)).length, 126);
+  assert.deepEqual(
+    inventory({ routes: { ...manifest.routes, "/robots.txt": {}, "/sitemap.xml": {} } }),
+    data,
+  );
   assert.equal(full.filter((job) => job.axe).length, 248);
   assert.equal(plan(data, "", "", true).length, 6);
   assert.equal(plan(data, "firefox", "mobile-no-js", false).length, 18);

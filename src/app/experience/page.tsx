@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo/static-pages";
 
 import ExperienceTimeline from "@/components/sections/experience/ExperienceTimeline";
 
-export const metadata: Metadata = {
-  title: "Professional Experience",
-  description:
-    "Explore Upetha Laksiluni's professional software engineering experience, career progression, full-stack development and technical capabilities.",
-};
+export const metadata = staticPageMetadata("/experience");
 
 export default function ExperiencePage() {
   return <ExperienceTimeline />;

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo/static-pages";
 
 import { ProjectsDashboard } from "@/components/sections/projects/ProjectsDashboard";
 
@@ -6,17 +6,7 @@ import { PROJECTS } from "@/content/projects";
 
 import { getPublicProjects, getProjectCatalogueStatistics } from "@/lib/projects/project-utils";
 
-export const metadata: Metadata = {
-  title: "Projects",
-
-  description:
-    "Explore Upetha Laksiluni's software engineering projects, full-stack applications, intelligent systems and technical development work.",
-
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata = staticPageMetadata("/projects");
 
 export default function ProjectsPage() {
   const projects = getPublicProjects(PROJECTS);

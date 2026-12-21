@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { detailStructuredData } from "@/lib/seo/structured-data";
+import JsonLd from "@/components/seo/JsonLd";
 
 import { notFound } from "next/navigation";
 
@@ -44,34 +47,16 @@ export async function generateMetadata({ params }: ResearchPageProps): Promise<M
     return unavailableResearchMetadata;
   }
 
-  return {
+  return buildPageMetadata({
+    path: "/research/" + research.slug,
     title: research.seo.title || research.title,
-
     description: research.seo.description || research.summary,
-
-    keywords: [...research.seo.keywords],
-
-    robots: {
-      index: false,
-      follow: false,
-    },
-
-    openGraph: {
-      title: research.title,
-
-      description: research.summary,
-
-      type: "article",
-    },
-
-    twitter: {
-      card: "summary",
-
-      title: research.title,
-
-      description: research.summary,
-    },
-  };
+    keywords: research.seo.keywords,
+    eligible: research.seo.indexable,
+    image: research.coverImage,
+    socialTitle: research.title,
+    socialDescription: research.summary,
+  });
 }
 
 export default async function ResearchPage({ params }: ResearchPageProps) {
@@ -85,5 +70,22 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
     notFound();
   }
 
-  return <ResearchDetail research={research} />;
+  return (
+    <>
+      <JsonLd
+        data={detailStructuredData(
+          "CreativeWork",
+          "/research/" + research.slug,
+          research.title,
+          research.summary,
+          [
+            { path: "/", name: "Home" },
+            { path: "/research", name: "Research" },
+            { path: "/research/" + research.slug, name: research.shortTitle || research.title },
+          ],
+        )}
+      />
+      <ResearchDetail research={research} />
+    </>
+  );
 }

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { detailStructuredData } from "@/lib/seo/structured-data";
+import JsonLd from "@/components/seo/JsonLd";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ServiceDetail } from "@/components/sections/services/ServiceDetail";
 import {
@@ -25,16 +28,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const service = findService(slug);
   if (!service) return { title: "Service not found", robots: { index: false, follow: false } };
-  return {
+  if (resolveServiceSlug(slug) !== slug) {
+    return { title: service.title, robots: { index: false, follow: false } };
+  }
+  return buildPageMetadata({
+    path: "/services/" + service.slug,
     title: service.title,
     description: service.summary,
-    robots: { index: false, follow: false },
-    openGraph: {
-      title: service.title,
-      description: service.summary,
-      type: "website",
-    },
-  };
+    image: service.cover.caption?.startsWith("Third-party") ? undefined : service.cover,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps) {
@@ -43,5 +45,17 @@ export default async function ServicePage({ params }: PageProps) {
   if (!service) notFound();
   const canonical = resolveServiceSlug(slug);
   if (canonical !== slug) permanentRedirect(`/services/${canonical}`);
-  return <ServiceDetail service={service} />;
+  return (
+    <>
+      <JsonLd
+        data={detailStructuredData(
+          "Service",
+          "/services/" + service.slug,
+          service.title,
+          service.summary,
+        )}
+      />
+      <ServiceDetail service={service} />
+    </>
+  );
 }

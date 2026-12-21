@@ -1,20 +1,10 @@
-import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo/static-pages";
 
 import { ResearchDirectory } from "@/components/sections/research/ResearchDirectory";
 
 import { getPublicResearchCatalogue } from "@/content/research/public.server";
 
-export const metadata: Metadata = {
-  title: "Research & Innovation",
-
-  description:
-    "Explore Upetha Laksiluni's academic and independent technology research, conceptual frameworks and multidisciplinary research interests.",
-
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata = staticPageMetadata("/research");
 
 export default function ResearchPage() {
   const research = getPublicResearchCatalogue();

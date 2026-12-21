@@ -14,7 +14,12 @@ fs.mkdirSync(output, { recursive: true });
 const routes = Object.keys(
   JSON.parse(fs.readFileSync(".next/prerender-manifest.json", "utf8")).routes,
 )
-  .filter((route) => route.startsWith("/") && !/^\/(?:_|404$|500$|api\/)/.test(route))
+  .filter(
+    (route) =>
+      route.startsWith("/") &&
+      !/^\/(?:_|404$|500$|api\/)/.test(route) &&
+      !["/robots.txt", "/sitemap.xml"].includes(route),
+  )
   .sort();
 assert.equal(routes.length, 52, "Unexpected production route inventory");
 const primary = routes.filter((route) => route === "/" || route.split("/").length === 2);

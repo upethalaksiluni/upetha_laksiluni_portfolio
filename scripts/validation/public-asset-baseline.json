@@ -1,0 +1,602 @@
+[
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_AI_Application_Developer.pdf",
+    "bytes": 96518,
+    "sha256": "7b636c98b505497bcaf58dd96c3a2543bcf1afbbc726d22e78d099ccb2d6b486"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Application_Support_Engineer.pdf",
+    "bytes": 96465,
+    "sha256": "41f6c8f6c467409440628f7b33c62aa75f88c27c5e0d2960912dd6baca6ff5a3"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Backend_Developer.pdf",
+    "bytes": 96833,
+    "sha256": "27d8d120724d832d64641b1df0da041729b4b4b0873935065318686128f7e179"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Business_Analyst.pdf",
+    "bytes": 96738,
+    "sha256": "5b7f221d64d2f3c7af8493e3472e9f5f6fa27b82b4ae91a3c240eef9bec3deca"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Business_Intelligence_Analyst.pdf",
+    "bytes": 95731,
+    "sha256": "4b24ac24e2e230bc8dc84fc3e04f40db1ecb2092d256a5931a30b576b09e96ca"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Business_Process_Automation_Developer.pdf",
+    "bytes": 96424,
+    "sha256": "90384f9c932ec0bc7b45ef64a8ff2854ee57aaae5bfafd4f5893f9cd624a4221"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Database_Developer.pdf",
+    "bytes": 96274,
+    "sha256": "b23df2003b23d3cc8a58acb2873e2e22f1509fd77f68aadda1992d03f0842ac9"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_DevOps_Engineer.pdf",
+    "bytes": 96387,
+    "sha256": "8e7a4a54aa144a069ba9d331d3677551a1ca6454c12e812e3e06630867b50692"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Frontend_Developer.pdf",
+    "bytes": 96244,
+    "sha256": "06b4830cfa18055f6cd74125557b5ec56e30a8c907ea0fb79af20161c5b3fe5a"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Full_Stack_Developer.pdf",
+    "bytes": 96303,
+    "sha256": "b4bbd6372de754cd74cf89976ef2ef3c940b57c963e301adc84122dee79ab9a1"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Java_Software_Engineer.pdf",
+    "bytes": 96504,
+    "sha256": "91c6fcffab491e3cd17e76a3b887464256e71b451ddd4bc6565bbd5f7bd3ff52"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Master_CV.pdf",
+    "bytes": 99836,
+    "sha256": "977075a69a34a78d084ccdc8906ef74a5f216d325b8b3b5cf6b332eb9db38c58"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Mobile_Application_Developer.pdf",
+    "bytes": 95334,
+    "sha256": "a42a5a654b81678950b2ddf80286bc8e79314efe9a6be63f604a13a90307c5cd"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Project_Coordinator.pdf",
+    "bytes": 95952,
+    "sha256": "cedcf4180a08e7ddd33e7f2b81f597d54e615078778e6f25fb4d6b5898684935"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Python_Developer.pdf",
+    "bytes": 96361,
+    "sha256": "a235db513d66d329cdcfc89d242cc09c23d5bb90fc87fa95c2d2a27833b7a629"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Research_Development_Associate.pdf",
+    "bytes": 96162,
+    "sha256": "3e9356eb5120553f9da8c3521a6b232080bfd9f891ddb064efce4dc8bbb9f69e"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Software_Engineer.pdf",
+    "bytes": 97006,
+    "sha256": "4a26eeb3368aae59761c31398b2d891685aeda31bc21e7fdeea40844591b050f"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Software_Quality_Assurance_Engineer.pdf",
+    "bytes": 96422,
+    "sha256": "1f3f6ce055a79104804fd3db0baef24ae5be9f14d5f03b96c2f2cb3dd54036df"
+  },
+  {
+    "path": "public/documents/resumes/Upetha_Laksiluni_Technical_Business_Analyst.pdf",
+    "bytes": 96695,
+    "sha256": "d8d97ca4926070ad1e93f9cc49145294884b8ab0a777f3f0c30fb1a864f37d4d"
+  },
+  {
+    "path": "public/images/contact/contact_home.png",
+    "bytes": 1985933,
+    "sha256": "8f697433686564bed8808b3852e3c87d8fc3924f98d603d30e06ec99d92495fb"
+  },
+  {
+    "path": "public/images/credentials/aws-academy-cloud-foundations.jpg",
+    "bytes": 118380,
+    "sha256": "7ded5a33750b1ef4a942a33b4276a247e0b8a69e90683195cbf46596239763b8"
+  },
+  {
+    "path": "public/images/credentials/generative-ai-llm-learning.jpg",
+    "bytes": 364274,
+    "sha256": "478c8fc01c9edb7091f7d60ea00ff15829be5b74aa96d08bcd23f11f568c1397"
+  },
+  {
+    "path": "public/images/credentials/higher-diploma.jpg",
+    "bytes": 420184,
+    "sha256": "e3e5dd58f0693f9cc2500814f81f81f57c1e19c9770939051d3e824db627b55e"
+  },
+  {
+    "path": "public/images/credentials/linux-beginners-learning.jpg",
+    "bytes": 287213,
+    "sha256": "616d627bd20edbef34e99b8ff42d383051c3e0759e516416d6a980f94a0d7674"
+  },
+  {
+    "path": "public/images/credentials/sqlite-node-learning.jpg",
+    "bytes": 439308,
+    "sha256": "98902ad97e2873012ad03d12e119cd4ea0730278bdca8de4f95d889fe9c04112"
+  },
+  {
+    "path": "public/images/education/education_page1.png",
+    "bytes": 2021357,
+    "sha256": "d6bf8458bed5d1e0e64f1de5539c3ab1da13d09888328f0d258d004ccc4353ec"
+  },
+  {
+    "path": "public/images/experience/experience_page1.png",
+    "bytes": 1923936,
+    "sha256": "2a86b429acbec8b42961e659968d2bb11a9146b29008f7f06ea70404ef43258d"
+  },
+  {
+    "path": "public/images/github/Cinematic Blue-Lit Developer Workspace-1.png",
+    "bytes": 1707254,
+    "sha256": "61f4b9da5bd40f570e5dedddc1d44074024e7056154c79a17673bc0aec5d4a51"
+  },
+  {
+    "path": "public/images/github/Collaborative Coding in a Neon Office-3.png",
+    "bytes": 2183526,
+    "sha256": "1138b257515f7117466be58be0b2f222a594aa4a3fe9e782f3cbd80c645112e9"
+  },
+  {
+    "path": "public/images/github/Neon DevOps Isometric Pipeline-2.png",
+    "bytes": 1822648,
+    "sha256": "3a3725e38f738d5cc5ecb1f726829d1b65a0bc3bb16f42dd98e316a2cebd36ae"
+  },
+  {
+    "path": "public/images/github/github-collaboration.jpg",
+    "bytes": 296585,
+    "sha256": "633f031fd92647d01827e7735732b1dcc8390706bec9fb0dec6bc65fcf072dc0"
+  },
+  {
+    "path": "public/images/github/github-devops.jpg",
+    "bytes": 243723,
+    "sha256": "281ac200d0f1d40bcf13ba98c9424173666fd4c03c5867317c4be66bc1273ed8"
+  },
+  {
+    "path": "public/images/github/github-workspace.jpg",
+    "bytes": 201948,
+    "sha256": "4130289d6eba5776d8e33c4a6414e6dedfad00114bdd5bf160a6e8433fc3db9b"
+  },
+  {
+    "path": "public/images/leadership/Campus Student Leadership Gathering-2.png",
+    "bytes": 2189530,
+    "sha256": "75c5f21ab0f2435fdde15f80a534fdd6ae7eb31ad0c8ca40167fcb155e948329"
+  },
+  {
+    "path": "public/images/leadership/Collaborative Campus Meeting-1.png",
+    "bytes": 2295822,
+    "sha256": "28efbc4c1d827c06f0f7e9291f855c65f980efa2abbb84fec532a9dec89b1f98"
+  },
+  {
+    "path": "public/images/leadership/Community Volunteers Packing School Supplies-3.png",
+    "bytes": 2399690,
+    "sha256": "40c32ebb4f32fdd0224cf741818f695c15bd0c13c47ded96b6f113e0aaa7fb25"
+  },
+  {
+    "path": "public/images/leadership/leadership-campus-gathering.jpg",
+    "bytes": 252352,
+    "sha256": "c29671fa3be1dab3b42a8e560918c1c9c1ac55bfeb90addb0344e42ff69a6f0f"
+  },
+  {
+    "path": "public/images/leadership/leadership-campus-meeting.jpg",
+    "bytes": 274032,
+    "sha256": "8bdf8442eb782b82aa6f799b653eb63b657b93becc6ee567121fb3a8d9922cc7"
+  },
+  {
+    "path": "public/images/leadership/leadership-community-service.jpg",
+    "bytes": 280725,
+    "sha256": "8e5979b68725bca71223b510fd0b08b1e2ba2390907138296528a859ea909936"
+  },
+  {
+    "path": "public/images/logo/upethalaksiluni.png",
+    "bytes": 860995,
+    "sha256": "03b15edad1e551e2547eb96b5a6078a405702e99941d667cde1a920232a95d39"
+  },
+  {
+    "path": "public/images/profile/upetha.png",
+    "bytes": 1405013,
+    "sha256": "45f3fd83258ebb006b5a5a413126e178bf364b18a78a2cf70ff7faee58e75abe"
+  },
+  {
+    "path": "public/images/projects/ai-chat/cover.jpg",
+    "bytes": 69015,
+    "sha256": "d40629e2e289b7fbbde2b7fc863824c440b80700732fe400a17606f433d4e904"
+  },
+  {
+    "path": "public/images/projects/bank-account-simulation/cover.jpg",
+    "bytes": 100043,
+    "sha256": "39d96bd915fd83f7790a57fb623c7b8492f930d98f836221bdd73b944f118a96"
+  },
+  {
+    "path": "public/images/projects/chatbox/cover.jpg",
+    "bytes": 165129,
+    "sha256": "f68770d570b61409bb7d348143d71e8825dd1786e889ce335458d8c699de6726"
+  },
+  {
+    "path": "public/images/projects/eco-tour/cover.jpg",
+    "bytes": 30528,
+    "sha256": "7d89f0c9ab37405885aaf659d7905b8c3040c32f1dc13ed9a9ef7eede8b954fc"
+  },
+  {
+    "path": "public/images/projects/gallery-cafe/cover.jpg",
+    "bytes": 45192,
+    "sha256": "8f1c31b16899c85fb382e67ce7b23db19ec4b0fb842fb9d61ea5d929458e9eb4"
+  },
+  {
+    "path": "public/images/projects/github-profile-optimization/cover.jpg",
+    "bytes": 144527,
+    "sha256": "f28b3cf5e19fce84a6a4035533566730f29d19de1950820b117c6731db52ec89"
+  },
+  {
+    "path": "public/images/projects/java-swing-todo/cover.jpg",
+    "bytes": 42127,
+    "sha256": "835292fa7857c9f568bdee7ada2ffc6b9033f2f82d68380e44a2a244dccff4bc"
+  },
+  {
+    "path": "public/images/projects/professional-portfolio/cover.jpg",
+    "bytes": 78314,
+    "sha256": "5be41835bb72b4478c4bc1aa5049dee4ba12ea4facc6b65ad18884b73e71013b"
+  },
+  {
+    "path": "public/images/projects/skillbridge-ai/cover.jpg",
+    "bytes": 182792,
+    "sha256": "019a2108df4e4aa3608ecbf17a274de28301df7deb998f46f5606f00809443c6"
+  },
+  {
+    "path": "public/images/projects/sulochana-salon-mobile/cover.jpg",
+    "bytes": 170603,
+    "sha256": "5dfc6a2691ef6a510713a90171f988d8dfa1c2152a59a22e5d3f69b8ead3c9a6"
+  },
+  {
+    "path": "public/images/projects/sulochana-salon-website/cover.jpg",
+    "bytes": 131444,
+    "sha256": "40ad599ab9ef293e2895a7872732137c5fa902429b406a92c6d2c6d1fc090e01"
+  },
+  {
+    "path": "public/images/projects/techfix/cover.jpg",
+    "bytes": 83168,
+    "sha256": "a7d6f83c0a2aa1d1d307580e13d803428c99ed5a546f2fd44c0ac7882f499346"
+  },
+  {
+    "path": "public/images/projects/trello-whatsapp-automation/cover.jpg",
+    "bytes": 58716,
+    "sha256": "4e7c6b402fd800008532e4db4e0af5526a8bc58b16f81bda2ef720f9d4747ac3"
+  },
+  {
+    "path": "public/images/projects/worksphere/cover.jpg",
+    "bytes": 418574,
+    "sha256": "5a68045d49d2e04899eb46e06b11f520e47de7ff8e9a3b4d101fd89e3fc09560"
+  },
+  {
+    "path": "public/images/research/ar-ai-residential-planning/architect-planning.png",
+    "bytes": 4425873,
+    "sha256": "502982fb4e1e2d1730a9277e3f926de638165a0a6aa320be214be8fcb2ae17b5"
+  },
+  {
+    "path": "public/images/research/ar-ai-residential-planning/family-planning.png",
+    "bytes": 4520632,
+    "sha256": "537a011dd164dbf9ba59531f8c440e06c4809cd7af2eaef1b7508b5cf06b9b4a"
+  },
+  {
+    "path": "public/images/research/ar-ai-residential-planning/residential-ai.png",
+    "bytes": 1277505,
+    "sha256": "f933ce57fd25b44a35d49f1d5cfbee425a2bd80c14f7daa758bdbf0d2d63be24"
+  },
+  {
+    "path": "public/images/research/ar-ai-residential-planning/residential-ar.png",
+    "bytes": 2175576,
+    "sha256": "35031f3b22c7950da7d16303f42e163c03b0ec388119addab62c1e4092ff64e6"
+  },
+  {
+    "path": "public/images/research/ar-ai-residential-planning/residential-cover.png",
+    "bytes": 3952007,
+    "sha256": "791dbfdc662ad088381ac280563a0846cf2568c782917e28f2fb229ef6855119"
+  },
+  {
+    "path": "public/images/research/decoy-stego-cryptography/communication-concept.png",
+    "bytes": 1977936,
+    "sha256": "e6d23587d89d88cdd1526762e6110a756dc35610df5b20738242d765d519d002"
+  },
+  {
+    "path": "public/images/research/decoy-stego-cryptography/communication-cover.png",
+    "bytes": 3443917,
+    "sha256": "5bf250bc22fd4bc0eff9ac3c61936a606ed04e169cdedc4a0131eccc7514e192"
+  },
+  {
+    "path": "public/images/research/decoy-stego-cryptography/cybersecurity-context.png",
+    "bytes": 2404254,
+    "sha256": "c588b96a5067698ea3ba4976f4b34959147b7b0b6675b7a510d13ac16b7a1849"
+  },
+  {
+    "path": "public/images/research/research_page1.png",
+    "bytes": 2052280,
+    "sha256": "fb9d9d3ef6310f20f93fc70941fff8bbe08f3417523a5853661b451a318dcf07"
+  },
+  {
+    "path": "public/images/research/wearable-ballistic-protection/wearable-concept.png",
+    "bytes": 3272766,
+    "sha256": "9a3ad72a037141a923ab8e7bc0b8fde2a930f0207eef6c6a5f945e1b439d4712"
+  },
+  {
+    "path": "public/images/research/wearable-ballistic-protection/wearable-design.png",
+    "bytes": 2609594,
+    "sha256": "83fd96b9d088db9642005a7d3bbac364edad632b312800e24351c558d1ece137"
+  },
+  {
+    "path": "public/images/research/wearable-ballistic-protection/wearable-overview.png",
+    "bytes": 4744409,
+    "sha256": "a0c030b4669d210263a8ddab260f0be9e327aa26b8d51ec926f0b552a312b346"
+  },
+  {
+    "path": "public/images/resume/resume_image1.png",
+    "bytes": 1696960,
+    "sha256": "7279b40422ba3e58af19cfa6ad1308a800448b4f5920b2d0a68805731e74c00b"
+  },
+  {
+    "path": "public/images/services/category1/SERVICE 1.jpg",
+    "bytes": 186980,
+    "sha256": "074553b0d4c49b24f05fb9ddd3590c2c875d66722f507f53f0b41650e91901be"
+  },
+  {
+    "path": "public/images/services/category1/service 2.jpg",
+    "bytes": 42011,
+    "sha256": "d65ee2f8a14fd6aad5f4718c6c8292cdeb72f34165bf2eaec14b410af879a7f4"
+  },
+  {
+    "path": "public/images/services/category1/service 3.jpg",
+    "bytes": 83747,
+    "sha256": "6a8ca4e02c95a3598ba476bf390df28ac10ee74ed3425cea819d1869f08f3219"
+  },
+  {
+    "path": "public/images/services/category1/service 4.jpg",
+    "bytes": 136986,
+    "sha256": "95e436c47c989fc2e95293e0577dd191153282671e14cc2c62b1489c90cdbdb1"
+  },
+  {
+    "path": "public/images/services/category2/service1.jpg",
+    "bytes": 96109,
+    "sha256": "bcf68ce32c326b11ad195de93f4c98a51b44cb512839a51f758aad0a109bc692"
+  },
+  {
+    "path": "public/images/services/category2/service2.jpg",
+    "bytes": 213974,
+    "sha256": "9dc56dcfb0824d8a2961eacbe7110dd78686492aef925182a0b2032a61048755"
+  },
+  {
+    "path": "public/images/services/category2/service3.jpg",
+    "bytes": 126825,
+    "sha256": "978a095d8d1ddee5c0f57802387224dc06dfff146204d35305ee65dda1c6a722"
+  },
+  {
+    "path": "public/images/services/category2/service4.jpg",
+    "bytes": 123747,
+    "sha256": "007161a6fecf78cbd18ca41f403f3fa43c604f4506ea4b5709f9173849a97d0a"
+  },
+  {
+    "path": "public/images/services/category3/service1.jpg",
+    "bytes": 45982,
+    "sha256": "3793a22f9f5178f8fbe96cbe8f0733f1458a7d7ff0cf45f6d3c0333e46b78c1f"
+  },
+  {
+    "path": "public/images/services/category3/service2.jpg",
+    "bytes": 87610,
+    "sha256": "888a590ea11bd8777dfa2268ee51b0d0cd07ac55f72907aa5651c7ce872c1dab"
+  },
+  {
+    "path": "public/images/services/category3/service3.jpg",
+    "bytes": 100542,
+    "sha256": "a9874eadfd3cfdf1e28db75b801e6130c7b3c503d608eac6b9889e6ae333c4c3"
+  },
+  {
+    "path": "public/images/services/category3/service4.jpg",
+    "bytes": 86346,
+    "sha256": "10960d6baa614a2ee1cb21c8749ed7e8d0a1dad42887538d6497e83bad11ff97"
+  },
+  {
+    "path": "public/images/services/category4/service1.jpg",
+    "bytes": 117443,
+    "sha256": "d12cbf4d522b5d76d4595d73c651a8611bd2a26b43d1736085d677805f6c6690"
+  },
+  {
+    "path": "public/images/services/category4/service2.jpg",
+    "bytes": 178387,
+    "sha256": "7bc81aa1e91db926a04e5f8670300d6ef5d286c6b74249f4fded75073d19fe67"
+  },
+  {
+    "path": "public/images/services/category4/service3.jpg",
+    "bytes": 47674,
+    "sha256": "fc33f8ed632cd4cbe12f987b8aebebc342844fced5eb44d93fa2a7d21a0d4d3c"
+  },
+  {
+    "path": "public/images/services/category4/service4.jpg",
+    "bytes": 125802,
+    "sha256": "aa1354e7780d25197b556fda393c92d4d39ed288b50703358642ae881ff3b11c"
+  },
+  {
+    "path": "public/images/services/category5/service1.jpg",
+    "bytes": 111982,
+    "sha256": "ee4979c34b16177178bcd6ffb4f4ac8dbe6af35e36b73d8986db991df58e03f5"
+  },
+  {
+    "path": "public/images/services/category5/service2.jpg",
+    "bytes": 135960,
+    "sha256": "56654272869fad060d30ab61aa92b02307f20e918d59b7afbe15b9c45bb2f7a2"
+  },
+  {
+    "path": "public/images/services/category5/service3.jpg",
+    "bytes": 127093,
+    "sha256": "5674d2679579137afe074ceeb9538a9d895ef74631a01da1dcb8a7dcd411f289"
+  },
+  {
+    "path": "public/images/services/category5/service4.jpg",
+    "bytes": 199349,
+    "sha256": "761483e248edad483c0023fb185b3f61f2e9dfe6865da691454e655e1b568be4"
+  },
+  {
+    "path": "public/images/services/category5/service5.jpg",
+    "bytes": 170262,
+    "sha256": "60adec9f0e1237af0a18f2012f18c1a312addf30b14b7b1e747e9e6630164b93"
+  },
+  {
+    "path": "public/images/services/category6/service1.jpg",
+    "bytes": 146329,
+    "sha256": "6d00c9ddf8448a98142fd68dbb2277eae0c72803a8e22c8c7a94c662a58edcfa"
+  },
+  {
+    "path": "public/images/services/category6/service2.jpg",
+    "bytes": 189807,
+    "sha256": "085f18cc98926c4885e5b521b1e3a7caf84536c312bc25c25b30d9e16384c1e8"
+  },
+  {
+    "path": "public/images/services/home/home_skill_1.jpg",
+    "bytes": 84366,
+    "sha256": "7104580b3b1e56bb577c122f5871366c81ef45ebfde9171ba2384a067a384f48"
+  },
+  {
+    "path": "public/images/services/home/home_skill_2.jpg",
+    "bytes": 45982,
+    "sha256": "3793a22f9f5178f8fbe96cbe8f0733f1458a7d7ff0cf45f6d3c0333e46b78c1f"
+  },
+  {
+    "path": "public/images/services/home/home_skill_3.jpg",
+    "bytes": 167958,
+    "sha256": "05efb76d7682fcdbfff1a64ccf202402336ef29dafc62a155187279a0c9cf04e"
+  },
+  {
+    "path": "public/images/services/home/home_skill_4.jpg",
+    "bytes": 75265,
+    "sha256": "28dcb0462ad89083d8f00ac7c91ad2b19ae44bde0c99318753deb3c22ab82874"
+  },
+  {
+    "path": "public/images/services/optimized/ai-business-integration.jpg",
+    "bytes": 128297,
+    "sha256": "259698fdf5a313fa2a208ae826ac26b61b017a8de1aa34e35319e9d268dc8485"
+  },
+  {
+    "path": "public/images/services/optimized/analytics-dashboard.jpg",
+    "bytes": 180942,
+    "sha256": "a16065a2f4c4e349b61007e331d6e464fb1a98598605b8cea728c36a91141acf"
+  },
+  {
+    "path": "public/images/services/optimized/api-architecture.jpg",
+    "bytes": 115168,
+    "sha256": "a7c4cfa7ce660f944145b9a0f88048b9e0434828cddd779ce0134eace1d830df"
+  },
+  {
+    "path": "public/images/services/optimized/augmented-reality-concept.jpg",
+    "bytes": 183353,
+    "sha256": "88b5f529efb6722ba6aa98ea2ec1962446f3c50c7962c5ded30e9be8e01f8567"
+  },
+  {
+    "path": "public/images/services/optimized/business-analysis.jpg",
+    "bytes": 156285,
+    "sha256": "3f18d95789d8ccc786b7e8d374ea8ae299719f11bae02855f1e01a40e9e6b073"
+  },
+  {
+    "path": "public/images/services/optimized/cloud-deployment.jpg",
+    "bytes": 63174,
+    "sha256": "2f75d6fb6e972da1a23130364a76678758e9c3a2608640b48ab67354a7d310cc"
+  },
+  {
+    "path": "public/images/services/optimized/database-architecture.jpg",
+    "bytes": 56982,
+    "sha256": "d93fe452f21b3d3c16eb720f96b3ff37a3ecfb7b24bcefc29abb7d05a3516294"
+  },
+  {
+    "path": "public/images/services/optimized/devops-cycle.jpg",
+    "bytes": 115150,
+    "sha256": "9cfc6ad2c08699363690b4d51169acd4f94b13d5e07bd4083f5360250c00b79a"
+  },
+  {
+    "path": "public/images/services/optimized/digital-workshop.jpg",
+    "bytes": 169010,
+    "sha256": "01dd055927e84dadb59be6dde4d9fc91e7f8cdb92d9f2183d71bddfae0e31990"
+  },
+  {
+    "path": "public/images/services/optimized/experimental-visualisation.jpg",
+    "bytes": 228947,
+    "sha256": "e243a949b4b82cfb0230bdf2d767c71dd09926895c0f6d27da47f88d90ffbfcb"
+  },
+  {
+    "path": "public/images/services/optimized/ict-learning-lab.jpg",
+    "bytes": 259760,
+    "sha256": "80076b60a69f867466ec47fa859cfc4055116bfcb6453942a5aaf92865b2a0af"
+  },
+  {
+    "path": "public/images/services/optimized/integration-workspace.jpg",
+    "bytes": 184335,
+    "sha256": "dfced18f0c6bbe0141eb8d81181d9fca75c410b35b716295f270e2df28874aac"
+  },
+  {
+    "path": "public/images/services/optimized/online-learning-reference.jpg",
+    "bytes": 204450,
+    "sha256": "cdb1dfe42a40192f5538d28c42615e2411ebe7a52a81d067d50ad352b0001bc4"
+  },
+  {
+    "path": "public/images/services/optimized/project-planning.jpg",
+    "bytes": 64077,
+    "sha256": "27e0f75c60ee2c5144a8f9027445dbcbf49c1c44de8641f82763158cdd6e3fc4"
+  },
+  {
+    "path": "public/images/services/optimized/research-workspace.jpg",
+    "bytes": 171791,
+    "sha256": "1b042d929a3f4025b063f8d1b4e19705d9970c0901aaf0573e51f0217f9faa6b"
+  },
+  {
+    "path": "public/images/services/optimized/simulation-research.jpg",
+    "bytes": 170750,
+    "sha256": "6af4050c9a7d79e5902ff3db7ce97dfb5491b1fb56283ccd047de6320116a3b9"
+  },
+  {
+    "path": "public/images/services/optimized/software-testing.jpg",
+    "bytes": 119151,
+    "sha256": "f7019a30f2601a347080329f26bcb91c527bb1bd12ba931af906ab35f86ce609"
+  },
+  {
+    "path": "public/images/services/optimized/software-workspace.jpg",
+    "bytes": 235751,
+    "sha256": "a1374562e7d7c297cb74f8b91e9f18acf8719078f0eab09cff07ed1c5e3a38de"
+  },
+  {
+    "path": "public/images/services/optimized/solution-architecture.jpg",
+    "bytes": 240694,
+    "sha256": "323c9bf5e297fe2e70ab610a435ff2aa763d679a8476161dc4860bdc686a47a1"
+  },
+  {
+    "path": "public/images/services/optimized/spatial-dashboard.jpg",
+    "bytes": 163248,
+    "sha256": "466c7b456982eb86c846d16e35375521b2ace9f3ee3ecbca8d8f10df01c7da11"
+  },
+  {
+    "path": "public/images/services/optimized/spatial-prototype.jpg",
+    "bytes": 180446,
+    "sha256": "5e69b36f089133de73cace25b5b18ac4a40cc6303c94bba5d4abe31015890541"
+  },
+  {
+    "path": "public/images/services/optimized/statistical-modelling.jpg",
+    "bytes": 169525,
+    "sha256": "f92ab71b2b1544701e6fe4dcef0b88e38db49a8d0042f1cb728c53d805b460ca"
+  },
+  {
+    "path": "public/images/services/optimized/system-monitoring.jpg",
+    "bytes": 133812,
+    "sha256": "2c45f07eb31a7687159102b9444461b1de72a41e463a7ca80399406be46b22fd"
+  },
+  {
+    "path": "public/images/skill/skill_layout.jpg",
+    "bytes": 169584,
+    "sha256": "4e187508108d7f471fa4ba7a9d9efe9481fdac9cf18514e6df4fd0591a3dbe7f"
+  },
+  {
+    "path": "public/images/skill/skill_page1.jpg",
+    "bytes": 84366,
+    "sha256": "7104580b3b1e56bb577c122f5871366c81ef45ebfde9171ba2384a067a384f48"
+  }
+]

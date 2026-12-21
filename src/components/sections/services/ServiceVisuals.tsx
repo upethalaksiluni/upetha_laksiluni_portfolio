@@ -57,11 +57,13 @@ export function ServiceVisual({
           className={styles.image}
           sizes={
             variant === "card"
-              ? "(min-width: 1350px) 25vw, (min-width: 768px) 45vw, 100vw"
-              : "(min-width: 1150px) 42vw, 100vw"
+              ? "(max-width: 640px) 92px, (min-width: 1350px) 25vw, (min-width: 768px) 45vw, 85vw"
+              : variant === "category"
+                ? "(max-width: 640px) 92px, (min-width: 1150px) 42vw, 85vw"
+                : "(max-width: 640px) 85vw, (min-width: 1150px) 42vw, 85vw"
           }
           loading={eager ? "eager" : "lazy"}
-          unoptimized
+          fetchPriority={eager ? "high" : "auto"}
         />
       </div>
       {caption && image.caption && <figcaption>{image.caption}</figcaption>}

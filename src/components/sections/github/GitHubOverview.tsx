@@ -62,9 +62,9 @@ function EngineeringImage({
           src={src}
           alt={alt}
           fill
-          unoptimized
-          sizes="(min-width: 1150px) 38vw, 100vw"
+          sizes="(max-width: 640px) 85vw, (min-width: 1150px) 38vw, 85vw"
           loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
         />
       </div>
       <figcaption>{caption}</figcaption>

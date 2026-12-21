@@ -56,9 +56,8 @@ export function CredentialExcerpt({ credentialId }: { readonly credentialId: str
           alt={excerpt.alt}
           width={excerpt.width}
           height={excerpt.height}
-          sizes="(min-width: 1150px) 40vw, 100vw"
+          sizes="(max-width: 640px) 85vw, (min-width: 1150px) 35vw, 80vw"
           className={styles.image}
-          unoptimized
         />
       </div>
 

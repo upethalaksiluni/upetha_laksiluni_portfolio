@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { staticPageMetadata } from "@/lib/seo/static-pages";
 import Link from "next/link";
 import { CONTACT_CONFIG } from "@/config/contact.config";
 import { THEME_CONFIG } from "@/config/theme.config";
@@ -6,10 +6,7 @@ import { ANIMATION_CONFIG } from "@/config/animation.config";
 import { NAVIGATION_CONFIG } from "@/config/navigation.config";
 import styles from "./Privacy.module.css";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "How this portfolio uses browser preferences, contact links and public information.",
-};
+export const metadata = staticPageMetadata("/privacy");
 
 export default function PrivacyPage() {
   return (

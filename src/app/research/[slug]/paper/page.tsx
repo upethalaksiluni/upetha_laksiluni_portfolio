@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -24,11 +25,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const research = getAvailablePapers().find((item) => item.slug === slug);
   if (!research) notFound();
 
-  return {
+  return buildPageMetadata({
+    path: "/research/" + research.slug + "/paper",
     title: "Paper preview | " + research.title,
-    description: "Public preview and full-paper access information.",
-    robots: { index: false, follow: true },
-  };
+    description: "Public preview and full-paper access information for " + research.title + ".",
+    eligible: false,
+    image: research.coverImage,
+  });
 }
 
 export default async function ResearchPaperPage({ params }: PageProps) {

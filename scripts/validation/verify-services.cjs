@@ -70,7 +70,15 @@ async function images(page, scope) {
       .poll(() => img.evaluate((element) => element.complete && element.naturalWidth > 0))
       .toBe(true);
     assert.ok(await img.getAttribute("alt"));
-    assert.match(await img.getAttribute("src"), /^\/images\/services\/optimized\/[a-z-]+\.jpg$/);
+    const delivery = new URL(await img.getAttribute("src"), "http://127.0.0.1:3000");
+    assert.equal(delivery.origin, "http://127.0.0.1:3000");
+    assert.equal(delivery.pathname, "/_next/image");
+    assert.match(
+      delivery.searchParams.get("url") || "",
+      /^\/images\/services\/optimized\/[a-z-]+\.jpg$/,
+    );
+    assert.ok(Number(delivery.searchParams.get("w")) > 0, "Missing responsive image width");
+    assert.ok(await img.getAttribute("srcset"), "Missing responsive image candidates");
   }
 }
 

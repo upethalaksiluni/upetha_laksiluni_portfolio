@@ -83,8 +83,7 @@ function LeadershipCard({ record }: { readonly record: LeadershipRecord }) {
                 src="/images/leadership/leadership-campus-meeting.jpg"
                 alt="Illustrative scene of students collaborating in a campus meeting"
                 fill
-                unoptimized
-                sizes="(min-width: 1150px) 39vw, 100vw"
+                sizes="(max-width: 640px) 85vw, (min-width: 1150px) 39vw, 85vw"
               />
             </div>
             <figcaption>Illustration of student coordination.</figcaption>
@@ -100,8 +99,7 @@ function LeadershipCard({ record }: { readonly record: LeadershipRecord }) {
                 src="/images/leadership/leadership-community-service.jpg"
                 alt="Illustrative scene of volunteers organizing school supplies"
                 fill
-                unoptimized
-                sizes="(min-width: 1150px) 39vw, 100vw"
+                sizes="(max-width: 640px) 85vw, (min-width: 1150px) 39vw, 85vw"
               />
             </div>
             <figcaption>
@@ -162,9 +160,9 @@ export function LeadershipOverview() {
               src="/images/leadership/leadership-campus-gathering.jpg"
               alt="Illustrative scene of university students gathering on campus"
               fill
-              unoptimized
-              sizes="(min-width: 1150px) 38vw, 100vw"
+              sizes="(max-width: 640px) 85vw, (min-width: 1150px) 38vw, 85vw"
               loading="eager"
+              fetchPriority="high"
             />
           </div>
           <figcaption>Illustrative campus leadership scene.</figcaption>

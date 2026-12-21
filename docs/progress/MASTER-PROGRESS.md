@@ -2,6 +2,21 @@
 
 ## Upetha Laksiluni - Professional Portfolio
 
+### Current checkpoint — 21 December 2026
+
+- Verified export: `portfolio-v2` at `56981bb482dcf728d4461f32911a3d85d5d0135c`.
+- Latest checkpoint reports 970 unit tests / 43 files, production build PASS,
+  50 canonical content routes, two legacy aliases and 19 CV PDFs.
+- 459/459 source inventory hashes matched; six screenshot scenarios reported
+  318 successful captures. Manual final review remains pending.
+- Batch 41.3.1 checkpoint: `f8a5e1c` pushed; 36/36 credentials browser checks reported.
+- Batches 42–46 release source package prepared; acceptance pending. See [SEO](BATCH-42-SEO.md), [release gates](BATCH-43-46-RELEASE.md) and [master prompt traceability](MASTER-PROMPT-TRACEABILITY.md).
+- No production release, public indexing, Git staging or deployment approved.
+
+The original register below is historical initial-phase evidence, not the
+current phase-status register. The detailed original requirement IDs must be
+recovered before claiming full traceability.
+
 ### Project Information
 
 - Project: Upetha Professional Portfolio
@@ -227,3 +242,7 @@ Planned implementation:
 10. Animation infrastructure.
 11. Interactive 3D engineering core.
 12. Professional Hero and About sections.
+
+## Final release checkpoint
+
+See [Batch 45–46 final acceptance](BATCH-45-46-FINAL-ACCEPTANCE.md) for approved-origin local evidence and remaining live deployment gates.

@@ -135,7 +135,13 @@ describe("Professional services", () => {
     expect(screen.getByRole("heading", { level: 1, name: service.title })).toBeTruthy();
     expect(container.querySelector("[data-service-enquiry]")).not.toBeNull();
     expect(container.querySelectorAll("details")).toHaveLength(service.faqs.length);
-    expect(container.querySelector("header img")?.getAttribute("src")).toBe(service.cover.src);
+    const cover = container.querySelector("header img");
+    expect(cover).not.toBeNull();
+    const delivery = new URL(cover?.getAttribute("src") ?? "", "http://127.0.0.1:3000");
+    expect(delivery.pathname).toBe("/_next/image");
+    expect(delivery.searchParams.get("url")).toBe(service.cover.src);
+    expect(Number(delivery.searchParams.get("w"))).toBeGreaterThan(0);
+    expect(cover?.getAttribute("srcset")).toBeTruthy();
     expect(container.querySelectorAll("[data-service-gallery] img")).toHaveLength(
       service.gallery.length,
     );

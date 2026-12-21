@@ -14,9 +14,14 @@ import { THEME_CONFIG, THEME_INITIALIZATION_SCRIPT } from "@/config/theme.config
 
 import { ANIMATION_CONFIG, ANIMATION_INITIALIZATION_SCRIPT } from "@/config/animation.config";
 
+import { getSeoPolicy } from "@/lib/seo/metadata";
+
 import "./globals.css";
 
+const seoPolicy = getSeoPolicy();
+
 export const metadata: Metadata = {
+  ...(seoPolicy.origin ? { metadataBase: new URL(seoPolicy.origin) } : {}),
   title: {
     default: SITE_CONFIG.metadata.defaultTitle,
     template: SITE_CONFIG.metadata.titleTemplate,

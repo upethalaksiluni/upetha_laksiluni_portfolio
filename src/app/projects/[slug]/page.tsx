@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { detailStructuredData } from "@/lib/seo/structured-data";
+import JsonLd from "@/components/seo/JsonLd";
 
 import { notFound } from "next/navigation";
 
@@ -56,34 +59,16 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     return unavailableProjectMetadata;
   }
 
-  return {
+  return buildPageMetadata({
+    path: "/projects/" + project.slug,
     title: project.seo.title || project.title,
-
     description: project.seo.description || project.summary,
-
-    keywords: [...project.seo.keywords],
-
-    robots: {
-      index: false,
-      follow: false,
-    },
-
-    openGraph: {
-      title: project.title,
-
-      description: project.summary,
-
-      type: "website",
-    },
-
-    twitter: {
-      card: "summary",
-
-      title: project.title,
-
-      description: project.summary,
-    },
-  };
+    keywords: project.seo.keywords,
+    eligible: project.seo.indexable,
+    image: project.coverImage,
+    socialTitle: project.title,
+    socialDescription: project.summary,
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -95,5 +80,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
-  return <ProjectCaseStudy project={project} />;
+  return (
+    <>
+      <JsonLd
+        data={detailStructuredData(
+          "CreativeWork",
+          "/projects/" + project.slug,
+          project.title,
+          project.summary,
+          [
+            { path: "/", name: "Home" },
+            { path: "/projects", name: "Projects" },
+            { path: "/projects/" + project.slug, name: project.title },
+          ],
+        )}
+      />
+      <ProjectCaseStudy project={project} />
+    </>
+  );
 }

@@ -1,4 +1,5 @@
 import { CONTACT_CONFIG } from "@/config/contact.config";
+import { PUBLIC_RELEASE_APPROVED } from "./release.config";
 
 export const SITE_CONFIG = {
   identity: {
@@ -42,7 +43,7 @@ export const SITE_CONFIG = {
 
     language: "en",
 
-    isPublicRelease: false,
+    isPublicRelease: PUBLIC_RELEASE_APPROVED,
   },
 
   metadata: {

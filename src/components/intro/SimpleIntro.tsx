@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type * as Three from "three";
+import { shouldSkipIntroForConnection } from "@/lib/performance/connection";
 
 import styles from "./SimpleIntro.module.css";
 
@@ -658,6 +659,13 @@ export default function SimpleIntro() {
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const browser = navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    };
+    if (shouldSkipIntroForConnection(browser.connection)) {
       return;
     }
 
