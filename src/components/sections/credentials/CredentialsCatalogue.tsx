@@ -179,7 +179,7 @@ export function CredentialsCatalogue() {
               <p>{group.description}</p>
             </div>
 
-            <div className={styles.credentialGrid} data-balanced-grid="research">
+            <div className={styles.credentialGrid} data-balanced-grid="credentials">
               {credentials.map((credential) => (
                 <CredentialCard key={credential.id} credential={credential} />
               ))}

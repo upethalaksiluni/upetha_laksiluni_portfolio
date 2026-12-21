@@ -97,3 +97,21 @@ main#main-content [data-balanced-grid] > * {
     animation: portfolioCarouselEnter 350ms ease-out both;
   }
 }
+
+/* Batch 41.3 — evidence cards need more space than compact catalogue cards.
+   Wide singleton qualifications use the complete available content width. */
+@container (min-width: 52rem) {
+  main#main-content [data-balanced-grid="credentials"] {
+    --balanced-width: calc((100% - var(--balanced-gap)) / 2);
+  }
+}
+
+@container (min-width: 78rem) {
+  main#main-content [data-balanced-grid="credentials"] {
+    --balanced-width: calc((100% - 2 * var(--balanced-gap)) / 3);
+  }
+}
+
+main#main-content [data-balanced-grid="credentials"]:has(> :only-child) {
+  --balanced-width: 100%;
+}
