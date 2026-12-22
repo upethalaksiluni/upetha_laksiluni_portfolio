@@ -1,4 +1,3 @@
-
 <!-- ====================================================== -->
 <!-- UPETHA LAKSILUNI | PROFESSIONAL PORTFOLIO               -->
 <!-- ENGINEERING INTELLIGENCE                               -->
@@ -68,13 +67,13 @@ A professionally engineered digital portfolio connecting software development, b
 
 **[upetha-laksiluni-portfolio.vercel.app](https://upetha-laksiluni-portfolio.vercel.app)**
 
-| Professional Identity | Engineering Showcase | Research & Innovation |
-| :---: | :---: | :---: |
-| Experience | Software Projects | Academic Research |
-| Technical Skills | System Architecture | Emerging Technologies |
-| Education | Engineering Contributions | Conceptual Frameworks |
-| Professional Credentials | GitHub Repositories | Technical Investigation |
-| Leadership | Professional Services | Research Development |
+|  Professional Identity   |   Engineering Showcase    |  Research & Innovation  |
+| :----------------------: | :-----------------------: | :---------------------: |
+|        Experience        |     Software Projects     |    Academic Research    |
+|     Technical Skills     |    System Architecture    |  Emerging Technologies  |
+|        Education         | Engineering Contributions |  Conceptual Frameworks  |
+| Professional Credentials |    GitHub Repositories    | Technical Investigation |
+|        Leadership        |   Professional Services   |  Research Development   |
 
 </div>
 
@@ -100,20 +99,20 @@ The platform reflects my multidisciplinary interests across:
 
 ### Project Information
 
-| Attribute | Details |
-| :--- | :--- |
-| **Project Name** | Upetha Professional Portfolio |
-| **Developer** | H.T. Upetha Laksiluni |
-| **Project Type** | Professional Portfolio Platform |
-| **Design Concept** | Engineering Intelligence |
-| **Architecture** | Modular Component-Based Architecture |
-| **Framework** | Next.js App Router |
-| **Primary Language** | TypeScript |
-| **Rendering Strategy** | Static-Oriented Rendering |
-| **Styling** | Pure CSS and CSS Modules |
-| **Hosting** | Vercel |
-| **Project Status** | Live and Actively Maintained |
-| **Location** | Sri Lanka |
+| Attribute              | Details                              |
+| :--------------------- | :----------------------------------- |
+| **Project Name**       | Upetha Professional Portfolio        |
+| **Developer**          | H.T. Upetha Laksiluni                |
+| **Project Type**       | Professional Portfolio Platform      |
+| **Design Concept**     | Engineering Intelligence             |
+| **Architecture**       | Modular Component-Based Architecture |
+| **Framework**          | Next.js App Router                   |
+| **Primary Language**   | TypeScript                           |
+| **Rendering Strategy** | Static-Oriented Rendering            |
+| **Styling**            | Pure CSS and CSS Modules             |
+| **Hosting**            | Vercel                               |
+| **Project Status**     | Live and Actively Maintained         |
+| **Location**           | Sri Lanka                            |
 
 ---
 
@@ -229,23 +228,23 @@ The primary objectives of this portfolio platform are to:
 
 The platform organises professional information into four primary navigation domains.
 
-| Domain | Section | Description |
-| :--- | :--- | :--- |
-| Overview | [Home](https://upetha-laksiluni-portfolio.vercel.app/) | Professional introduction and engineering overview |
-| Overview | [About](https://upetha-laksiluni-portfolio.vercel.app/about) | Professional identity, interests and engineering principles |
-| Overview | [Experience](https://upetha-laksiluni-portfolio.vercel.app/experience) | Employment history and practical engineering experience |
-| Overview | [Skills](https://upetha-laksiluni-portfolio.vercel.app/skills) | Categorised technical and professional capabilities |
-| Engineering | [Projects](https://upetha-laksiluni-portfolio.vercel.app/projects) | Software projects and engineering case studies |
-| Engineering | [Contributions](https://upetha-laksiluni-portfolio.vercel.app/contributions) | Professional engineering contributions |
-| Engineering | [Research](https://upetha-laksiluni-portfolio.vercel.app/research) | Academic research and emerging technology initiatives |
-| Engineering | [GitHub](https://upetha-laksiluni-portfolio.vercel.app/github) | Repositories and software development activity |
-| Professional | [Education](https://upetha-laksiluni-portfolio.vercel.app/education) | Academic qualifications and ongoing studies |
-| Professional | [Credentials](https://upetha-laksiluni-portfolio.vercel.app/credentials) | Professional certifications and training |
-| Professional | [Leadership](https://upetha-laksiluni-portfolio.vercel.app/leadership) | Leadership and collaborative activities |
-| Professional | [Services](https://upetha-laksiluni-portfolio.vercel.app/services) | Professional and technical service offerings |
-| Connect | [Resume](https://upetha-laksiluni-portfolio.vercel.app/resume) | Professional CVs and career documentation |
-| Connect | [Contact](https://upetha-laksiluni-portfolio.vercel.app/contact) | Professional communication and collaboration |
-| Information | [Privacy](https://upetha-laksiluni-portfolio.vercel.app/privacy) | Privacy-related information |
+| Domain       | Section                                                                      | Description                                                 |
+| :----------- | :--------------------------------------------------------------------------- | :---------------------------------------------------------- |
+| Overview     | [Home](https://upetha-laksiluni-portfolio.vercel.app/)                       | Professional introduction and engineering overview          |
+| Overview     | [About](https://upetha-laksiluni-portfolio.vercel.app/about)                 | Professional identity, interests and engineering principles |
+| Overview     | [Experience](https://upetha-laksiluni-portfolio.vercel.app/experience)       | Employment history and practical engineering experience     |
+| Overview     | [Skills](https://upetha-laksiluni-portfolio.vercel.app/skills)               | Categorised technical and professional capabilities         |
+| Engineering  | [Projects](https://upetha-laksiluni-portfolio.vercel.app/projects)           | Software projects and engineering case studies              |
+| Engineering  | [Contributions](https://upetha-laksiluni-portfolio.vercel.app/contributions) | Professional engineering contributions                      |
+| Engineering  | [Research](https://upetha-laksiluni-portfolio.vercel.app/research)           | Academic research and emerging technology initiatives       |
+| Engineering  | [GitHub](https://upetha-laksiluni-portfolio.vercel.app/github)               | Repositories and software development activity              |
+| Professional | [Education](https://upetha-laksiluni-portfolio.vercel.app/education)         | Academic qualifications and ongoing studies                 |
+| Professional | [Credentials](https://upetha-laksiluni-portfolio.vercel.app/credentials)     | Professional certifications and training                    |
+| Professional | [Leadership](https://upetha-laksiluni-portfolio.vercel.app/leadership)       | Leadership and collaborative activities                     |
+| Professional | [Services](https://upetha-laksiluni-portfolio.vercel.app/services)           | Professional and technical service offerings                |
+| Connect      | [Resume](https://upetha-laksiluni-portfolio.vercel.app/resume)               | Professional CVs and career documentation                   |
+| Connect      | [Contact](https://upetha-laksiluni-portfolio.vercel.app/contact)             | Professional communication and collaboration                |
+| Information  | [Privacy](https://upetha-laksiluni-portfolio.vercel.app/privacy)             | Privacy-related information                                 |
 
 ---
 
@@ -296,16 +295,16 @@ flowchart TD
 
 ### Architectural Layers
 
-| Layer | Responsibility |
-| :--- | :--- |
-| **Application Layer** | Routing, layouts, page composition and application structure |
-| **Presentation Layer** | Reusable components, interfaces and responsive layouts |
-| **Content Layer** | Structured professional information, projects, skills and research |
-| **Design System Layer** | Design tokens, typography, colours, spacing and styling |
-| **Interaction Layer** | Theme management, motion, galleries and interactive experiences |
-| **Asset Layer** | Images, illustrations, approved documents and visual resources |
-| **Validation Layer** | Content integrity, static analysis and automated testing |
-| **Deployment Layer** | Production builds and hosting workflows |
+| Layer                   | Responsibility                                                     |
+| :---------------------- | :----------------------------------------------------------------- |
+| **Application Layer**   | Routing, layouts, page composition and application structure       |
+| **Presentation Layer**  | Reusable components, interfaces and responsive layouts             |
+| **Content Layer**       | Structured professional information, projects, skills and research |
+| **Design System Layer** | Design tokens, typography, colours, spacing and styling            |
+| **Interaction Layer**   | Theme management, motion, galleries and interactive experiences    |
+| **Asset Layer**         | Images, illustrations, approved documents and visual resources     |
+| **Validation Layer**    | Content integrity, static analysis and automated testing           |
+| **Deployment Layer**    | Production builds and hosting workflows                            |
 
 ### Architectural Principles
 
@@ -342,30 +341,30 @@ flowchart TD
 
 ### Technology Responsibilities
 
-| Category | Technology | Purpose |
-| :--- | :--- | :--- |
-| Framework | Next.js | Application architecture and routing |
-| UI Library | React | Component-based interface development |
-| Programming | TypeScript | Strong typing and application development |
-| Programming | JavaScript | Application behaviour and browser interactions |
-| Markup | HTML5 | Semantic document structure |
-| Styling | CSS3 | Responsive layouts and visual design |
-| Styling Architecture | CSS Modules | Component-scoped styling |
-| 3D Graphics | Three.js | Interactive three-dimensional visualisation |
-| React Integration | React Three Fiber | Declarative 3D scene development |
-| 3D Utilities | Drei | Supporting utilities for 3D experiences |
-| Animation | Motion | Interface transitions and motion experiences |
-| Runtime | Node.js | Development and build environment |
-| Package Management | npm | Dependency management |
-| Static Analysis | ESLint | Code quality and static validation |
-| Unit Testing | Vitest | Automated unit and component testing |
-| Browser Testing | Playwright | End-to-end and cross-browser validation |
-| Version Control | Git | Source code management |
-| Repository | GitHub | Repository hosting and development collaboration |
-| Automation | GitHub Actions | Automated quality workflows |
-| Hosting | Vercel | Web application deployment |
-| Development | Visual Studio Code | Source code development |
-| Scripting | PowerShell | Windows development and automation workflows |
+| Category             | Technology         | Purpose                                          |
+| :------------------- | :----------------- | :----------------------------------------------- |
+| Framework            | Next.js            | Application architecture and routing             |
+| UI Library           | React              | Component-based interface development            |
+| Programming          | TypeScript         | Strong typing and application development        |
+| Programming          | JavaScript         | Application behaviour and browser interactions   |
+| Markup               | HTML5              | Semantic document structure                      |
+| Styling              | CSS3               | Responsive layouts and visual design             |
+| Styling Architecture | CSS Modules        | Component-scoped styling                         |
+| 3D Graphics          | Three.js           | Interactive three-dimensional visualisation      |
+| React Integration    | React Three Fiber  | Declarative 3D scene development                 |
+| 3D Utilities         | Drei               | Supporting utilities for 3D experiences          |
+| Animation            | Motion             | Interface transitions and motion experiences     |
+| Runtime              | Node.js            | Development and build environment                |
+| Package Management   | npm                | Dependency management                            |
+| Static Analysis      | ESLint             | Code quality and static validation               |
+| Unit Testing         | Vitest             | Automated unit and component testing             |
+| Browser Testing      | Playwright         | End-to-end and cross-browser validation          |
+| Version Control      | Git                | Source code management                           |
+| Repository           | GitHub             | Repository hosting and development collaboration |
+| Automation           | GitHub Actions     | Automated quality workflows                      |
+| Hosting              | Vercel             | Web application deployment                       |
+| Development          | Visual Studio Code | Source code development                          |
+| Scripting            | PowerShell         | Windows development and automation workflows     |
 
 ### Styling Philosophy
 
@@ -390,17 +389,17 @@ The portfolio is built around the **Engineering Intelligence** visual identity.
 
 ### Design Characteristics
 
-| Design Area | Approach |
-| :--- | :--- |
-| Visual Identity | Modern, technical and professional |
-| Typography | Space Grotesk, Inter and JetBrains Mono |
-| Appearance | Light, dark and system preferences |
-| Layout | Responsive sidebar-based application shell |
-| Components | Modular and reusable interface elements |
-| Spacing | Consistent token-based spacing |
-| Motion | Purposeful transitions and visual feedback |
-| Accessibility | Keyboard-conscious and reduced-motion-aware interactions |
-| Visual Content | Technical illustrations and approved professional assets |
+| Design Area     | Approach                                                 |
+| :-------------- | :------------------------------------------------------- |
+| Visual Identity | Modern, technical and professional                       |
+| Typography      | Space Grotesk, Inter and JetBrains Mono                  |
+| Appearance      | Light, dark and system preferences                       |
+| Layout          | Responsive sidebar-based application shell               |
+| Components      | Modular and reusable interface elements                  |
+| Spacing         | Consistent token-based spacing                           |
+| Motion          | Purposeful transitions and visual feedback               |
+| Accessibility   | Keyboard-conscious and reduced-motion-aware interactions |
+| Visual Content  | Technical illustrations and approved professional assets |
 
 ### Design Philosophy
 
@@ -414,13 +413,13 @@ The interface prioritises readable content, consistent layouts, structured navig
 
 The portfolio includes a structured collection of software applications, technical prototypes and engineering initiatives.
 
-| Project | Engineering Focus | Technologies and Concepts |
-| :--- | :--- | :--- |
-| [SkillBridge AI](https://upetha-laksiluni-portfolio.vercel.app/projects/skillbridge-ai) | AI-integrated employability and recruitment platform | Java, Spring Boot, React, Python, AI, Microservices |
-| [WorkSphere](https://upetha-laksiluni-portfolio.vercel.app/projects/worksphere) | Workforce and business application development | Enterprise Applications, Full-Stack Development |
-| [Trello–WhatsApp Automation](https://upetha-laksiluni-portfolio.vercel.app/projects/trello-whatsapp-automation) | Workflow and communication automation | Python, REST APIs, Browser Automation |
-| [Professional Portfolio](https://upetha-laksiluni-portfolio.vercel.app/projects/professional-portfolio) | Modular professional portfolio platform | Next.js, React, TypeScript, CSS Modules |
-| [AI Chat](https://upetha-laksiluni-portfolio.vercel.app/projects/ai-chat) | AI-integrated conversational application | Artificial Intelligence, Application Integration |
+| Project                                                                                                         | Engineering Focus                                    | Technologies and Concepts                           |
+| :-------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- | :-------------------------------------------------- |
+| [SkillBridge AI](https://upetha-laksiluni-portfolio.vercel.app/projects/skillbridge-ai)                         | AI-integrated employability and recruitment platform | Java, Spring Boot, React, Python, AI, Microservices |
+| [WorkSphere](https://upetha-laksiluni-portfolio.vercel.app/projects/worksphere)                                 | Workforce and business application development       | Enterprise Applications, Full-Stack Development     |
+| [Trello–WhatsApp Automation](https://upetha-laksiluni-portfolio.vercel.app/projects/trello-whatsapp-automation) | Workflow and communication automation                | Python, REST APIs, Browser Automation               |
+| [Professional Portfolio](https://upetha-laksiluni-portfolio.vercel.app/projects/professional-portfolio)         | Modular professional portfolio platform              | Next.js, React, TypeScript, CSS Modules             |
+| [AI Chat](https://upetha-laksiluni-portfolio.vercel.app/projects/ai-chat)                                       | AI-integrated conversational application             | Artificial Intelligence, Application Integration    |
 
 Each project is presented according to its available development evidence, technical scope and current implementation status.
 
@@ -551,20 +550,20 @@ The portfolio represents a multidisciplinary technical foundation extending beyo
 
 </div>
 
-| Professional Domain | Areas of Capability |
-| :--- | :--- |
-| Software Engineering | Application development, system design and maintainable software |
-| Backend Engineering | REST APIs, microservices, authentication and system integration |
-| Frontend Engineering | Responsive interfaces and component-based development |
-| Database Engineering | Relational modelling, SQL and database integration |
-| Cloud & DevOps | Containerisation, deployment and development automation |
-| AI Integration | Intelligent application features and AI-enabled systems |
-| Cybersecurity | Secure communication and security-aware development |
-| Data Analytics | Statistical analysis, data visualisation and business intelligence |
-| Business Analysis | Requirements engineering and business process analysis |
-| Project Management | Planning, coordination and technology project delivery |
-| Quality Assurance | Software testing, validation and defect analysis |
-| Research & Development | Literature investigation and conceptual framework development |
+| Professional Domain    | Areas of Capability                                                |
+| :--------------------- | :----------------------------------------------------------------- |
+| Software Engineering   | Application development, system design and maintainable software   |
+| Backend Engineering    | REST APIs, microservices, authentication and system integration    |
+| Frontend Engineering   | Responsive interfaces and component-based development              |
+| Database Engineering   | Relational modelling, SQL and database integration                 |
+| Cloud & DevOps         | Containerisation, deployment and development automation            |
+| AI Integration         | Intelligent application features and AI-enabled systems            |
+| Cybersecurity          | Secure communication and security-aware development                |
+| Data Analytics         | Statistical analysis, data visualisation and business intelligence |
+| Business Analysis      | Requirements engineering and business process analysis             |
+| Project Management     | Planning, coordination and technology project delivery             |
+| Quality Assurance      | Software testing, validation and defect analysis                   |
+| Research & Development | Literature investigation and conceptual framework development      |
 
 The skills catalogue distinguishes between professional experience, project experience, academic knowledge and developing capabilities.
 
@@ -578,10 +577,10 @@ The portfolio documents my academic and professional development across software
 
 ### Academic Background
 
-| Qualification | Area |
-| :--- | :--- |
+| Qualification                           | Area                                                             |
+| :-------------------------------------- | :--------------------------------------------------------------- |
 | BSc (Hons) Business Information Systems | Business information systems and technology management — ongoing |
-| Higher National Diploma | Software Engineering |
+| Higher National Diploma                 | Software Engineering                                             |
 
 ### Professional Development Areas
 
@@ -609,14 +608,14 @@ The portfolio documents my academic and professional development across software
 
 The platform presents professional and technical services across six primary service domains.
 
-| Service Domain | Focus Areas |
-| :--- | :--- |
-| Software & Application Engineering | Backend systems, APIs, full-stack applications and websites |
-| AI, Data & Business Intelligence | AI integration, analytics and statistical investigation |
-| Cloud, DevOps & Software Quality | Deployment, automation, testing and quality assurance |
-| Business Analysis & Technical Consulting | Requirements, architecture and technology planning |
-| Research & Technology Innovation | Feasibility studies, conceptual design and prototypes |
-| ICT Education & Technical Training | ICT tuition, programming and technical learning |
+| Service Domain                           | Focus Areas                                                 |
+| :--------------------------------------- | :---------------------------------------------------------- |
+| Software & Application Engineering       | Backend systems, APIs, full-stack applications and websites |
+| AI, Data & Business Intelligence         | AI integration, analytics and statistical investigation     |
+| Cloud, DevOps & Software Quality         | Deployment, automation, testing and quality assurance       |
+| Business Analysis & Technical Consulting | Requirements, architecture and technology planning          |
+| Research & Technology Innovation         | Feasibility studies, conceptual design and prototypes       |
+| ICT Education & Technical Training       | ICT tuition, programming and technical learning             |
 
 Service availability, requirements and delivery scope are discussed individually according to project needs.
 
@@ -699,13 +698,13 @@ Follow the instructions below to run the portfolio locally.
 
 Ensure that the following tools are installed:
 
-| Requirement | Purpose |
-| :--- | :--- |
-| Node.js | JavaScript runtime |
-| npm | Package management |
-| Git | Source code version control |
+| Requirement        | Purpose                             |
+| :----------------- | :---------------------------------- |
+| Node.js            | JavaScript runtime                  |
+| npm                | Package management                  |
+| Git                | Source code version control         |
 | Visual Studio Code | Recommended development environment |
-| Modern Web Browser | Local application testing |
+| Modern Web Browser | Local application testing           |
 
 Use a Node.js version compatible with the repository's current dependencies and configuration.
 
@@ -817,18 +816,18 @@ flowchart LR
 
 ### Quality Assurance Coverage
 
-| Validation Area | Purpose |
-| :--- | :--- |
-| Static Analysis | Identify code quality and maintainability issues |
-| Type Checking | Validate TypeScript interfaces and application contracts |
-| Unit Testing | Verify individual application functions |
-| Component Testing | Validate reusable interface behaviour |
-| Content Validation | Check structured content and references |
-| Browser Testing | Evaluate application behaviour across supported browsers |
-| Responsive Testing | Validate layouts across viewport sizes |
-| Accessibility Testing | Identify accessibility-related defects |
-| Production Build | Confirm build compatibility |
-| Deployment Validation | Verify the deployed application |
+| Validation Area       | Purpose                                                  |
+| :-------------------- | :------------------------------------------------------- |
+| Static Analysis       | Identify code quality and maintainability issues         |
+| Type Checking         | Validate TypeScript interfaces and application contracts |
+| Unit Testing          | Verify individual application functions                  |
+| Component Testing     | Validate reusable interface behaviour                    |
+| Content Validation    | Check structured content and references                  |
+| Browser Testing       | Evaluate application behaviour across supported browsers |
+| Responsive Testing    | Validate layouts across viewport sizes                   |
+| Accessibility Testing | Identify accessibility-related defects                   |
+| Production Build      | Confirm build compatibility                              |
+| Deployment Validation | Verify the deployed application                          |
 
 ### Testing Technologies
 
@@ -878,13 +877,13 @@ The project uses WCAG principles as guidance for accessibility improvements with
 
 The portfolio is designed to provide an adaptable experience across different devices and viewport sizes.
 
-| Device Category | Design Considerations |
-| :--- | :--- |
-| Desktop | Persistent navigation and multi-column content layouts |
-| Laptop | Adaptive spacing and balanced content presentation |
-| Tablet | Flexible grids and responsive navigation |
-| Mobile | Compact navigation and vertically arranged content |
-| Touch Devices | Touch-friendly controls and gallery interactions |
+| Device Category | Design Considerations                                  |
+| :-------------- | :----------------------------------------------------- |
+| Desktop         | Persistent navigation and multi-column content layouts |
+| Laptop          | Adaptive spacing and balanced content presentation     |
+| Tablet          | Flexible grids and responsive navigation               |
+| Mobile          | Compact navigation and vertically arranged content     |
+| Touch Devices   | Touch-friendly controls and gallery interactions       |
 
 Responsive behaviour is supported through native CSS Grid, Flexbox, media queries and reusable layout components.
 
