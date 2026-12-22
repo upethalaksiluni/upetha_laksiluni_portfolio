@@ -598,5 +598,10 @@
     "path": "public/images/skill/skill_page1.jpg",
     "bytes": 84366,
     "sha256": "7104580b3b1e56bb577c122f5871366c81ef45ebfde9171ba2384a067a384f48"
+  },
+  {
+    "path": "public/images/social/portfolio-social-preview-v1.png",
+    "bytes": 174099,
+    "sha256": "ab3446a98ff91d999e6cc76cfaa3496e1e62a1ebea05708d671ad99821da162e"
   }
 ]

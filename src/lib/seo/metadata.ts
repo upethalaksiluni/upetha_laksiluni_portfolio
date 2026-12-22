@@ -21,11 +21,12 @@ export interface PageSeo {
   readonly absoluteTitle?: boolean;
 }
 
-const logo: SeoImage = {
-  src: "/images/logo/upethalaksiluni.png",
-  alt: "Upetha Laksiluni Engineering Intelligence logo",
-  width: 1254,
-  height: 1254,
+/** Branded 1200 x 630 preview for the homepage and safe social fallback. */
+export const PORTFOLIO_SOCIAL_IMAGE: SeoImage = {
+  src: "/images/social/portfolio-social-preview-v1.png",
+  alt: "Upetha Laksiluni - Software Engineer | Engineering Intelligence",
+  width: 1200,
+  height: 630,
 };
 
 export function getSeoPolicy(): SeoPolicy {
@@ -55,10 +56,10 @@ function imageUrl(policy: SeoPolicy, image: SeoImage): string | undefined {
 
 export function buildPageMetadata(page: PageSeo, policy = getSeoPolicy()): Metadata {
   const url = canonicalUrl(policy, page.path);
-  let image = page.image ?? logo;
+  let image = page.image ?? PORTFOLIO_SOCIAL_IMAGE;
   let socialImage = imageUrl(policy, image);
   if (!socialImage) {
-    image = logo;
+    image = PORTFOLIO_SOCIAL_IMAGE;
     socialImage = imageUrl(policy, image);
   }
   const socialTitle = page.socialTitle ?? page.title;

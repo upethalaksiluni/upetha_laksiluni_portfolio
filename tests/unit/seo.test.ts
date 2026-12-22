@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SITE_CONFIG } from "@/config/site.config";
@@ -126,9 +126,27 @@ describe("Batch 42 SEO policy", () => {
     expect(metadata.alternates?.canonical).toBe(input.productionOrigin + "/about");
     expect(metadata.openGraph).toMatchObject({
       url: input.productionOrigin + "/about",
-      images: [{ url: input.productionOrigin + "/images/logo/upethalaksiluni.png" }],
+      images: [
+        {
+          url: input.productionOrigin + "/images/social/portfolio-social-preview-v1.png",
+          alt: "Upetha Laksiluni - Software Engineer | Engineering Intelligence",
+          width: 1200,
+          height: 630,
+        },
+      ],
     });
-    expect(existsSync(join(process.cwd(), "public/images/logo/upethalaksiluni.png"))).toBe(true);
+    expect(
+      existsSync(join(process.cwd(), "public/images/social/portfolio-social-preview-v1.png")),
+    ).toBe(true);
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: [
+        {
+          url: input.productionOrigin + "/images/social/portfolio-social-preview-v1.png",
+          alt: "Upetha Laksiluni - Software Engineer | Engineering Intelligence",
+        },
+      ],
+    });
   });
 
   it("uses unique truthful paper descriptions and keeps every preview blocked", async () => {
@@ -165,5 +183,71 @@ describe("Batch 42 SEO policy", () => {
     const serialized = serializeJsonLd({ name: "</script><script>alert(1)</script>" });
     expect(serialized).not.toContain("<");
     expect(JSON.parse(serialized).name).toBe("</script><script>alert(1)</script>");
+  });
+});
+
+describe("Batch 43 social sharing", () => {
+  const expectedImage = {
+    url: input.productionOrigin + "/images/social/portfolio-social-preview-v1.png",
+    alt: "Upetha Laksiluni - Software Engineer | Engineering Intelligence",
+    width: 1200,
+    height: 630,
+  };
+
+  it("uses the branded homepage preview while retaining the production indexing lock", () => {
+    const locked = createSeoPolicy({ ...input, releaseApproved: false });
+    const metadata = staticPageMetadata("/", locked);
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+    expect(metadata.alternates?.canonical).toBe(input.productionOrigin + "/");
+    expect(metadata.openGraph).toMatchObject({
+      title: SITE_CONFIG.metadata.defaultTitle,
+      description: SITE_CONFIG.identity.description,
+      type: "website",
+      images: [expectedImage],
+    });
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: [expectedImage],
+    });
+    expect(sitemapUrls(locked, getCanonicalSeoRoutes())).toEqual([]);
+    expect(staticPageMetadata("/", approved).openGraph).toMatchObject({ images: [expectedImage] });
+  });
+
+  it("retains explicit route images and uses the brand fallback on pages without one", () => {
+    expect(staticPageMetadata("/about", approved).openGraph).toMatchObject({
+      images: [
+        { url: input.productionOrigin + "/images/profile/upetha.png", width: 800, height: 1280 },
+      ],
+    });
+    expect(staticPageMetadata("/projects", approved).openGraph).toMatchObject({
+      images: [expectedImage],
+    });
+  });
+
+  it("does not invent an origin or leak absolute metadata outside production", () => {
+    for (const policy of [
+      createSeoPolicy({ ...input, mode: "preview" }),
+      createSeoPolicy({ ...input, hostingMode: "preview" }),
+      createSeoPolicy({ ...input, productionOrigin: undefined }),
+      createSeoPolicy({ ...input, productionOrigin: "http://example.test" }),
+    ]) {
+      const metadata = staticPageMetadata("/", policy);
+      expect(metadata.robots).toEqual({ index: false, follow: false });
+      expect(metadata.alternates).toBeUndefined();
+      expect(metadata.openGraph).not.toHaveProperty("images");
+      expect(metadata.twitter).toMatchObject({ card: "summary" });
+      expect(metadata.twitter).not.toHaveProperty("images");
+    }
+  });
+
+  it("checks the exact PNG signature and encoded social dimensions", () => {
+    const bytes = readFileSync(
+      join(process.cwd(), "public/images/social/portfolio-social-preview-v1.png"),
+    );
+    expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(bytes.readUInt32BE(8)).toBe(13);
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("IHDR");
+    expect(bytes.readUInt32BE(16)).toBe(1200);
+    expect(bytes.readUInt32BE(20)).toBe(630);
   });
 });

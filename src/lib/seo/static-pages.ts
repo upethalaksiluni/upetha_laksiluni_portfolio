@@ -1,6 +1,7 @@
 import { SITE_CONFIG } from "@/config/site.config";
 import { getPublishedContributions } from "@/content/contributions";
-import { buildPageMetadata, type PageSeo } from "./metadata";
+import { buildPageMetadata, PORTFOLIO_SOCIAL_IMAGE, type PageSeo } from "./metadata";
+import type { SeoPolicy } from "./policy";
 
 const pages = {
   "/": {
@@ -8,12 +9,7 @@ const pages = {
     title: SITE_CONFIG.metadata.defaultTitle,
     description: SITE_CONFIG.identity.description,
     absoluteTitle: true,
-    image: {
-      src: "/images/profile/upetha.png",
-      alt: "Professional portrait of Upetha Laksiluni",
-      width: 800,
-      height: 1280,
-    },
+    image: PORTFOLIO_SOCIAL_IMAGE,
   },
   "/about": {
     path: "/about",
@@ -152,8 +148,8 @@ function resolveStaticPage(path: StaticPagePath): PageSeo {
     : page;
 }
 
-export function staticPageMetadata(path: StaticPagePath) {
-  return buildPageMetadata(resolveStaticPage(path));
+export function staticPageMetadata(path: StaticPagePath, policy?: SeoPolicy) {
+  return buildPageMetadata(resolveStaticPage(path), policy);
 }
 
 export function getStaticSeoRoutes() {
