@@ -1,9 +1,9 @@
 name: Portfolio quality gates
 on:
   push:
-    branches: [portfolio-v2]
+    branches: [main, portfolio-v2]
   pull_request:
-    branches: [portfolio-v2]
+    branches: [main, portfolio-v2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: node scripts/validation/verify-indexing-release.cjs --self-test
       - run: node scripts/validation/verify-public-assets.cjs --self-test
       - run: node scripts/validation/verify-public-assets.cjs
       - run: npm run typecheck

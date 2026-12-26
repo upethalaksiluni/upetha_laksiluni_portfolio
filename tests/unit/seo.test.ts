@@ -251,3 +251,58 @@ describe("Batch 43 social sharing", () => {
     expect(bytes.readUInt32BE(20)).toBe(630);
   });
 });
+
+describe("Batch 45 Google Search Console", () => {
+  const page = { path: "/", title: "Portfolio", description: "Professional portfolio" };
+  const token = "fixture-google-verification_1234567890";
+  const locked = createSeoPolicy({ ...input, releaseApproved: false });
+
+  it("emits the expected Google tag without unlocking indexing", () => {
+    const metadata = buildPageMetadata(page, locked, token);
+    expect(metadata.verification).toEqual({ google: token });
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+    expect(buildPageMetadata(page, approved, token).verification).toEqual({ google: token });
+    expect(buildPageMetadata(page, approved, token).robots).toEqual({ index: true, follow: true });
+  });
+
+  it("does not emit the token on a subpage, preview, or invalid origin", () => {
+    expect(
+      buildPageMetadata({ ...page, path: "/about" }, approved, token).verification,
+    ).toBeUndefined();
+    for (const policy of [
+      createSeoPolicy({ ...input, mode: "preview" }),
+      createSeoPolicy({ ...input, hostingMode: "preview" }),
+      createSeoPolicy({ ...input, productionOrigin: undefined }),
+      createSeoPolicy({ ...input, productionOrigin: "http://example.test" }),
+    ]) {
+      expect(buildPageMetadata(page, policy, token).verification).toBeUndefined();
+    }
+  });
+
+  it("rejects absent and malformed verification values", () => {
+    for (const value of [
+      "",
+      "short",
+      " " + token,
+      token + " ",
+      '<meta content="' + token + '">',
+      token.repeat(8),
+    ]) {
+      expect(buildPageMetadata(page, locked, value).verification).toBeUndefined();
+    }
+  });
+
+  it("retains the reviewed 41 eligible routes and nine intentional exclusions", () => {
+    const routes = getCanonicalSeoRoutes();
+    expect(routes).toHaveLength(50);
+    expect(sitemapUrls(approved, routes)).toHaveLength(41);
+    for (const route of routes) {
+      const excluded =
+        route.path === "/privacy" ||
+        route.path.startsWith("/projects/") ||
+        route.path.endsWith("/paper");
+      expect(route.eligible).toBe(!excluded);
+    }
+    expect(sitemapUrls(locked, routes)).toEqual([]);
+  });
+});

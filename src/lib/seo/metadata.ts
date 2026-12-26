@@ -54,7 +54,21 @@ function imageUrl(policy: SeoPolicy, image: SeoImage): string | undefined {
   return new URL(image.src, policy.origin).href;
 }
 
-export function buildPageMetadata(page: PageSeo, policy = getSeoPolicy()): Metadata {
+export function buildPageMetadata(
+  page: PageSeo,
+  policy = getSeoPolicy(),
+  googleVerificationToken = process.env.GOOGLE_SEARCH_CONSOLE_VERIFICATION,
+): Metadata {
+  // Ownership verification is independent of indexing approval.
+  // Never expose the production verification token on a preview or subpage.
+  const verification =
+    page.path === "/" &&
+    policy.mode === "production" &&
+    policy.origin &&
+    googleVerificationToken &&
+    /^[A-Za-z0-9_-]{20,200}$/u.test(googleVerificationToken)
+      ? { google: googleVerificationToken }
+      : undefined;
   const url = canonicalUrl(policy, page.path);
   let image = page.image ?? PORTFOLIO_SOCIAL_IMAGE;
   let socialImage = imageUrl(policy, image);
@@ -73,6 +87,7 @@ export function buildPageMetadata(page: PageSeo, policy = getSeoPolicy()): Metad
     description: page.description,
     ...(page.keywords ? { keywords: [...page.keywords] } : {}),
     robots: robotsFor(policy, page.eligible),
+    ...(verification ? { verification } : {}),
     ...(url ? { alternates: { canonical: url } } : {}),
     openGraph: {
       type: "website",
